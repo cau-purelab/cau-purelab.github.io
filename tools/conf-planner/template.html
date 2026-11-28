@@ -296,6 +296,15 @@ const fmtD=d=>d?d.replace(/-/g,'.'):'';
 const fmtK=d=>{const[,m,dd]=d.split('-');return `${+m}월 ${+dd}일`};
 const fmtR=(a,b)=>{if(!a)return'';if(!b||a===b)return fmtD(a);const[y1,m1,d1]=a.split('-'),[y2,m2,d2]=b.split('-');return y1===y2?(m1===m2?`${y1}.${m1}.${d1}–${d2}`:`${y1}.${m1}.${d1}–${m2}.${d2}`):`${fmtD(a)}–${fmtD(b)}`};
 const WD=['일','월','화','수','목','금','토'];const wday=d=>WD[new Date(utc(d)).getUTCDay()];
+// 마감 시각을 한국 시간으로. AoE·UTC-12는 정의상 그날 23:59, 그 밖의 시간대는 공식 페이지에 적힌 시각(time)이
+// 있을 때만 바꾼다 — 시각을 모르면 지어내지 않고 빈 문자열을 돌려준다. 서머타임은 Intl이 반영한다.
+const ZONE={AoE:'Etc/GMT+12','UTC-12':'Etc/GMT+12',UTC:'UTC',PT:'America/Los_Angeles'};
+function kst(date,tz,time){const z=ZONE[tz],tm=time||(z==='Etc/GMT+12'?'23:59':null);if(!date||!z||!tm)return '';
+  const[y,m,d]=date.split('-').map(Number),[hh,mi]=tm.split(':').map(Number),guess=Date.UTC(y,m-1,d,hh,mi);
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(guess)).map(x=>[x.type,x.value]));
+  const k=new Date(guess-(Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-guess)+9*36e5); // 그 시간대의 벽시계 시각 → UTC → KST(UTC+9)
+  return `${k.getUTCMonth()+1}월 ${k.getUTCDate()}일 (${WD[k.getUTCDay()]}) ${pad2(k.getUTCHours())}:${pad2(k.getUTCMinutes())}`}
+const kstH=(date,tz,time)=>{const s=kst(date,tz,time);return s?`<div class="sub kst">한국 시간 ${s}</div>`:''};
 const ST={open:'제출 접수 중',cfp:'CFP 공고됨',upcoming:'마감 미발표',early:'예상 일정',tba:'정보 부족',closed:'마감됨'};
 const CF={High:'공식 확정',Medium:'일부 미확인',Low:'과거 주기로 추정'};
 const TL=Object.fromEntries([...M.topics.pt,...M.topics.gen].map(([k,l])=>[k,l.replace(/^[^\p{L}\p{N}]+/u,'')]));const PTK=M.topics.pt.map(x=>x[0]);
@@ -352,7 +361,7 @@ function itemH(r){const s=SER[r.sid],e=ED[r.eid]||{};
   <div>${cdH(r)}</div>
   <div class="c2"><div class="nm">${esc(r.acr)} ${r.ed}<span class="cy">${esc(r.cycle)}</span>${s.interest>=2?'<span class="star" title="연구실 관심">★</span>':''}${tierH(s)}${s.added?'<span class="new">NEW</span>':''}</div><div class="full">${esc(s.full)}</div>
     <div class="tags">${tagsH(s.tags)}${relH(s)}${topicsH(s,true)}</div></div>
-  <div class="c3 c-when">${r.exact?`${r.abs?`<div class="sub">초록 마감 ${fmtK(r.abs)} (${wday(r.abs)})</div>`:''}<b>${r.abs?'최종 제출':'제출 마감'} ${fmtK(r.dl)} (${wday(r.dl)})</b><div class="sub">${esc(r.tz||'시간대 미표기')}</div>${notH(r)}`:`<span class="sub">마감 ${esc(r.dlText)}</span>`}
+  <div class="c3 c-when">${r.exact?`${r.abs?`<div class="sub">초록 마감 ${fmtK(r.abs)} (${wday(r.abs)})</div>${kstH(r.abs,r.tz)}`:''}<b>${r.abs?'최종 제출':'제출 마감'} ${fmtK(r.dl)} (${wday(r.dl)})</b><div class="sub">${esc(r.tz||'시간대 미표기')}</div>${kstH(r.dl,r.tz,r.time)}${notH(r)}`:`<span class="sub">마감 ${esc(r.dlText)}</span>`}
     <div style="margin-top:8px">${esc(confText(e))}</div><div class="sub">${esc(place(e)||'장소 미정')}</div></div>
   <div class="c4"><div class="state"><i class="${r.confidence}"></i>${ST[r.status]||''}</div><div class="sub">${CF[r.confidence]||''}${r.src==='tracker'?', 트래커 기준':''}</div>${chkH(r)}<div class="lnk" onclick="event.stopPropagation()">${linksH(e)}</div></div>
 </article>`}
@@ -492,7 +501,7 @@ function toICS(title,date,url,kind,uid){const d=date.replace(/-/g,''),n=new Date
 function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 let lastFocus=null;
 function openDrawer(eid){const e=ED[eid];if(!e)return;const sid=eid.replace(/-\d{4}$/,''),s=SER[sid];lastFocus=document.activeElement;
-  const cyc=(e.cycles||[]).map((c,i)=>{const dd=c.paper_deadline?diff(c.paper_deadline,isAoE(e.tz)?TODAY_AOE:TODAY):null;return `<tr><td>${esc(c.name||'')}</td><td>${c.abstract_deadline?fmtD(c.abstract_deadline):'-'}</td><td>${c.paper_deadline?`<b>${fmtD(c.paper_deadline)}</b> <span class="sub">${dd<0?'지남':dd+'일 남음'}</span>`:`<span class="sub">${esc(c.expected_text||'미정')}</span>`}</td><td>${c.notification?`<b>${fmtD(c.notification)}</b> <span class="sub">${diff(c.notification)<0?'지남':diff(c.notification)+'일 남음'}</span>${c.notification_note?`<div class="sub">${esc(c.notification_note)}</div>`:''}`:c.notification_text?`<span class="sub">${esc(c.notification_text)}</span>`:`<span class="sub">${dd!==null&&dd<0?'-':c.notification_state==='unpub'?'미공지':'확인 못 함'}</span>`}</td><td>${dd!==null&&dd>=0?`<button class="ics" data-ics="${eid}|${i}">마감 추가</button>`:''}${c.notification&&diff(c.notification)>=0?` <button class="ics" data-k="n" data-ics="${eid}|${i}">결과 발표 추가</button>`:''}</td></tr>`}).join('');
+  const cyc=(e.cycles||[]).map((c,i)=>{const dd=c.paper_deadline?diff(c.paper_deadline,isAoE(e.tz)?TODAY_AOE:TODAY):null;return `<tr><td>${esc(c.name||'')}</td><td>${c.abstract_deadline?fmtD(c.abstract_deadline)+kstH(c.abstract_deadline,e.tz):'-'}</td><td>${c.paper_deadline?`<b>${fmtD(c.paper_deadline)}</b> <span class="sub">${dd<0?'지남':dd+'일 남음'}</span>${kstH(c.paper_deadline,e.tz,(DATA.rows.find(r=>r.eid===eid&&r.dl===c.paper_deadline)||{}).time)}`:`<span class="sub">${esc(c.expected_text||'미정')}</span>`}</td><td>${c.notification?`<b>${fmtD(c.notification)}</b> <span class="sub">${diff(c.notification)<0?'지남':diff(c.notification)+'일 남음'}</span>${c.notification_note?`<div class="sub">${esc(c.notification_note)}</div>`:''}`:c.notification_text?`<span class="sub">${esc(c.notification_text)}</span>`:`<span class="sub">${dd!==null&&dd<0?'-':c.notification_state==='unpub'?'미공지':'확인 못 함'}</span>`}</td><td>${dd!==null&&dd>=0?`<button class="ics" data-ics="${eid}|${i}">마감 추가</button>`:''}${c.notification&&diff(c.notification)>=0?` <button class="ics" data-k="n" data-ics="${eid}|${i}">결과 발표 추가</button>`:''}</td></tr>`}).join('');
   const others=Object.entries(ED).filter(([k])=>k.startsWith(sid+'-')&&k!==eid).map(([k,x])=>`<a href="#" data-eid="${k}">${esc(x.label||k)}</a>`).join(', ');
   const L=[e.url&&['공식 홈페이지',e.url],e.cfp&&['CFP',e.cfp],e.sub&&['제출 시스템',e.sub],s.dblp&&['DBLP',s.dblp]].filter(Boolean).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`).join('  ');
   $('dbody').innerHTML=`<h2>${esc(e.label||eid)}${s.interest>=2?'<span class="star">★</span>':''}</h2><div class="full">${esc(s.full)}</div><div class="tags" style="margin-top:10px">${tagsH(s.tags)}${tierH(s)}${s.added?'<span class="new">NEW</span>':''}</div>

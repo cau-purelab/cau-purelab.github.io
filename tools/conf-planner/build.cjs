@@ -17,7 +17,8 @@ const setMonth=(r,dl)=>{r.dl=dl;r.dlText=dl;r.key=dl;r.month=dl.slice(0,7);};
  Object.assign(row('icml-2027')[0],{label:'ICML 2027',abs:'2027-01-14',exact:true,tz:'AoE',status:'cfp',confidence:'Medium',src:'official'});setMonth(row('icml-2027')[0],'2027-01-22');
  Object.assign(conf('icml-2027'),{label:'ICML 2027',start:'2027-07-31',end:'2027-08-06',exact:true,key:'2027-07-31',text:null,city:'Rio de Janeiro',country:'Brazil',status:'cfp'});}
 // VLDB: 초록은 마감 전월 25일 필수(규칙). 날짜표가 아니라 규칙에서 계산
-for(const r of row('vldb-2027')){const[y,m]=r.dl.split('-').map(Number);const pm=m===1?12:m-1,py=m===1?y-1:y;r.abs=`${py}-${String(pm).padStart(2,'0')}-25`;}
+for(const r of row('vldb-2027')){r.time='17:00'; // PVLDB 투고 페이지: 매월 1일 17:00 PT
+  const[y,m]=r.dl.split('-').map(Number);const pm=m===1?12:m-1,py=m===1?y-1:y;r.abs=`${py}-${String(pm).padStart(2,'0')}-25`;}
 {const e=E['vldb-2027'];e.cfp='https://vldb.org/2027/call-for-research-track.html';e.sub='https://www.vldb.org/pvldb/volumes/20/submission';e.verified=CHECKED;e.notes=(e.notes||'')+' [11/23] PVLDB Vol.20 투고 페이지: 매월 1일 17:00 PT(연장 없음), 초록은 전월 25일까지 필수. 월별 날짜표는 없고 규칙에서 계산한 날짜임.';}
 // SIGMETRICS 2027: 공식 6/7~10 (우리 6/11 까지는 오류)
 {E['sigmetrics-2027'].end='2027-06-10';const c=conf('sigmetrics-2027');if(c)c.end='2027-06-10';E['sigmetrics-2027'].verified=CHECKED;}
@@ -42,7 +43,7 @@ const mkConf=(eid)=>{let c=conf(eid);if(c)return c;const s=D.series.find(x=>x.id
 const setConf=(eid,start,end,city,country,url)=>{const e=E[eid];Object.assign(e,{start,end,expConf:null});if(city){e.city=city;e.country=country||e.country||null}if(url)e.url=url;
   const c=mkConf(eid);Object.assign(c,{exact:true,start,end,key:start,month:start.slice(0,7),text:null,city:e.city,country:e.country});};
 const setDl=(eid,cycle,o,ref,checked)=>{const r=row(eid,cycle)[0];if(!r)throw new Error('row 없음 '+eid+' '+cycle);const e=E[eid];
-  Object.assign(r,{exact:true,abs:o.abs||null,tz:o.tz===undefined?r.tz:o.tz,status:o.status||'cfp',confidence:o.conf||'High',src:'official',prepNote:null,...(o.name?{cycle:o.name}:{})});setMonth(r,o.dl);
+  Object.assign(r,{exact:true,abs:o.abs||null,tz:o.tz===undefined?r.tz:o.tz,...(o.time?{time:o.time}:{}),status:o.status||'cfp',confidence:o.conf||'High',src:'official',prepNote:null,...(o.name?{cycle:o.name}:{})});setMonth(r,o.dl);
   const cy=(e.cycles=e.cycles||[]);let c=cy.find(x=>x.name===cycle);if(!c){c={name:o.name||cycle};cy.push(c)}
   Object.assign(c,{name:o.name||c.name,abstract_deadline:o.abs||null,paper_deadline:o.dl,expected_text:undefined,expected_month:undefined});
   if(o.tz!==undefined)e.tz=o.tz;if(o.url)e.url=o.url;e.srcType='official';e.verified=CHECKED;e.status=o.status||'cfp';e.conf=o.conf||'High';
