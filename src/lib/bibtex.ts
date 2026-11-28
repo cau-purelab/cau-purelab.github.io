@@ -32,8 +32,27 @@ const FIELDS = [
 type BibField = (typeof FIELDS)[number];
 
 const FIELD_RES: ReadonlyArray<readonly [BibField, RegExp]> = FIELDS.map(
-  (field) => [field, new RegExp(`\\b${field}\\s*=\\s*[{"]([\\s\\S]*?)[}"]`, 'i')] as const,
+  (field) => [field, new RegExp(`\\b${field}\\s*=\\s*`, 'i')] as const,
 );
+
+// 값 하나를 읽는다. {…}는 짝이 맞는 닫는 괄호까지(안쪽 {IEEE} 같은 보호 괄호에서 끊기지 않게),
+// "…"는 다음 따옴표까지, 괄호 없는 값(year = 2024)은 쉼표·닫는 괄호 앞까지.
+function readValue(bib: string, start: number): string {
+  const open = bib[start];
+  if (open === '{') {
+    let depth = 0;
+    for (let i = start; i < bib.length; i += 1) {
+      if (bib[i] === '{') depth += 1;
+      else if (bib[i] === '}' && (depth -= 1) === 0) return bib.slice(start + 1, i);
+    }
+    return bib.slice(start + 1);
+  }
+  if (open === '"') {
+    const end = bib.indexOf('"', start + 1);
+    return bib.slice(start + 1, end < 0 ? undefined : end);
+  }
+  return (bib.slice(start).match(/^[^,}\s]+/) || [''])[0];
+}
 
 const ET_AL_RE = /^(others|et\.?\s*al\.?)$/i;
 
@@ -60,9 +79,9 @@ export function parseBibtex(bib: string): BibInfo {
 
   let howpublished = '';
   for (const [field, regex] of FIELD_RES) {
-    const match = bib.match(regex);
+    const match = regex.exec(bib);
     if (!match) continue;
-    const value = unescapeLatex(match[1]);
+    const value = unescapeLatex(readValue(bib, match.index + match[0].length));
     if (!value) continue;
     if (field === 'howpublished') howpublished = value;
     else info[field] = value;
@@ -120,9 +139,9 @@ export function splitAuthors(raw: string, isBibtexFormat: boolean): { names: str
   return { names, etAl };
 }
 
-// 비교용 정규화: 소문자 + 알파벳만 남긴다.
-// 'Seung-Min Rho' / 'SeungMin Rho' / 'S. Rho'가 모두 같은 형태가 된다.
-const normalizeName = (value: string): string => value.toLowerCase().replace(/[^a-z]/g, '');
+// 비교용 정규화: 소문자 + 알파벳·한글만 남긴다.
+// 'Seung-Min Rho' / 'SeungMin Rho' / 'S. Rho'가 모두 같은 형태가 된다. 국문 논문은 저자가 '노승민'처럼 한글이다.
+const normalizeName = (value: string): string => value.toLowerCase().replace(/[^a-z가-힣]/g, '');
 
 /** 저자 이름이 연구실 PI(교수) 표기 변형 중 하나인지 판정한다. */
 export function isPiName(name: string, variants: string[]): boolean {
@@ -130,7 +149,7 @@ export function isPiName(name: string, variants: string[]): boolean {
   if (!normalized) return false;
   return variants.some((variant) => {
     const target = normalizeName(variant);
-    // 너무 짧은 변형은 남의 이름에 우연히 포함될 수 있어 제외한다.
-    return target.length >= 4 && normalized.includes(target);
+    // 너무 짧은 영문 변형은 남의 이름에 우연히 포함될 수 있어 제외한다. 한글 이름은 세 글자라 통째로만 비교한다.
+    return /[가-힣]/.test(target) ? normalized === target : target.length >= 4 && normalized.includes(target);
   });
 }

@@ -74,6 +74,7 @@ export const PI_NAME_VARIANTS = [
   "Seungmin Rho", "Mi Young Lee",
   "S. Rho", "S Rho",
   "M. Y. Lee", "M.Y. Lee", "MY Lee",
+  "노승민", "이미영", // 국문 논문의 한글 저자 표기
 ];
 
 // 1. 뉴스 데이터
