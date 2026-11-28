@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 주간 변경 감지 — 공식 페이지에서 "사람이 다시 확인해야 할 변화"만 골라 보고한다. 값을 자동으로 고치지 않는다.
 //
-// 1) 기록한 마감이 사라졌는가: 앞으로 N일 안 확정 마감의 공식 페이지에 그 날짜가 아직 적혀 있는지.
+// 1) 기록한 날짜가 사라졌는가: 앞으로 N일 안 확정 마감·결과 발표일이 공식 페이지에 아직 적혀 있는지.
 // 2) 새 날짜가 나타났는가: 공식 페이지마다 지난 실행의 날짜 목록(기준선)과 비교해 새로 생긴 날짜를 찾는다.
 //    예상이던 회차에 CFP가 올라오거나, 연장 공지가 붙으면 여기서 잡힌다.
 //
@@ -20,10 +20,9 @@ const BASELINE = opt('--baseline', path.join(__dirname, 'data', 'page-baseline.j
 const UPDATE = !args.includes('--no-update');
 const TIMEOUT_MS = 15000, CONCURRENCY = 6, MAX_NEW = 10, RESTRUCTURED = 40;
 
-const pubDir = path.join(__dirname, '..', '..', 'public');
-const slug = fs.readdirSync(pubDir).find(d => /^conf-planner-/.test(d) && fs.existsSync(path.join(pubDir, d, 'index.html')));
-if (!slug) { console.error('public/conf-planner-*/index.html 이 없다. 먼저 node build.cjs'); process.exit(1); }
-const html = fs.readFileSync(path.join(pubDir, slug, 'index.html'), 'utf8');
+const HTML = path.join(__dirname, '..', '..', 'public', 'conf-planner', 'index.html');
+if (!fs.existsSync(HTML)) { console.error(`${HTML} 이 없다. 먼저 node build.cjs`); process.exit(1); }
+const html = fs.readFileSync(HTML, 'utf8');
 const D = JSON.parse(html.match(/const DATA = (\{[\s\S]*?\});\n\(function/)[1]);
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
 const thisYear = +today.slice(0, 4);
@@ -65,13 +64,14 @@ async function get(url) {
   finally { clearTimeout(t); }
 }
 
-// ---- 점검 대상: 진행 중인 행과 그 공식 페이지
-const live = D.rows.filter(r => r.exact ? diff(r.dl) >= 0 : r.month >= today.slice(0, 7));
+// ---- 점검 대상: 진행 중인 행과 그 공식 페이지. 결과 발표일은 마감 뒤에 미뤄지기도 해서 발표일이 지날 때까지 본다.
+const live = D.rows.filter(r => (r.exact ? diff(r.dl) >= 0 : r.month >= today.slice(0, 7)) || (r.notif && diff(r.notif) >= 0));
+const dlSoon = r => r.exact && diff(r.dl) >= 0 && diff(r.dl) <= DAYS;
+const notifSoon = r => r.notif && diff(r.notif) >= 0 && diff(r.notif) <= DAYS;
+const pagesOf = r => { const e = D.editions[r.eid] || {}; return [r.chk && r.chk.url, r.notifSrc && r.notifSrc.url, e.cfp, e.url, ...(e.src || [])].filter(u => u && /^https?:/.test(u)); };
 const urlRows = new Map();
 for (const r of live) {
-  const e = D.editions[r.eid] || {};
-  for (const u of [r.chk && r.chk.url, e.cfp, e.url, ...(e.src || [])]) {
-    if (!u || !/^https?:/.test(u)) continue;
+  for (const u of pagesOf(r)) {
     if (!urlRows.has(u)) urlRows.set(u, []);
     urlRows.get(u).push(r);
   }
@@ -87,16 +87,18 @@ const label = r => `${r.acr} ${r.ed} ${r.cycle}`;
 
   // 1) 기록한 날짜가 페이지에서 사라졌는가
   const missing = [], rule = [];
-  for (const r of live.filter(r => r.exact && diff(r.dl) <= DAYS)) {
+  for (const r of live.filter(r => dlSoon(r) || notifSoon(r))) {
     const e = D.editions[r.eid] || {};
     if (/규칙에서 계산/.test(e.notes || '')) { rule.push(r); continue; }
-    const us = [...new Set([r.chk && r.chk.url, e.cfp, e.url, ...(e.src || [])].filter(u => u && /^https?:/.test(u)))].slice(0, 4);
-    const want = [['본문', r.dl], ...(r.abs ? [['초록', r.abs]] : [])], found = Object.fromEntries(want.map(([k]) => [k, false]));
+    const us = [...new Set(pagesOf(r))].slice(0, 4);
+    // 마감이 지난 행은 결과 발표일만 찾는다(지난 마감을 페이지에서 지우는 학회가 있어 오탐이 난다)
+    const want = [...(dlSoon(r) ? [['본문', r.dl], ...(r.abs ? [['초록', r.abs]] : [])] : []), ...(notifSoon(r) ? [['결과', r.notif]] : [])];
+    const found = Object.fromEntries(want.map(([k]) => [k, false]));
     let okPages = 0;
     for (const u of us) { const p = await page(u); if (!p.ok) continue; okPages++; for (const [k, iso] of want) if (forms(iso).some(f => p.text.includes(f))) found[k] = true; }
-    if (!us.length) missing.push({ r, why: '링크 없음', us });
-    else if (!okPages) missing.push({ r, why: '페이지를 읽지 못함', us });
-    else if (!Object.values(found).every(Boolean)) missing.push({ r, why: `페이지에서 ${Object.entries(found).map(([k, v]) => `${k} ${v ? '있음' : '없음'}`).join(', ')}`, us });
+    if (!us.length) missing.push({ r, why: '링크 없음', us, want });
+    else if (!okPages) missing.push({ r, why: '페이지를 읽지 못함', us, want });
+    else if (!Object.values(found).every(Boolean)) missing.push({ r, why: `페이지에서 ${Object.entries(found).map(([k, v]) => `${k} ${v ? '있음' : '없음'}`).join(', ')}`, us, want });
   }
 
   // 2) 새 날짜가 나타났는가 (기준선 대비)
@@ -121,11 +123,11 @@ const label = r => `${r.acr} ${r.ed} ${r.cycle}`;
   // ---- 보고서
   const findings = missing.length + (first ? 0 : appeared.length);
   const L = [];
-  L.push('# 투고 플래너 주간 변경 감지', '', `기준일 ${today} (KST). 점검한 공식 페이지 ${urls.length}곳, 앞으로 ${DAYS}일 안 확정 마감 ${live.filter(r => r.exact && diff(r.dl) <= DAYS).length}건.`,
-    '자동 반영은 하지 않습니다. 아래 항목의 공식 페이지를 직접 확인하고 `tools/conf-planner/data/overrides.json`을 고치세요.', '');
+  L.push('# 투고 플래너 주간 변경 감지', '', `기준일 ${today} (KST). 점검한 공식 페이지 ${urls.length}곳, 앞으로 ${DAYS}일 안 확정 마감 ${live.filter(dlSoon).length}건, 결과 발표 ${live.filter(notifSoon).length}건.`,
+    '자동 반영은 하지 않습니다. 아래 항목의 공식 페이지를 직접 확인하고 `tools/conf-planner/data/overrides.json`(결과 발표일은 `data/notifications.json`)을 고치세요.', '');
   if (first) L.push('> 첫 실행이라 기준선을 새로 만들었습니다. "새 날짜" 비교는 다음 실행부터 시작합니다.', '');
-  L.push(`## 1. 기록한 마감 날짜가 공식 페이지에서 확인되지 않음 (${missing.length}건)`, '');
-  L.push(...(missing.length ? missing.map(x => `- **${label(x.r)}**: 기록 ${x.r.abs ? `초록 ${x.r.abs}, ` : ''}본문 ${x.r.dl} (D-${diff(x.r.dl)}), ${x.why}\n  - 확인할 페이지: ${x.us.join(', ') || '없음'}`) : ['없음']), '');
+  L.push(`## 1. 기록한 마감·결과 발표 날짜가 공식 페이지에서 확인되지 않음 (${missing.length}건)`, '');
+  L.push(...(missing.length ? missing.map(x => `- **${label(x.r)}**: 기록 ${x.want.map(([k, d]) => `${k} ${d} (D-${diff(d)})`).join(', ')}, ${x.why}\n  - 확인할 페이지: ${x.us.join(', ') || '없음'}`) : ['없음']), '');
   L.push(`## 2. 공식 페이지에 새 날짜가 나타남 (${first ? '비교 전' : appeared.length + '건'})`, '',
     '예상이던 회차에 CFP가 올라왔거나, 연장·정정 공지가 붙었을 수 있습니다. 소식·행사 날짜가 늘어난 오탐도 있습니다.', '');
   if (!first) L.push(...(appeared.length ? appeared.sort((a, b) => b.unpub - a.unpub).map(x => `- ${x.unpub ? '**[예상이던 회차]** ' : ''}${x.rs.slice(0, 4).join(', ')}${x.rs.length > 4 ? ` 외 ${x.rs.length - 4}건` : ''}\n  - 새 날짜: ${x.added.slice(0, MAX_NEW).join(', ')}${x.added.length > MAX_NEW ? ` 외 ${x.added.length - MAX_NEW}개` : ''}\n  - ${x.u}`) : ['없음']), '');
