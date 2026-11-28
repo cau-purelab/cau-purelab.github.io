@@ -39,6 +39,8 @@ function forms(iso) { // 같은 날짜의 흔한 표기들 (기록 날짜가 페
   return [`${M} ${d}`, `${M} ${pad(d)}`, `${d} ${M}`, `${pad(d)} ${M}`, `${S} ${d}`, `${S}. ${d}`, `${d} ${S}`, `${pad(d)} ${S}`,
     `${y}-${pad(m)}-${pad(d)}`, `${pad(m)}/${pad(d)}/${y}`, `${d}/${m}/${y}`, `${y}/${pad(m)}/${pad(d)}`, `${y}.${pad(m)}.${pad(d)}`];
 }
+// 날짜 표기가 페이지에 있는가 — 앞뒤에 숫자가 붙은 경우('14 dec' 안의 '4 dec')는 다른 날짜다
+const onPage = (text, form) => new RegExp(`(?<![0-9])${form.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}(?![0-9])`).test(text);
 const strip = t => t.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;/g, ' ').replace(/&#8211;|&ndash;/g, '-').replace(/\s+/g, ' ').toLowerCase();
 // 페이지 텍스트에서 날짜 토큰을 뽑는다. 연도가 있으면 YYYY-MM-DD, 없으면 MM-DD.
@@ -65,7 +67,9 @@ async function get(url) {
 }
 
 // ---- 점검 대상: 진행 중인 행과 그 공식 페이지. 결과 발표일은 마감 뒤에 미뤄지기도 해서 발표일이 지날 때까지 본다.
-const live = D.rows.filter(r => (r.exact ? diff(r.dl) >= 0 : r.month >= today.slice(0, 7)) || (r.notif && diff(r.notif) >= 0));
+// 범위로 적은 예상('2026-10 ~ 2026-12')은 끝 달까지 본다 — 화면(template.html의 isPast)과 같은 규칙
+const estEnd = r => ((r.dlText || '').match(/~\s*(\d{4}-\d{2})/) || [])[1] || r.month;
+const live = D.rows.filter(r => (r.exact ? diff(r.dl) >= 0 : estEnd(r) >= today.slice(0, 7)) || (r.notif && diff(r.notif) >= 0));
 const dlSoon = r => r.exact && diff(r.dl) >= 0 && diff(r.dl) <= DAYS;
 const notifSoon = r => r.notif && diff(r.notif) >= 0 && diff(r.notif) <= DAYS;
 const pagesOf = r => { const e = D.editions[r.eid] || {}; return [r.chk && r.chk.url, r.notifSrc && r.notifSrc.url, e.cfp, e.url, ...(e.src || [])].filter(u => u && /^https?:/.test(u)); };
@@ -95,7 +99,7 @@ const label = r => `${r.acr} ${r.ed} ${r.cycle}`;
     const want = [...(dlSoon(r) ? [['본문', r.dl], ...(r.abs ? [['초록', r.abs]] : [])] : []), ...(notifSoon(r) ? [['결과', r.notif]] : [])];
     const found = Object.fromEntries(want.map(([k]) => [k, false]));
     let okPages = 0;
-    for (const u of us) { const p = await page(u); if (!p.ok) continue; okPages++; for (const [k, iso] of want) if (forms(iso).some(f => p.text.includes(f))) found[k] = true; }
+    for (const u of us) { const p = await page(u); if (!p.ok) continue; okPages++; for (const [k, iso] of want) if (forms(iso).some(f => onPage(p.text, f))) found[k] = true; }
     if (!us.length) missing.push({ r, why: '링크 없음', us, want });
     else if (!okPages) missing.push({ r, why: '페이지를 읽지 못함', us, want });
     else if (!Object.values(found).every(Boolean)) missing.push({ r, why: `페이지에서 ${Object.entries(found).map(([k, v]) => `${k} ${v ? '있음' : '없음'}`).join(', ')}`, us, want });
@@ -109,7 +113,9 @@ const label = r => `${r.acr} ${r.ed} ${r.cycle}`;
   for (const u of urls) {
     const p = await page(u);
     if (!p.ok) { failed.push({ u, why: p.why }); continue; } // 읽지 못하면 기준선은 그대로 둔다
-    const tokens = dateTokens(p.text), prev = base.pages[u];
+    // 기준선에 없는 페이지(새로 추가된 공식 페이지)는 빈 기준선과 비교해 날짜를 전부 보고한다 —
+    // 그냥 넘기면 그 날짜가 보고 없이 기준선에 흡수된다(LICS 2027 CFP가 그럴 뻔했다).
+    const tokens = dateTokens(p.text), prev = base.pages[u] || (first ? null : { tokens: [] });
     next.pages[u] = { tokens: [...tokens].sort() };
     if (!prev) continue;
     const added = [...tokens].filter(t => !prev.tokens.includes(t));
@@ -121,7 +127,8 @@ const label = r => `${r.acr} ${r.ed} ${r.cycle}`;
   if (UPDATE) { fs.mkdirSync(path.dirname(BASELINE), { recursive: true }); fs.writeFileSync(BASELINE, JSON.stringify(next)); }
 
   // ---- 보고서
-  const findings = missing.length + (first ? 0 : appeared.length);
+  // 날짜가 크게 늘어난 페이지(새 CFP가 올라온 경우가 대표적)도 세야 이슈가 열린다
+  const findings = missing.length + (first ? 0 : appeared.length + restructured.length);
   const L = [];
   L.push('# 투고 플래너 주간 변경 감지', '', `기준일 ${today} (KST). 점검한 공식 페이지 ${urls.length}곳, 앞으로 ${DAYS}일 안 확정 마감 ${live.filter(dlSoon).length}건, 결과 발표 ${live.filter(notifSoon).length}건.`,
     '자동 반영은 하지 않습니다. 아래 항목의 공식 페이지를 직접 확인하고 `tools/conf-planner/data/overrides.json`(결과 발표일은 `data/notifications.json`)을 고치세요.', '');
