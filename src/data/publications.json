@@ -162,18 +162,6 @@
       "citations": 0
     },
     {
-      "title": "Stock Price Forecasting Using Graph Neural Networks Modelling Cross-Sector and Within-Sector Relationships with Sector-Specific Macroeconomic Signals",
-      "author": "Asma Sattar, M. Maqsood, M.Y. Lee, S Rho",
-      "journal": "IEEE Access",
-      "status": "Submitted, August 2026",
-      "funding_tags": [
-        "Convg_Security-26",
-        "Prof. MYLee"
-      ],
-      "year": "2026",
-      "is_progress": true
-    },
-    {
       "title": "Medical Deepfake Detection with Multiscale Spatial Transformers and Cross-Attention",
       "author": "Fizza Bukhari, Maryam Bukhari, Amna Sarwar, M. Maqsood, Mehr Yahya Durrani, Hyungjoon Kim, S Rho",
       "journal": "CMC-Computers, Materials & Continua",
