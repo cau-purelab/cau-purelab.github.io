@@ -299,11 +299,14 @@ const WD=['일','월','화','수','목','금','토'];const wday=d=>WD[new Date(u
 // 마감 시각을 한국 시간으로. AoE·UTC-12는 정의상 그날 23:59, 그 밖의 시간대는 공식 페이지에 적힌 시각(time)이
 // 있을 때만 바꾼다 — 시각을 모르면 지어내지 않고 빈 문자열을 돌려준다. 서머타임은 Intl이 반영한다.
 const ZONE={AoE:'Etc/GMT+12','UTC-12':'Etc/GMT+12',UTC:'UTC',PT:'America/Los_Angeles'};
-function kst(date,tz,time){const z=ZONE[tz],tm=time||(z==='Etc/GMT+12'?'23:59':null);if(!date||!z||!tm)return '';
+const deadlineTime=(tz,time)=>time||(ZONE[tz]==='Etc/GMT+12'?'23:59':null);
+function deadlineAt(date,tz,time){const z=ZONE[tz],tm=deadlineTime(tz,time);if(!date||!z||!tm)return null;
   const[y,m,d]=date.split('-').map(Number),[hh,mi]=tm.split(':').map(Number),guess=Date.UTC(y,m-1,d,hh,mi);
   const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(guess)).map(x=>[x.type,x.value]));
-  const k=new Date(guess-(Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-guess)+9*36e5); // 그 시간대의 벽시계 시각 → UTC → KST(UTC+9)
+  return guess-(Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-guess)} // 그 시간대의 벽시계 시각 → UTC
+function kst(date,tz,time){const at=deadlineAt(date,tz,time);if(at===null)return '';const k=new Date(at+9*36e5); // KST = UTC+9
   return `${k.getUTCMonth()+1}월 ${k.getUTCDate()}일 (${WD[k.getUTCDay()]}) ${pad2(k.getUTCHours())}:${pad2(k.getUTCMinutes())}`}
+const timeOf=(eid,dl)=>(DATA.rows.find(r=>r.eid===eid&&r.dl===dl)||{}).time;
 const kstH=(date,tz,time)=>{const s=kst(date,tz,time);return s?`<div class="sub kst">한국 시간 ${s}</div>`:''};
 const ST={open:'제출 접수 중',cfp:'CFP 공고됨',upcoming:'마감 미발표',early:'예상 일정',tba:'정보 부족',closed:'마감됨'};
 const CF={High:'공식 확정',Medium:'일부 미확인',Low:'과거 주기로 추정'};
@@ -495,13 +498,16 @@ function renderHero(){
 const icsUid=(eid,cycle,k)=>`${eid}-${encodeURIComponent((cycle||'').replace(/\s*\(예상\)/,''))}-${k}@pure.cau.ac.kr`;
 const ENC=new TextEncoder();
 function foldICS(line){const parts=[];let cur='',n=0;for(const ch of line){const k=ENC.encode(ch).length;if(n+k>(parts.length?74:75)){parts.push(cur);cur='';n=0}cur+=ch;n+=k}parts.push(cur);return parts.join('\r\n ')}
-function toICS(title,date,url,kind,uid){const d=date.replace(/-/g,''),n=new Date(utc(date)+864e5).toISOString().slice(0,10).replace(/-/g,'');
+function toICS(title,date,url,kind,uid,tz,time){const d=date.replace(/-/g,''),n=new Date(utc(date)+864e5).toISOString().slice(0,10).replace(/-/g,'');
+  const at=tz===undefined?null:deadlineAt(date,tz,time),zone=tz?' '+tz:'';
+  const when=at===null?[`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${n}`]:[`DTSTART:${new Date(at).toISOString().replace(/[-:]/g,'').slice(0,15)}Z`];
+  const memo=tz===undefined?'':at===null?`공식 마감: ${fmtK(date)}${zone}. 마감 ${tz?'시각이':'시각·시간대가'} 공식 페이지에 없어 한국 시간으로 바꾸지 못함 — 투고 전에 확인할 것`:`한국 시간 ${kst(date,tz,time)} (공식 마감: ${fmtK(date)} ${deadlineTime(tz,time)}${zone})`;
   const t=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n');
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PURE Lab//Planner//KO','BEGIN:VEVENT',`UID:${uid}`,`DTSTAMP:${TODAY.replace(/-/g,'')}T000000Z`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${n}`,`SUMMARY:${t(title)} ${kind}`,url?`URL:${url}`:'','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:7일 전','TRIGGER:-P7D','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).map(foldICS).join('\r\n')}
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PURE Lab//Planner//KO','BEGIN:VEVENT',`UID:${uid}`,`DTSTAMP:${TODAY.replace(/-/g,'')}T000000Z`,...when,`SUMMARY:${t(title)} ${kind}`,memo?`DESCRIPTION:${t(memo)}`:'',url?`URL:${url}`:'','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:7일 전','TRIGGER:-P7D','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).map(foldICS).join('\r\n')}
 function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 let lastFocus=null;
 function openDrawer(eid){const e=ED[eid];if(!e)return;const sid=eid.replace(/-\d{4}$/,''),s=SER[sid];lastFocus=document.activeElement;
-  const cyc=(e.cycles||[]).map((c,i)=>{const dd=c.paper_deadline?diff(c.paper_deadline,isAoE(e.tz)?TODAY_AOE:TODAY):null;return `<tr><td>${esc(c.name||'')}</td><td>${c.abstract_deadline?fmtD(c.abstract_deadline)+kstH(c.abstract_deadline,e.tz):'-'}</td><td>${c.paper_deadline?`<b>${fmtD(c.paper_deadline)}</b> <span class="sub">${dd<0?'지남':dd+'일 남음'}</span>${kstH(c.paper_deadline,e.tz,(DATA.rows.find(r=>r.eid===eid&&r.dl===c.paper_deadline)||{}).time)}`:`<span class="sub">${esc(c.expected_text||'미정')}</span>`}</td><td>${c.notification?`<b>${fmtD(c.notification)}</b> <span class="sub">${diff(c.notification)<0?'지남':diff(c.notification)+'일 남음'}</span>${c.notification_note?`<div class="sub">${esc(c.notification_note)}</div>`:''}`:c.notification_text?`<span class="sub">${esc(c.notification_text)}</span>`:`<span class="sub">${dd!==null&&dd<0?'-':c.notification_state==='unpub'?'미공지':'확인 못 함'}</span>`}</td><td>${dd!==null&&dd>=0?`<button class="ics" data-ics="${eid}|${i}">마감 추가</button>`:''}${c.notification&&diff(c.notification)>=0?` <button class="ics" data-k="n" data-ics="${eid}|${i}">결과 발표 추가</button>`:''}</td></tr>`}).join('');
+  const cyc=(e.cycles||[]).map((c,i)=>{const dd=c.paper_deadline?diff(c.paper_deadline,isAoE(e.tz)?TODAY_AOE:TODAY):null;return `<tr><td>${esc(c.name||'')}</td><td>${c.abstract_deadline?fmtD(c.abstract_deadline)+kstH(c.abstract_deadline,e.tz):'-'}</td><td>${c.paper_deadline?`<b>${fmtD(c.paper_deadline)}</b> <span class="sub">${dd<0?'지남':dd+'일 남음'}</span>${kstH(c.paper_deadline,e.tz,timeOf(eid,c.paper_deadline))}`:`<span class="sub">${esc(c.expected_text||'미정')}</span>`}</td><td>${c.notification?`<b>${fmtD(c.notification)}</b> <span class="sub">${diff(c.notification)<0?'지남':diff(c.notification)+'일 남음'}</span>${c.notification_note?`<div class="sub">${esc(c.notification_note)}</div>`:''}`:c.notification_text?`<span class="sub">${esc(c.notification_text)}</span>`:`<span class="sub">${dd!==null&&dd<0?'-':c.notification_state==='unpub'?'미공지':'확인 못 함'}</span>`}</td><td>${dd!==null&&dd>=0?`<button class="ics" data-ics="${eid}|${i}">마감 추가</button>`:''}${c.notification&&diff(c.notification)>=0?` <button class="ics" data-k="n" data-ics="${eid}|${i}">결과 발표 추가</button>`:''}</td></tr>`}).join('');
   const others=Object.entries(ED).filter(([k])=>k.startsWith(sid+'-')&&k!==eid).map(([k,x])=>`<a href="#" data-eid="${k}">${esc(x.label||k)}</a>`).join(', ');
   const L=[e.url&&['공식 홈페이지',e.url],e.cfp&&['CFP',e.cfp],e.sub&&['제출 시스템',e.sub],s.dblp&&['DBLP',s.dblp]].filter(Boolean).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`).join('  ');
   $('dbody').innerHTML=`<h2>${esc(e.label||eid)}${s.interest>=2?'<span class="star">★</span>':''}</h2><div class="full">${esc(s.full)}</div><div class="tags" style="margin-top:10px">${tagsH(s.tags)}${tierH(s)}${s.added?'<span class="new">NEW</span>':''}</div>
@@ -527,7 +533,7 @@ function render(){sync();if(F.tab==='timeline'){renderRunway();renderTimeline()}
 
 document.addEventListener('click',ev=>{const t=ev.target;
   if(t.closest('a[href]:not([href="#"])'))return;
-  const ic=t.closest('[data-ics]');if(ic){const[eid,i]=ic.dataset.ics.split('|'),e=ED[eid],c=e.cycles[+i],n=ic.dataset.k==='n';download(`${eid}-${(c.name||'deadline').replace(/\W+/g,'_')}${n?'-notification':''}.ics`,toICS(`${e.label} ${c.name||''}`.trim(),n?c.notification:c.paper_deadline,e.cfp||e.url,n?'결과 발표':'마감',icsUid(eid,c.name,n?'n':'d')));return}
+  const ic=t.closest('[data-ics]');if(ic){const[eid,i]=ic.dataset.ics.split('|'),e=ED[eid],c=e.cycles[+i],n=ic.dataset.k==='n';download(`${eid}-${(c.name||'deadline').replace(/\W+/g,'_')}${n?'-notification':''}.ics`,(n?toICS(`${e.label} ${c.name||''}`.trim(),c.notification,e.cfp||e.url,'결과 발표',icsUid(eid,c.name,'n')):toICS(`${e.label} ${c.name||''}`.trim(),c.paper_deadline,e.cfp||e.url,'마감',icsUid(eid,c.name,'d'),e.tz||null,timeOf(eid,c.paper_deadline))));return}
   const d=t.closest('[data-eid]');if(d){ev.preventDefault();openDrawer(d.dataset.eid);return}
   const mb=t.closest('[data-m]');if(mb){F.m=mb.dataset.m;F.open='';render();return}
   const op=t.closest('[data-open]');if(op){F.open=F.open===op.dataset.open?'':op.dataset.open;render();return}
@@ -537,7 +543,7 @@ document.addEventListener('click',ev=>{const t=ev.target;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drawer').classList.contains('open'))closeDrawer();
   if((e.key==='Enter'||e.key===' ')&&e.target.matches('.item,.ci')){e.preventDefault();openDrawer(e.target.dataset.eid)}});
 $('shade').onclick=closeDrawer;$('dx').onclick=closeDrawer;
-$('icsAll').onclick=()=>{const ev=LIVE.filter(r=>r.exact&&matchRow(r)).sort((a,b)=>a.key.localeCompare(b.key));if(!ev.length)return;const one=(r)=>toICS(`${r.acr} ${r.ed} ${r.cycle}`,r.dl,(ED[r.eid]||{}).cfp||(ED[r.eid]||{}).url,'마감',icsUid(r.eid,r.cycle,'d')).split('\r\n').filter(l=>!/^(BEGIN:VCALENDAR|VERSION|PRODID|END:VCALENDAR)/.test(l));const abs=LIVE.filter(r=>r.exact&&r.abs&&r.abs>=todayOf(r)&&matchRow(r));const oneA=r=>toICS(`${r.acr} ${r.ed} ${r.cycle}`,r.abs,(ED[r.eid]||{}).cfp||(ED[r.eid]||{}).url,'초록 마감',icsUid(r.eid,r.cycle,'a')).split('\r\n').filter(l=>!/^(BEGIN:VCALENDAR|VERSION|PRODID|END:VCALENDAR)/.test(l));download('pure-planner-deadlines.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PURE Lab//Planner//KO',...ev.flatMap(one),...abs.flatMap(oneA),'END:VCALENDAR'].join('\r\n'))};
+$('icsAll').onclick=()=>{const ev=LIVE.filter(r=>r.exact&&matchRow(r)).sort((a,b)=>a.key.localeCompare(b.key));if(!ev.length)return;const one=(r)=>toICS(`${r.acr} ${r.ed} ${r.cycle}`,r.dl,(ED[r.eid]||{}).cfp||(ED[r.eid]||{}).url,'마감',icsUid(r.eid,r.cycle,'d'),r.tz||null,r.time).split('\r\n').filter(l=>!/^(BEGIN:VCALENDAR|VERSION|PRODID|END:VCALENDAR)/.test(l));const abs=LIVE.filter(r=>r.exact&&r.abs&&r.abs>=todayOf(r)&&matchRow(r));const oneA=r=>toICS(`${r.acr} ${r.ed} ${r.cycle}`,r.abs,(ED[r.eid]||{}).cfp||(ED[r.eid]||{}).url,'초록 마감',icsUid(r.eid,r.cycle,'a'),r.tz||null).split('\r\n').filter(l=>!/^(BEGIN:VCALENDAR|VERSION|PRODID|END:VCALENDAR)/.test(l));download('pure-planner-deadlines.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PURE Lab//Planner//KO',...ev.flatMap(one),...abs.flatMap(oneA),'END:VCALENDAR'].join('\r\n'))};
 $('exact').onchange=e=>{F.exact=e.target.checked;render()};
 $('past').onchange=e=>{F.past=e.target.checked;render()};
 $('gtopic').onchange=e=>{F.topic=e.target.value||'all';render()};
