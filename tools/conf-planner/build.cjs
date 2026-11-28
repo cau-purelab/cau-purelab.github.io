@@ -96,7 +96,7 @@ for(const e of Object.values(E))for(const c of e.cycles||[]){c.notification=null
   cnt[n.date?'date':n.text?'text':n.state]++}
  // 항목이 없으면 결과일이 조용히 비어 '다음 결과 발표'에서 빠진다 — 모든 행에 date·text·state 중 하나를 둔다
  for(const r of D.rows)if(!r.notifState)miss.push(r.eid+'|'+r.cycle+' (항목 없음)');
- if(miss.length)throw new Error('data/notifications.json 항목 오류: '+miss.join(', '));console.log('결과 발표',cnt)}
+ if(miss.length)throw new Error('data/notifications.json 항목 오류: '+miss.join(', '));D.meta.notif_counts=cnt;console.log('결과 발표',cnt)}
 // --- 검증 결과 부착 (행 단위)
 const Vm=new Map();for(const v of [...JSON.parse(fs.readFileSync(path.join(__dirname,'data','checks.json'),'utf8')),...(D._v2||[])])Vm.set(v.eid+'|'+v.cycle,v);delete D._v2;
 const V=[...Vm.values()];
@@ -105,13 +105,15 @@ const override={'codaspy-2027':'ok','icml-2027':'ok','vldb-2027':'ok','colm-2027
 let n={ok:0,unpub:0,none:0};
 for(const v of V){const rs=row(v.eid,v.cycle);const k=override[v.eid]||MAP[v.status];rs.forEach(r=>{r.chk={s:k,url:v.url||null,d:v.d||CHECKED}});if(rs.length)n[k]++;
   const e=E[v.eid];if(e){(e.checks=e.checks||[]).push({cycle:v.cycle,s:k,url:v.url||null,d:v.d||CHECKED});}}
-D.meta.updated=CHECKED2;D.meta.check_counts={total:V.length,...n};
-D.meta.checked_note='11/23 72건 + 11/24 추가 대조를 공식 페이지와 맞춰 봄.';
+// 마지막 공식 확인일 = 일정 대조·결과 발표일을 공식 페이지와 맞춰 본 날 중 가장 최근(고정값이면 새 확인이 반영되지 않는다)
+D.meta.updated=D.rows.flatMap(r=>[r.chk&&r.chk.d,r.notifSrc&&r.notifSrc.d]).filter(Boolean).sort().pop();D.meta.check_counts={total:V.length,...n};
+// '출처와 변경사항' 탭: 변경 기록은 data/changelog.json. 원본 자료의 옛 갱신 메모·영문 출처 목록·지난 항목 목록은 이제 사실이 아니라 뺀다
+D.changelog=JSON.parse(fs.readFileSync(path.join(__dirname,'data','changelog.json'),'utf8'));
+D.changes={new_series:(D.changes||{}).new_series||[],excluded:(D.changes||{}).excluded||[],rank_note:(D.changes||{}).rank_note||[]};delete D.history;delete D.meta.source_policy;
 delete D.meta.seed_workbook;delete D.meta.sourcePolicy;delete D.stats; // 원본 집계는 정정 전 숫자 — 화면이 데이터에서 직접 센다
 // --- 공개용 정리: 내부 워크북 표식·파일명 제거
 for(const s of D.series){if(s.ev){delete s.ev.workbook_user_list;if('workbook_cs' in s.ev){s.ev.cs_rank=s.ev.workbook_cs;delete s.ev.workbook_cs}}
   if(s.strategy)s.strategy=s.strategy.replace(/(사용자 )?워크북 (미)?포함(\([^)]*\))?\.?\s*/g,'').replace(/\s+/g,' ').replace(/^[→\-–·,.\s]+/,'').trim();}
-D.history=(D.history||[]).filter(h=>!/xlsx/.test(JSON.stringify(h)));
 D.meta.title='Top-tier 학회 투고 플래너';delete D.meta.seed_workbook;
 const SCAN=JSON.stringify(D);if(/xlsx|워크북|workbook/i.test(SCAN))throw new Error('내부 표식이 남아 있음: '+(SCAN.match(/.{30}(xlsx|워크북|workbook).{30}/i)||[])[0]);
 const out=fs.readFileSync(path.join(__dirname,'template.html'),'utf8').replace('/*DATA*/null',()=>JSON.stringify(D));
