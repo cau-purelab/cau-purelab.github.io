@@ -10,13 +10,12 @@ const path = require('path');
 const {
   PROFILES,
   SITES_URL,
-  decodeHtml,
-  stripTags,
   normalize,
+  titlesMatch,
   venuesMatch,
   compactTextFromHtml,
   fetchText,
-  sleep,
+  fetchScholarRows,
 } = require('./lib.cjs');
 
 const OUTPUT_PATH = path.join(__dirname, '..', 'src', 'data', 'publications.json');
@@ -25,33 +24,6 @@ const JCR_SOURCES = [SITES_URL];
 
 // "Array (Submitted, August 2026)" / "Scientific Reports. Vol. 16, 1-23 (Feb. 2026)" → 괄호 앞 학술지명
 const VENUE_LINE = /^(.+?)\s*\([^()]*20\d{2}\)$/;
-
-async function fetchScholarRows(userId) {
-  const rows = [];
-
-  for (let cstart = 0; cstart < 1000; cstart += 100) {
-    const url = `https://scholar.google.com/citations?user=${userId}&hl=en&cstart=${cstart}&pagesize=100&sortby=pubdate`;
-    const html = await fetchText(url);
-    const matches = [...html.matchAll(/<tr[^>]*class="gsc_a_tr"[\s\S]*?<\/tr>/g)].map(match => match[0]);
-    if (matches.length === 0) break;
-
-    for (const row of matches) {
-      const titleMatch = row.match(/class="gsc_a_at">([\s\S]*?)<\/a>/);
-      const citeMatch = row.match(/<td class="gsc_a_c">([\s\S]*?)<\/td>/);
-      const citationText = decodeHtml(stripTags(citeMatch?.[1] || '')).trim().replace(/,/g, '');
-      const citations = citationText ? Number(citationText) : 0;
-      const title = decodeHtml(stripTags(titleMatch?.[1] || '')).trim();
-
-      if (title) {
-        rows.push({ title, citations: Number.isFinite(citations) ? citations : 0 });
-      }
-    }
-
-    await sleep(250);
-  }
-
-  return rows;
-}
 
 async function fetchJcrLabels() {
   const labels = [];
@@ -93,15 +65,7 @@ async function fetchJcrLabels() {
 
 function findJcrForTitle(title, labels) {
   const normalized = normalize(title);
-  if (!normalized) return null;
-
-  return (
-    labels.find(label => {
-      if (label.titleKey === normalized) return true;
-      const minLength = Math.min(label.titleKey.length, normalized.length);
-      return minLength >= 40 && (label.titleKey.includes(normalized) || normalized.includes(label.titleKey));
-    }) || null
-  );
+  return labels.find(label => titlesMatch(label.titleKey, normalized)) || null;
 }
 
 async function main() {
@@ -110,7 +74,7 @@ async function main() {
   const summary = {};
 
   for (const [name, userId] of Object.entries(PROFILES)) {
-    const citationRows = await fetchScholarRows(userId);
+    const citationRows = await fetchScholarRows(userId, name);
     const citationsByTitle = new Map(citationRows.map(row => [normalize(row.title), row.citations]));
 
     let citationsUpdated = 0;

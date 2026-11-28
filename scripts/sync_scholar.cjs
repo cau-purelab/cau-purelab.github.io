@@ -39,6 +39,7 @@ const {
   PREPRINT_VENUE,
   FetchError,
   fetchText,
+  fetchScholarRows,
   compactTextFromHtml,
   sleep,
 } = require('./lib.cjs');
@@ -86,15 +87,21 @@ const CONFERENCE_VENUE_LINE = /^submitted\s*\(|@/i;
  *   1) 제목 [태그] [태그]
  *   2) 저자
  *   3) 'VENUE @ 장소 (일정)' 또는 'Submitted (VENUE @ 장소)'
- * 3번째 줄이 게재처로 보이지 않으면 줄 구조가 바뀐 것이므로 조용히 넘기지 않고 멈춘다.
+ * 3번째 줄이 게재처로 보이지 않으면 그 줄을 skipped에 남기고 한 줄씩 밀어 다음 항목을 찾는다.
+ * 예전에는 거기서 멈춰, 이상한 항목 하나 뒤의 학회 논문이 모두 조용히 빠졌다.
+ * 반환: { entries, skipped } — skipped는 항목으로 읽지 못한 줄.
  */
 function parseConferenceEntries(segment) {
-  const lines = segment.split('\n').map(l => l.trim()).filter(Boolean).slice(1); // 첫 줄은 헤딩
+  // 구역 헤딩 줄은 뺀다 — 맨 앞의 학회 헤딩과, 구역 끝에 걸리는 다음 헤딩의 앞부분('[Journal] Publications (')
+  const lines = segment.split('\n').map(l => l.trim()).filter(l => l && !SECTION_HEADING.test(l));
   const entries = [];
-  for (let i = 0; i + 2 < lines.length + 2; i += 3) {
-    const [rawTitle, author, venueLine] = [lines[i], lines[i + 1], lines[i + 2]];
-    if (!rawTitle || !author || !venueLine) break;
-    if (!CONFERENCE_VENUE_LINE.test(venueLine)) break;
+  const skipped = [];
+  let i = 0;
+  while (i < lines.length) {
+    const [rawTitle, author, venueLine] = lines.slice(i, i + 3);
+    if (!venueLine) { skipped.push(...lines.slice(i)); break; }
+    if (!CONFERENCE_VENUE_LINE.test(venueLine)) { skipped.push(rawTitle); i += 1; continue; }
+    i += 3;
     const tags = [...rawTitle.matchAll(/\[([^\]]+)\]/g)].map(m => m[1].trim());
     const title = rawTitle.replace(/\[[^\]]*\]/g, '').trim();
     const submitted = /^submitted\b/i.test(venueLine);
@@ -103,7 +110,7 @@ function parseConferenceEntries(segment) {
       : venueLine;
     entries.push({ title, author, venue, status: submitted ? 'Submitted' : null, tags });
   }
-  return entries;
+  return { entries, skipped };
 }
 
 function parseSiteEntries(section, { requireStatusWords }) {
@@ -177,8 +184,13 @@ async function fetchSites() {
     conferenceError = '학회 섹션 헤딩을 찾지 못함 (페이지 구조 변경 확인 필요)';
   } else {
     const confEnd = start > confStart ? start : text.length;
-    conference = parseConferenceEntries(text.slice(confStart, confEnd));
+    const parsed = parseConferenceEntries(text.slice(confStart, confEnd));
+    conference = parsed.entries;
     if (!conference.length) conferenceError = '학회 섹션에서 항목을 하나도 파싱하지 못함 (줄 구조 변경 확인 필요)';
+    else if (parsed.skipped.length) {
+      conferenceError = `학회 섹션에서 항목 모양이 아닌 줄 ${parsed.skipped.length}개를 건너뜀 — 그 논문은 누락 감지에서 빠짐: ` +
+        parsed.skipped.slice(0, 3).map(l => `"${l.slice(0, 60)}"`).join(' / ');
+    }
   }
 
   return { inProgress, published, publishedError, conference, conferenceError };
@@ -187,35 +199,6 @@ async function fetchSites() {
 // ──────────────────────────────────────────────
 // Step B. Google Scholar — 프로필 행 + 상세 페이지
 // ──────────────────────────────────────────────
-async function fetchScholarRows(userId, name) {
-  const rows = [];
-  for (let cstart = 0; cstart < 1000; cstart += 100) {
-    const url = `https://scholar.google.com/citations?user=${userId}&hl=en&cstart=${cstart}&pagesize=100&sortby=pubdate`;
-    const html = await fetchText(url, { label: `Scholar ${name} (cstart=${cstart})` });
-    const matches = [...html.matchAll(/<tr[^>]*class="gsc_a_tr"[\s\S]*?<\/tr>/g)].map(m => m[0]);
-    if (matches.length === 0) {
-      // 첫 페이지가 0행이면 프로필이 빈 게 아니라 차단 페이지(HTTP 200 + 캡차)나 HTML 구조 변경이다.
-      // 여기서 그냥 break하면 "Scholar에 아무것도 없음"이 정상처럼 보여 조용한 성공이 된다.
-      if (cstart === 0) throw new Error(`Scholar 프로필에서 행을 하나도 파싱하지 못함 (차단 페이지 또는 HTML 구조 변경): ${name}`);
-      break; // 2페이지 이후의 0행은 목록 끝
-    }
-
-    for (const row of matches) {
-      const anchor = (row.match(/<a[^>]*class="gsc_a_at"[^>]*>/) || [''])[0];
-      const href = (anchor.match(/href="([^"]+)"/) || [])[1];
-      const title = decodeHtml(stripTags((row.match(/class="gsc_a_at">([\s\S]*?)<\/a>/) || [])[1] || '')).trim();
-      const year = (row.match(/class="gsc_a_y"[^>]*>[\s\S]*?(\d{4})/) || [])[1] || '';
-      // 행의 첫 gs_gray는 저자 목록(축약형) — 제목 변경 후보 판정의 저자 신호로 쓴다.
-      const author = decodeHtml(stripTags((row.match(/class="gs_gray">([\s\S]*?)<\/div>/) || [])[1] || '')).trim();
-      if (title) rows.push({ title, year, author, href: href ? decodeHtml(href) : null });
-    }
-    await sleep(400);
-  }
-  // 행은 찾았는데 제목을 하나도 못 뽑았다면 앵커 구조가 바뀐 것이다. 여기서 빈 배열을 돌려주면
-  // "신규 논문 0건"이 정상처럼 보인다 — 위의 0행 가드와 같은 이유로 실패로 처리한다.
-  if (!rows.length) throw new Error(`Scholar 행에서 제목을 하나도 뽑지 못함 (앵커 HTML 구조 변경 확인 필요): ${name}`);
-  return rows;
-}
 
 async function fetchScholarDetail(href) {
   const html = await fetchText('https://scholar.google.com' + href, { label: 'Scholar 상세' });
@@ -247,6 +230,15 @@ function uniqueBibKey(key, usedKeys) {
   const fallback = `${key}${usedKeys.size}`;
   usedKeys.add(fallback);
   return fallback;
+}
+
+// Scholar 상세를 본 뒤 자동 반영을 막는 사유. 신규 추가와 출판 전환이 같은 기준을 쓴다.
+// 저자에 PI가 없으면 타인/동명이인 논문이고, 게재처가 프리프린트면 아직 출판된 논문이 아니다.
+function detailSkipReason(fields, name) {
+  if (!hasPiAuthor(fields['Authors'], name)) return `저자에 PI 없음 (${(fields['Authors'] || '없음').slice(0, 60)})`;
+  const venue = ['Journal', 'Conference', 'Book', 'Source'].map(k => fields[k]).find(Boolean) || '';
+  if (PREPRINT_VENUE.test(venue)) return `프리프린트 (${venue.slice(0, 40)})`;
+  return null;
 }
 
 // Scholar 상세 필드 → BibTeX. Authors가 없으면 저자 없는 항목이 만들어지므로 null을 반환한다.
@@ -407,7 +399,7 @@ async function main() {
   } = await fetchSites();
   console.log(`   → in-review ${sites.length}건, 게재 ${sitesPublished.length}건, 학회 ${sitesConference.length}건 파싱됨`);
   if (conferenceError) {
-    report.degraded.push(`Sites 학회 섹션 파싱 실패 — 학회 논문 누락을 감지할 수 없음 (${conferenceError})`);
+    report.degraded.push(`Sites 학회 섹션을 다 읽지 못함 — 읽지 못한 학회 논문은 누락을 감지할 수 없음 (${conferenceError})`);
   }
   // 학회 섹션에 있는데 아카이브에 없는 논문을 보고한다.
   // 게재된 학회 논문은 Scholar를 통해 들어오지만 투고 중 학회 논문은 이 구역 말고 들어올 경로가 없다.
@@ -490,32 +482,33 @@ async function main() {
   }
 
   // Sites에만 있는 신규 투고 → is_progress 추가
-  // 단, 같은 실행에서 json에만 남은 진행 중 논문(__missing)과 Sites에만 있는 항목이 동시에 존재하면
-  // 제목이 바뀐 한 편이 '사라짐 + 신규 투고' 두 건으로 갈라졌을 가능성이 높다.
-  // 자동 매칭보다 사람이 제목 한 줄을 고치는 편이 안전하므로 자동 추가를 건너뛰고 보고만 한다.
+  // 단, json에만 남은 진행 중 논문(__missing)과 제목이 비슷한 항목은 제목이 바뀐 한 편이
+  // '사라짐 + 신규 투고' 두 건으로 갈라졌을 수 있다. 그 항목만 보류하고 보고한다(사람이 제목 한 줄을 고친다).
+  // 예전에는 사라진 논문이 하나라도 있으면 신규 투고를 전부 보류해, Sites에서 빠진 1편 때문에
+  // 2026-10~11 동안 새 투고 5편이 사이트에 들어오지 못했다.
   const missingProgress = progress.filter(p => p.__missing);
   const unmatchedSites = sites.filter((_, i) => !matchedSiteIdx.has(i));
-  const titleChangeSuspected = missingProgress.length > 0 && unmatchedSites.length > 0;
+  const isRenameSuspect = s => missingProgress.some(p => renameCandidate(p, s));
+  const heldSites = unmatchedSites.filter(isRenameSuspect);
 
-  if (titleChangeSuspected) {
+  if (heldSites.length) {
     report.titleChanges.push(
-      `Sites에만 있음(${unmatchedSites.length}건): ${unmatchedSites.map(s => `"${s.title.slice(0, 60)}"`).join(' / ')}`,
+      `보류(${heldSites.length}건): ${heldSites.map(s => `"${s.title.slice(0, 60)}"`).join(' / ')}`,
       `json에만 있음(${missingProgress.length}건): ${missingProgress.map(p => `"${p.title.slice(0, 60)}"`).join(' / ')}`,
-      '→ 제목 변경 가능성이 있어 신규 투고 자동 추가를 건너뜀. json 제목을 직접 맞춘 뒤 다시 실행할 것.'
+      '→ 제목이 바뀐 같은 논문일 수 있어 위 항목만 자동 추가를 건너뜀. json 제목을 직접 맞춘 뒤 다시 실행할 것.'
     );
-  } else {
-    unmatchedSites.forEach(s => {
-      report.additionsProgress.push(s.title);
-      if (APPLY) {
-        rhoPubs.unshift({
-          title: s.title, author: s.author, journal: s.journal, status: s.status,
-          funding_tags: s.funding_tags, year: s.year, is_progress: true,
-          ...(s.jcrLabel ? { jcr: s.jcrLabel.replace(/\s+/g, ' '), jcr_source: SITES_URL } : {}),
-        });
-        changed = true;
-      }
-    });
   }
+  unmatchedSites.filter(s => !isRenameSuspect(s)).forEach(s => {
+    report.additionsProgress.push(s.title);
+    if (APPLY) {
+      rhoPubs.unshift({
+        title: s.title, author: s.author, journal: s.journal, status: s.status,
+        funding_tags: s.funding_tags, year: s.year, is_progress: true,
+        ...(s.jcrLabel ? { jcr: s.jcrLabel.replace(/\s+/g, ' '), jcr_source: SITES_URL } : {}),
+      });
+      changed = true;
+    }
+  });
 
   // ── B. Scholar 프로필 수집
   // Scholar는 요청 IP에 따라 403으로 막힌다. 예전에는 여기서 죽으면 A에서 이미 파싱한 결과까지
@@ -578,6 +571,19 @@ async function main() {
           unresolvedMissing.push(jp); // 제목 변경 후보 탐색(Step D)으로 넘긴다
           continue;
         }
+        // 신규 추가와 같은 기준으로 거른다. 학회에서 떨어져 Sites에서 빠진 투고의 arXiv 사본이
+        // '게재'로 바뀌거나, 이미 실린 학회판과 같은 레코드가 한 번 더 들어가면 안 된다.
+        const preSkip = RETRACTED_REMOVED_RECORDS.has(scholarRecordId(row.href)) || isJunkTitle(row.title)
+          ? '철회 논문 또는 논문이 아님'
+          : PREPRINT_VENUE.test(row.title)
+            ? '프리프린트'
+            : pubs.some(p => p !== jp && titlesMatch(normalize(p.title), normalize(row.title)))
+              ? '아카이브의 다른 항목과 같은 Scholar 레코드'
+              : null;
+        if (preSkip) {
+          report.warnings.push(`출판 전환 보류 — ${preSkip}: "${row.title.slice(0, 60)}"`);
+          continue;
+        }
         // 전환하려면 상세의 Authors로 bibtex를 만들 수 있어야 한다. 이 확인을 --apply에서만 하면
         // 보고서는 "전환 1건"인데 실제로는 아무것도 안 바뀐 실행이 나온다 — 보고 모드에서도 똑같이 본다.
         if (!row.href) {
@@ -587,6 +593,11 @@ async function main() {
         const fields = await fetchDetailSafely(row.href, row.title);
         if (!fields) {
           report.warnings.push(`출판 전환 보류 — Scholar 상세를 가져오지 못함(상한 초과 또는 수집 실패): "${row.title.slice(0, 60)}"`);
+          continue;
+        }
+        const detailSkip = detailSkipReason(fields, name);
+        if (detailSkip) {
+          report.warnings.push(`출판 전환 보류 — ${detailSkip}: "${row.title.slice(0, 60)}"`);
           continue;
         }
         const bibtex = buildBibtex(row.title, fields, bibKeys);
@@ -648,7 +659,12 @@ async function main() {
     for (const row of newRows) {
       // 자동 추가 제외 사유 (한 줄이라도 걸리면 보고만 하고 넘어간다)
       const rowTitle = row.title.trim();
-      const skipReason = RETRACTED_REMOVED_RECORDS.has(scholarRecordId(row.href))
+      // Scholar가 같은 논문을 두 레코드로 올린 경우 — 이 실행에서 방금 추가한 논문과 겹치면 건너뛴다
+      if (existingNorms.some(en => titlesMatch(en, normalize(rowTitle)))) {
+        report.skipped.push(`[${name}] ${rowTitle.slice(0, 60)} — 이 실행에서 이미 추가한 논문과 같은 제목 (Scholar 중복 레코드)`);
+        continue;
+      }
+      const skipReason =RETRACTED_REMOVED_RECORDS.has(scholarRecordId(row.href))
         ? '철회 논문 — 아카이브에서 지운 레코드 (lib.cjs RETRACTED_REMOVED_RECORDS)'
         : isJunkTitle(rowTitle)
           ? '논문이 아님/철회 논문'
@@ -689,14 +705,9 @@ async function main() {
         continue;
       }
 
-      // 저자 게이트 — Authors에 해당 교수 이름 변형이 없으면 타인/동명이인 논문이므로 추가하지 않는다
-      if (!hasPiAuthor(fields['Authors'], name)) {
-        report.skipped.push(`[${name}] ${rowTitle.slice(0, 60)} — 저자에 PI 없음 (${(fields['Authors'] || '없음').slice(0, 60)})`);
-        continue;
-      }
-      const venue = ['Journal', 'Conference', 'Book', 'Source'].map(k => fields[k]).find(Boolean) || '';
-      if (PREPRINT_VENUE.test(venue)) {
-        report.skipped.push(`[${name}] ${rowTitle.slice(0, 60)} — 프리프린트 (${venue.slice(0, 40)})`);
+      const detailSkip = detailSkipReason(fields, name);
+      if (detailSkip) {
+        report.skipped.push(`[${name}] ${rowTitle.slice(0, 60)} — ${detailSkip}`);
         continue;
       }
       const bibtex = buildBibtex(rowTitle, fields, bibKeys);
@@ -706,6 +717,7 @@ async function main() {
       }
 
       report.additionsPublished.push(`[${name}] ${rowTitle.slice(0, 70)} (${row.year || '?'})`);
+      existingNorms.push(normalize(rowTitle));
       if (APPLY) {
         const insertAt = pubs.findIndex(p => !p.is_progress);
         pubs.splice(insertAt === -1 ? pubs.length : insertAt, 0, {
@@ -813,11 +825,9 @@ async function main() {
     return exitCode;
   }
 
-  fs.writeFileSync(JSON_PATH, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
-
-  // 사후 검증: JSON 유효성 + 중복 검사 (작업 규칙 4)
-  const reparsed = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8'));
-  for (const [name, pubs] of Object.entries(reparsed)) {
+  // 중복 검사는 쓰기 전에 한다(작업 규칙 4). 쓰고 나서 멈추면 "종료 코드 1 = 반영 없음" 규약이 깨지고
+  // 로컬 --apply는 중복이 든 파일을 남긴다.
+  for (const [name, pubs] of Object.entries(data)) {
     const seenT = new Set(); const seenB = new Set();
     for (const p of pubs) {
       const tn = normalize(p.title);
@@ -831,6 +841,8 @@ async function main() {
     }
     console.log(`검증 OK: ${name} ${pubs.length}건, 중복 없음`);
   }
+  fs.writeFileSync(JSON_PATH, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
+  JSON.parse(fs.readFileSync(JSON_PATH, 'utf8')); // 쓴 결과가 유효한 JSON인지
 
   // PUBLICATIONS_UPDATED_AT 자동 갱신 (로컬 날짜 기준)
   const now = new Date();
@@ -858,4 +870,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { buildBibtex, escapeBib, uniqueBibKey, collectBibKeys, checkConstants, findRenameCandidates };
+module.exports = { parseConferenceEntries, detailSkipReason }; // scripts/test_sync.cjs가 쓴다

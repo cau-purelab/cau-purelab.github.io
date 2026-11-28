@@ -215,9 +215,12 @@ function isJunkTitle(title) {
 function hasPiAuthor(authorsText, piName) {
   const variants = PI_NAME_VARIANTS[piName];
   if (!variants) return true; // 등록되지 않은 프로필에는 게이트를 적용하지 않음
-  const haystack = normalize(authorsText || '');
-  if (!haystack) return false; // Authors 부재 → 검증 불가이므로 추가하지 않음
-  return variants.some(variant => haystack.includes(normalize(variant)));
+  // 저자를 한 명씩 통째로 비교한다. 이어 붙인 문자열에서 찾으면 'Charles Rhodes'도 'S Rho'로 걸린다.
+  // 'Rho, Seungmin'처럼 쉼표가 성과 이름을 가르는 표기는 이웃한 두 조각을 붙여서도 본다.
+  const parts = String(authorsText || '').split(/[,;，；]|\band\b/i).map(normalize).filter(Boolean);
+  if (!parts.length) return false; // Authors 부재 → 검증 불가이므로 추가하지 않음
+  const names = new Set([...parts, ...parts.slice(1).map((part, i) => parts[i] + part)]);
+  return variants.some(variant => names.has(normalize(variant)));
 }
 
 // 학술지명 비교 — 표기 차이(권/호/구두점)를 무시하고 한쪽이 다른 쪽을 포함하면 같은 학술지로 본다
@@ -358,11 +361,42 @@ async function fetchText(url, { attempts = FETCH_ATTEMPTS, label = url } = {}) {
   throw failure;
 }
 
+// Scholar 프로필의 논문 행 전부(100행씩 최대 1000행). sync_scholar.cjs와 update_scholar_metrics.cjs가 함께 쓴다.
+async function fetchScholarRows(userId, name) {
+  const rows = [];
+  for (let cstart = 0; cstart < 1000; cstart += 100) {
+    const url = `https://scholar.google.com/citations?user=${userId}&hl=en&cstart=${cstart}&pagesize=100&sortby=pubdate`;
+    const html = await fetchText(url, { label: `Scholar ${name} (cstart=${cstart})` });
+    const matches = [...html.matchAll(/<tr[^>]*class="gsc_a_tr"[\s\S]*?<\/tr>/g)].map(m => m[0]);
+    if (matches.length === 0) {
+      // 첫 페이지가 0행이면 프로필이 빈 게 아니라 차단 페이지(HTTP 200 + 캡차)나 HTML 구조 변경이다.
+      // 여기서 그냥 break하면 "Scholar에 아무것도 없음"이 정상처럼 보여 조용한 성공이 된다.
+      if (cstart === 0) throw new Error(`Scholar 프로필에서 행을 하나도 파싱하지 못함 (차단 페이지 또는 HTML 구조 변경): ${name}`);
+      break; // 2페이지 이후의 0행은 목록 끝
+    }
+
+    for (const row of matches) {
+      const anchor = (row.match(/<a[^>]*class="gsc_a_at"[^>]*>/) || [''])[0];
+      const href = (anchor.match(/href="([^"]+)"/) || [])[1];
+      const title = decodeHtml(stripTags((row.match(/class="gsc_a_at">([\s\S]*?)<\/a>/) || [])[1] || '')).trim();
+      const year = (row.match(/class="gsc_a_y"[^>]*>[\s\S]*?(\d{4})/) || [])[1] || '';
+      // 행의 첫 gs_gray는 저자 목록(축약형) — 제목 변경 후보 판정의 저자 신호로 쓴다.
+      const author = decodeHtml(stripTags((row.match(/class="gs_gray">([\s\S]*?)<\/div>/) || [])[1] || '')).trim();
+      const citationText = decodeHtml(stripTags((row.match(/<td class="gsc_a_c">([\s\S]*?)<\/td>/) || [])[1] || '')).trim().replace(/,/g, '');
+      const citations = Number(citationText) || 0;
+      if (title) rows.push({ title, year, author, href: href ? decodeHtml(href) : null, citations });
+    }
+    await sleep(400);
+  }
+  // 행은 찾았는데 제목을 하나도 못 뽑았다면 앵커 구조가 바뀐 것이다. 여기서 빈 배열을 돌려주면
+  // "신규 논문 0건"이 정상처럼 보인다 — 위의 0행 가드와 같은 이유로 실패로 처리한다.
+  if (!rows.length) throw new Error(`Scholar 행에서 제목을 하나도 뽑지 못함 (앵커 HTML 구조 변경 확인 필요): ${name}`);
+  return rows;
+}
+
 module.exports = {
   PROFILES,
   SITES_URL,
-  USER_AGENT,
-  PI_NAME_VARIANTS,
   FRONT_MATTER_TITLE,
   RETRACTED_TITLE,
   RETRACTED_PREFIX,
@@ -372,10 +406,6 @@ module.exports = {
   stripTags,
   normalize,
   titlesMatch,
-  titleTokens,
-  titleSimilarity,
-  authorKeys,
-  authorSimilarity,
   renameCandidate,
   isJunkTitle,
   hasPiAuthor,
@@ -385,5 +415,6 @@ module.exports = {
   compactTextFromHtml,
   FetchError,
   fetchText,
+  fetchScholarRows,
   sleep,
 };
