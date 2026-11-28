@@ -369,7 +369,7 @@ function renderCal(){
   const byDay={};dl.forEach(r=>(byDay[r.dl]=byDay[r.dl]||[]).push(r));
   const absRows=[...LIVE,...PAST].filter(r=>r.exact&&r.abs&&r.abs.slice(0,7)===m&&matchSeries(r.sid)&&win(r)&&(r.abs>=TODAY||F.past||m===TODAY.slice(0,7)));
   const absBy={};absRows.forEach(r=>(absBy[r.abs]=absBy[r.abs]||[]).push(r));
-  const resRows=LIVE.filter(r=>r.notif&&r.notif.slice(0,7)===m&&matchSeries(r.sid)),resBy={};resRows.forEach(r=>(resBy[r.notif]=resBy[r.notif]||[]).push(r));
+  const resRows=ALL.filter(r=>r.notif&&r.notif.slice(0,7)===m&&matchSeries(r.sid)),resBy={};resRows.forEach(r=>(resBy[r.notif]=resBy[r.notif]||[]).push(r));
   const confs=DATA.confs.filter(c=>c.exact&&c.start&&matchSeries(c.sid)&&c.start<=last&&(c.end||c.start)>=first);
   const und=LIVE.filter(r=>!r.exact&&r.month===m&&matchRow(r));
   // month nav: 이번 달부터 12개월
@@ -467,7 +467,7 @@ function renderHero(){
   const lab=LIVE.filter(r=>r.exact&&isLab(SER[r.sid])).sort((a,b)=>a.key.localeCompare(b.key)||a.acr.localeCompare(b.acr));
   const next=lab.slice(0,3);
   const w30=LIVE.filter(r=>r.exact&&r.days<=30),lab30=w30.filter(r=>isLab(SER[r.sid]));
-  const nres=LIVE.filter(r=>r.notif&&r.notif>=TODAY).sort((a,b)=>(isLab(SER[b.sid])-isLab(SER[a.sid]))||a.notif.localeCompare(b.notif)).slice(0,3).sort((a,b)=>a.notif.localeCompare(b.notif));
+  const nres=ALL.filter(r=>r.notif&&r.notif>=TODAY).sort((a,b)=>(isLab(SER[b.sid])-isLab(SER[a.sid]))||a.notif.localeCompare(b.notif)).slice(0,3).sort((a,b)=>a.notif.localeCompare(b.notif));
   const cc=M.check_counts,unchecked=LIVE.filter(r=>!r.chk).length;
   const nl=r=>`<div class="nl"><b data-eid="${r.eid}">${esc(r.acr)} ${r.ed} ${esc(r.cycle)}</b><span class="d">${fmtK(r.dl)} (${wday(r.dl)})${r.tz?' '+esc(r.tz):''}</span><span class="dd ${urg(r.days)}">${r.days?'D-'+r.days:'오늘 마감'}</span></div>`;
   $('heroKV').innerHTML=`
@@ -511,7 +511,7 @@ function render(){sync();if(F.tab==='timeline'){renderRunway();renderTimeline()}
 
 document.addEventListener('click',ev=>{const t=ev.target;
   if(t.closest('a[href]:not([href="#"])'))return;
-  const ic=t.closest('[data-ics]');if(ic){const[eid,i]=ic.dataset.ics.split('|'),e=ED[eid],c=e.cycles[+i];download(`${eid}-${(c.name||'deadline').replace(/\W+/g,'_')}${t.closest('[data-ics]').dataset.k==='n'?'-notification':''}.ics`,t.closest('[data-ics]').dataset.k==='n'?toICS(`${e.label} ${c.name||''}`.trim(),c.notification,e.cfp||e.url,'결과 발표'):toICS(`${e.label} ${c.name||''}`.trim(),c.paper_deadline,e.cfp||e.url));return}
+  const ic=t.closest('[data-ics]');if(ic){const[eid,i]=ic.dataset.ics.split('|'),e=ED[eid],c=e.cycles[+i],n=ic.dataset.k==='n';download(`${eid}-${(c.name||'deadline').replace(/\W+/g,'_')}${n?'-notification':''}.ics`,toICS(`${e.label} ${c.name||''}`.trim(),n?c.notification:c.paper_deadline,e.cfp||e.url,n?'결과 발표':'마감'));return}
   const d=t.closest('[data-eid]');if(d){ev.preventDefault();openDrawer(d.dataset.eid);return}
   const mb=t.closest('[data-m]');if(mb){F.m=mb.dataset.m;F.open='';render();return}
   const op=t.closest('[data-open]');if(op){F.open=F.open===op.dataset.open?'':op.dataset.open;render();return}
