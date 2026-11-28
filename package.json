@@ -7,10 +7,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:pages": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/create-pages-404.cjs && node scripts/prerender.cjs && node scripts/create-rss.cjs",
+    "build:pages": "export BUILD_DATE=${BUILD_DATE:-$(date -u +%F)} && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/create-pages-404.cjs && node scripts/prerender.cjs && node scripts/create-rss.cjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "validate": "node scripts/site.cjs && node scripts/validate_data.cjs"
+    "validate": "node scripts/site.cjs && node scripts/validate_data.cjs",
+    "test": "node scripts/test_sync.cjs"
   },
   "dependencies": {
     "lucide-react": "^0.577.0",

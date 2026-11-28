@@ -61,6 +61,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # 토큰을 .git/config에 남기지 않는다. 아래 npm ci가 돌리는 패키지 설치 스크립트가 그 토큰(main push·배포 호출 권한)을
+          # 읽을 수 있기 때문이다. PR 단계(create-pull-request)는 자기 token 입력으로 인증을 따로 설정하고,
+          # gh 명령은 GH_TOKEN 환경 변수를 쓰므로 영향이 없다.
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -100,15 +105,23 @@ jobs:
         # dry_run에서는 이 스크립트가 publications.json을 무조건 덮어쓰므로 돌리지 않는다.
         # sync가 부분 성공(2)이면 Scholar가 막힌 것이라 여기서도 막힌다 — 돌려서 job을 죽이면
         # 위에서 저장한 Sites 변경까지 함께 잃는다.
+        # sync가 성공해도 몇 초 뒤 이 요청은 막힐 수 있다(차단은 요청마다 운이다). 그래서 실패해도 job을 멈추지
+        # 않는다 — 이 스크립트는 끝에서 한 번만 파일을 쓰므로 실패하면 citation만 이번 회차에 갱신되지 않는다.
         if: env.DRY_RUN != 'true' && steps.sync.outputs.status == '0'
+        continue-on-error: true
         shell: bash
         run: node scripts/update_scholar_metrics.cjs 2>&1 | tee "$RUNNER_TEMP/metrics-report.txt"
+
+      - name: Collect — note skipped metrics
+        if: steps.metrics.outcome == 'failure'
+        run: echo "::warning::citation·JCR 갱신이 실패해 이번 회차에는 건너뛰었다 (Sites·Scholar 동기화분은 그대로 반영)"
 
       # ── 검증 ── 수집 결과가 배포 게이트를 통과하는지 여기서 먼저 본다.
       - name: Verify — config and data
         id: verify
         shell: bash
         run: |
+          npm test
           node scripts/site.cjs
           node scripts/validate_data.cjs
 
@@ -119,8 +132,6 @@ jobs:
         id: build
         if: env.DRY_RUN != 'true'
         shell: bash
-        env:
-          VITE_BASE_PATH: /
         run: |
           if [ -z "$(git status --porcelain -- src/data/publications.json src/constants.tsx)" ]; then
             echo "데이터 변경 없음 — 빌드 검증 생략"
@@ -129,6 +140,7 @@ jobs:
           npm ci --legacy-peer-deps
           npm run typecheck
           npm run build:pages
+          bash scripts/check-build.sh
 
       # ── PR ── add-paths에 src/constants.tsx를 남겨 두는 이유:
       # PUBLICATIONS_UPDATED_AT을 sync 스크립트가 constants.tsx에서 갱신한다.
@@ -198,7 +210,9 @@ jobs:
           MERGE_OUTCOME: ${{ steps.merge.outcome }}
           DEPLOY_OUTCOME: ${{ steps.deploy.outcome }}
         run: |
-          if [ "$SYNC_OUTCOME" = failure ] || [ "$METRICS_OUTCOME" = failure ]; then
+          # 지표 단계는 continue-on-error라 job을 실패시키지 않는다 — 그 결과로 원인을 고르면
+          # 뒤 단계(빌드·머지)의 실패가 '수집 차단'으로 잘못 분류된다.
+          if [ "$SYNC_OUTCOME" = failure ]; then
             # lib.cjs의 FetchError 메시지 형식은 `HTTP <상태> — <라벨>`이다.
             # 예전 형식('Failed to fetch ...: 403')을 보던 패턴은 아무것도 잡지 못해
             # 차단 실패가 '차단 외'로 잘못 분류됐다.
@@ -252,8 +266,8 @@ jobs:
       # 열린 실패 이슈 = 지금 실패 중이라는 뜻을 유지해야 연속 실패가 신호로 읽힌다.
       # 이 단계가 녹색 실행을 빨갛게 만들면 안 되므로 전부 `|| true`.
       - name: Close the failure issue on success
-        # 시험 실행이나 부분 성공(Scholar 미수집)으로 닫으면 "고쳐졌다"는 거짓 신호가 된다.
-        if: success() && env.DRY_RUN != 'true' && steps.sync.outputs.status == '0'
+        # 시험 실행이나 부분 성공(Scholar 미수집)·지표 갱신 실패로 닫으면 "고쳐졌다"는 거짓 신호가 된다.
+        if: success() && env.DRY_RUN != 'true' && steps.sync.outputs.status == '0' && steps.metrics.outcome != 'failure'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}

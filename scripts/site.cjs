@@ -21,7 +21,6 @@ const SITE_URL = 'https://pure.cau.ac.kr';
 const CUSTOM_DOMAIN = 'pure.cau.ac.kr';
 
 const OG_IMAGE_PATH = '/assets/og-image.png'; // 1200x630 PNG
-const OG_IMAGE_SIZE = { width: 1200, height: 630, type: 'image/png' };
 
 // 라우트별 <title>·description의 단일 출처. 프런트엔드 SEO 컴포넌트(src/components/SEO.tsx)도
 // 같은 파일을 읽으므로, 정적 HTML(크롤러)과 Helmet(브라우저·JS 렌더링 크롤러)이 같은 값을 낸다.
@@ -91,9 +90,11 @@ function readNewsItems() {
   if (start === -1) {
     throw new Error('constants.tsx에서 NEWS 배열 선언을 찾지 못함 — 이름이 바뀌었는지 확인 필요');
   }
-  const arrayStart = src.indexOf('[', start);
-  const arrayEnd = src.indexOf('];', arrayStart);
-  const block = src.slice(arrayStart, arrayEnd === -1 ? undefined : arrayEnd);
+  // 주석으로 막아 둔 항목(초안)은 뉴스가 아니다. 주석을 먼저 지운다 — 줄 주석은 줄 맨 앞의 것만
+  // 지워 문자열 안의 'https://'를 건드리지 않는다.
+  const rest = src.slice(src.indexOf('[', start)).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  const arrayEnd = rest.indexOf('];');
+  const block = rest.slice(0, arrayEnd === -1 ? undefined : arrayEnd);
 
   // 작은따옴표와 큰따옴표를 모두 읽는다. 한쪽만 읽던 때, 큰따옴표로 적은 항목이
   // 조용히 사라져 feed.xml에서 한 건이 빠진 적이 있다.
@@ -137,7 +138,7 @@ function isoDate(date) {
 
 /** 라우트의 lastmod 값을 실제 날짜 문자열로 변환 */
 function resolveLastmod(kind) {
-  const buildDate = isoDate(new Date());
+  const buildDate = process.env.BUILD_DATE || isoDate(new Date()); // build:pages가 한 번 정한 날짜
   const pubs = readPublicationsUpdatedAt();
   let news = null;
   try {
@@ -186,7 +187,6 @@ module.exports = {
   SITE_URL,
   CUSTOM_DOMAIN,
   OG_IMAGE_PATH,
-  OG_IMAGE_SIZE,
   ROUTES,
   NOT_FOUND,
   readLabUrl,
