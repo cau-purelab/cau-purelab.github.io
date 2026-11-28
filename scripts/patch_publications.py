@@ -16,7 +16,19 @@ OUTPUT_PATH = os.path.join(os.path.dirname(__file__), '..', 'src', 'data', 'publ
 
 
 def normalize(title: str) -> str:
-    return re.sub(r'[^a-z0-9]', '', title.lower())
+    # 글자·숫자만 남긴다(한글 포함 — 예전 [^a-z0-9]는 한글 제목을 ''로 만들어 '이미 있음'으로 건너뛰었다).
+    # scripts/lib.cjs의 normalize와 같은 규칙이다.
+    return re.sub(r'[\W_]+', '', title.lower())
+
+
+def find_one(pubs: list, match: str) -> int:
+    """제목에 match가 들어간 논문이 정확히 한 편일 때만 그 위치를 돌려준다.
+    'TRUST'처럼 짧은 조각은 여러 논문에 걸려 엉뚱한 논문까지 고치므로 멈춘다."""
+    hits = [i for i, p in enumerate(pubs) if match.lower() in p.get('title', '').lower()]
+    if len(hits) != 1:
+        titles = ' / '.join(pubs[i]['title'][:50] for i in hits[:5])
+        sys.exit(f"[STOP] '{match}'에 맞는 논문이 {len(hits)}편이다 — 제목 조각을 더 길게 적을 것. {titles}")
+    return hits[0]
 
 
 # ──────────────────────────────────────────────────────────────
@@ -62,32 +74,32 @@ def main():
 
     # 1. 필드 수정
     for patch in FIELD_PATCHES:
-        for pub in rho_pubs:
-            if patch["match"].lower() in pub.get("title", "").lower():
-                for field, val in patch["updates"].items():
-                    old = pub.get(field, "")
-                    if old != val:
-                        pub[field] = val
-                        print(f"[FIXED] {pub['title'][:55]}")
-                        print(f"   {field}: '{old}' -> '{val}'")
-                        print(f"   reason: {patch['reason']}")
-                        changed += 1
+        pub = rho_pubs[find_one(rho_pubs, patch["match"])]
+        for field, val in patch["updates"].items():
+            old = pub.get(field, "")
+            if old != val:
+                pub[field] = val
+                print(f"[FIXED] {pub['title'][:55]}")
+                print(f"   {field}: '{old}' -> '{val}'")
+                print(f"   reason: {patch['reason']}")
+                changed += 1
 
     # 2. is_progress → 출판 전환
     for conv in CONVERT_TO_PUBLISHED:
-        for i, pub in enumerate(rho_pubs):
-            if conv["match"].lower() in pub.get("title", "").lower():
-                if pub.get("is_progress"):
-                    preserved_tags = pub.get("funding_tags", [])
-                    rho_pubs[i] = {
-                        "title": pub["title"],
-                        "url": conv["url"],
-                        "bibtex": conv["bibtex"],
-                        "funding_tags": preserved_tags,
-                    }
-                    print(f"[CONVERTED] {pub['title'][:55]}")
-                    print(f"   reason: {conv['reason']}")
-                    changed += 1
+        i = find_one(rho_pubs, conv["match"])
+        pub = rho_pubs[i]
+        if not pub.get("is_progress"):
+            print(f"[SKIP] already published: {pub['title'][:55]}")
+            continue
+        rho_pubs[i] = {
+            "title": pub["title"],
+            "url": conv["url"],
+            "bibtex": conv["bibtex"],
+            "funding_tags": pub.get("funding_tags", []),
+        }
+        print(f"[CONVERTED] {pub['title'][:55]}")
+        print(f"   reason: {conv['reason']}")
+        changed += 1
 
     # 3. 신규 is_progress 추가 (중복 체크)
     for prog in NEW_PROGRESS_PAPERS:

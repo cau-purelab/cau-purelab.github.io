@@ -81,7 +81,12 @@ async function main() {
     } catch (error) {
       console.warn(`[${name}] Scholar 목록을 읽지 못해 citation 갱신을 건너뜀 (JCR 라벨은 갱신): ${error.message}`);
     }
-    const citationsByTitle = new Map(citationRows.map(row => [normalize(row.title), row.citations]));
+    // Scholar가 같은 논문을 두 레코드로 올리면(전에 14건 정리) 떠돌이 레코드의 작은 값이 진짜 값을 덮는다 — 큰 값을 남긴다
+    const citationsByTitle = new Map();
+    for (const row of citationRows) {
+      const key = normalize(row.title);
+      citationsByTitle.set(key, Math.max(citationsByTitle.get(key) || 0, row.citations));
+    }
 
     let citationsUpdated = 0;
     let jcrUpdated = 0;

@@ -387,7 +387,7 @@ async function main() {
   const report = {
     updates: [], authorDiffs: [], conversions: [], additionsProgress: [], titleChanges: [],
     renames: [], additionsPublished: [], unknownYear: [], skipped: [], urlBackfills: [], warnings: [],
-    conferenceMissing: [], elsewhereDiffs: [], retractions: [],
+    conferenceMissing: [], elsewhereDiffs: [], retractions: [], contained: [],
     degraded: [], constants: [],
   };
   const bibKeys = collectBibKeys(data); // 신규 생성 bibtex 키 충돌 방지
@@ -645,7 +645,10 @@ async function main() {
       if (!RETRACTED_TITLE.test(row.title)) continue;
       const original = normalize(row.title.replace(RETRACTED_PREFIX, ''));
       const hit = pubs.find(p => !p.is_progress && titlesMatch(normalize(p.title), original));
-      if (hit) report.retractions.push(`[${name}] ${hit.title.slice(0, 70)}\n      Scholar: ${row.title.slice(0, 80)}`);
+      // 제목이 같은 게 아니라 한쪽이 다른 쪽을 포함할 뿐이면 다른 논문일 수 있다('Smart health monitoring…' 챕터가
+      // 철회된 FGCS 논문과 40자 포함으로 엮인다). 지우기 전에 확인하라고 표시한다.
+      const partial = hit && normalize(hit.title) !== original ? ' ⚠ 제목 일부만 일치 — 다른 논문일 수 있으니 확인 후 지울 것' : '';
+      if (hit) report.retractions.push(`[${name}] ${hit.title.slice(0, 70)}${partial}\n      Scholar: ${row.title.slice(0, 80)}`);
     }
 
     // url이 비어 있는 기존 출판 항목 → Scholar 링크로 보강 (모든 교수 대상)
@@ -664,7 +667,13 @@ async function main() {
     const autoAdd = AUTO_ADD_PROFILES.includes(name);
     const newRows = scholarRows.filter(r => {
       const rn = normalize(r.title);
-      return rn.length >= 15 && !existingNorms.some(en => titlesMatch(en, rn));
+      if (rn.length < 15) return false;
+      const hit = existingNorms.find(en => titlesMatch(en, rn));
+      // 제목이 같아서가 아니라 한쪽이 다른 쪽을 포함해서 같은 논문으로 본 행 — 확장판처럼 다른 논문일 수 있어
+      // 조용히 버리지 않고 보고에 남긴다. 자동 추가 대상 연도만 본다: 그보다 오래된 행은 'Research Article …',
+      // 'Erratum to: …' 같은 이미 아는 중복 레코드(2026-11 기준 15건 넘음)라 매번 같은 목록이 진짜 신호를 묻는다.
+      if (hit && hit !== rn && Number(r.year) >= MIN_AUTO_ADD_YEAR) report.contained.push(`[${name}] ${r.title.slice(0, 70)} (${r.year})`);
+      return !hit;
     });
     for (const row of newRows) {
       // 자동 추가 제외 사유 (한 줄이라도 걸리면 보고만 하고 넘어간다)
@@ -805,6 +814,7 @@ async function main() {
   // 잘리면 볼 사람이 없다 — 학회 누락도 전부 출력한다.
   section('Sites 학회 섹션에 있으나 아카이브에 없음 (수동 추가 필요)', report.conferenceMissing, x => x, Infinity);
   section('진행 중 논문이 Sites 다른 구역에 있고 값이 다름 (자동 반영 안 함)', report.elsewhereDiffs, x => x, Infinity);
+  section('기존 항목과 제목이 포함 관계라 같은 논문으로 본 Scholar 행 (다른 논문이면 수동 추가)', report.contained);
   section('자동 추가 제외 (필터/저자 게이트)', report.skipped);
   section('빈 URL 보강 (Scholar 링크)', report.urlBackfills);
   section('경고', report.warnings);
