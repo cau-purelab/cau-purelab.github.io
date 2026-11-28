@@ -288,7 +288,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TODAY=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
 const utc=d=>{const[y,m,dd]=d.split('-').map(Number);return Date.UTC(y,m-1,dd)};
-const diff=d=>Math.round((utc(d)-utc(TODAY))/864e5);
+const TODAY_AOE=new Intl.DateTimeFormat('sv-SE',{timeZone:'Etc/GMT+12'}).format(new Date()); // AoE = UTC-12
+const isAoE=tz=>/AoE|UTC-12/i.test(tz||'');
+const diff=(d,t=TODAY)=>Math.round((utc(d)-utc(t))/864e5);
 const KOM=m=>{const[y,mm]=m.split('-');return `${y}년 ${+mm}월`};
 const fmtD=d=>d?d.replace(/-/g,'.'):'';
 const fmtK=d=>{const[,m,dd]=d.split('-');return `${+m}월 ${+dd}일`};
@@ -309,8 +311,10 @@ function shape(tag,color,filled,size){const sw=filled?0:1.8,f=filled?color:'none
 const TAGN={AI:'AI',Security:'Security',CS:'CS'};
 const tagsH=t=>t.map(x=>`<span class="t">${shape(x,COL[x],true,11)}${TAGN[x]}</span>`).join('');
 
-const ALL=DATA.rows.map(r=>({...r,days:diff(r.key)}));
-const isPast=r=>r.exact?r.days<0:r.month<TODAY.slice(0,7);
+const todayOf=r=>r.exact&&isAoE(r.tz)?TODAY_AOE:TODAY;
+const ALL=DATA.rows.map(r=>({...r,days:diff(r.key,todayOf(r))}));
+const estEnd=r=>((r.dlText||'').match(/~\s*(\d{4}-\d{2})/)||[])[1]||r.month;
+const isPast=r=>r.exact?r.days<0:estEnd(r)<TODAY.slice(0,7);
 const PAST=ALL.filter(isPast).map(r=>({...r,past:true})), LIVE=ALL.filter(r=>!isPast(r));
 const F={m:TODAY.slice(0,7),open:'',tag:'all',focus:'star',tier:'all',win:'all',exact:false,past:false,q:'',topic:'all',tab:'timeline'};
 const isLab=s=>s.interest>=2||s.ptrel==='core';
@@ -355,7 +359,7 @@ function itemH(r){const s=SER[r.sid],e=ED[r.eid]||{};
 
 const GROUPS=[[14,'2주 안'],[30,'한 달 안'],[90,'3개월 안'],[182,'6개월 안'],[365,'1년 안'],[1e9,'그 이후']];
 const pad2=n=>String(n).padStart(2,'0');
-function absChipH(r){const s=SER[r.sid],past=r.abs<TODAY;
+function absChipH(r){const s=SER[r.sid],past=r.abs<todayOf(r);
   return `<button class="cc abs ${past?'past':''}" data-eid="${r.eid}" title="${esc(r.acr+' '+r.ed+' '+r.cycle+' 초록 마감, 최종 제출 '+fmtK(r.dl))}">${shape(s.tags[0],'#8a9bab',false,11)}${esc(r.acr)} 초록</button>`}
 function chipH(r){const s=SER[r.sid],c=r.past?'#8a9bab':r.days<=30?'var(--hot)':r.days<=60?'var(--warm)':'var(--calm)';
   return `<button class="cc ${r.past?'past':urg(r.days)}" data-eid="${r.eid}" title="${esc(r.acr+' '+r.ed+' '+r.cycle+(r.past?'':', '+r.days+'일 남음'))}">${shape(s.tags[0],c,true,11)}${esc(r.acr)}</button>`}
@@ -367,7 +371,7 @@ function renderCal(){
   const win=r=>!(F.win!=='all'&&r.days>+F.win);
   const dl=[...LIVE,...PAST].filter(r=>r.exact&&r.month===m&&matchSeries(r.sid)&&win(r)).filter(r=>!r.past||F.past||r.days>=-31);
   const byDay={};dl.forEach(r=>(byDay[r.dl]=byDay[r.dl]||[]).push(r));
-  const absRows=[...LIVE,...PAST].filter(r=>r.exact&&r.abs&&r.abs.slice(0,7)===m&&matchSeries(r.sid)&&win(r)&&(r.abs>=TODAY||F.past||m===TODAY.slice(0,7)));
+  const absRows=[...LIVE,...PAST].filter(r=>r.exact&&r.abs&&r.abs.slice(0,7)===m&&matchSeries(r.sid)&&win(r)&&(r.abs>=todayOf(r)||F.past||m===TODAY.slice(0,7)));
   const absBy={};absRows.forEach(r=>(absBy[r.abs]=absBy[r.abs]||[]).push(r));
   const resRows=ALL.filter(r=>r.notif&&r.notif.slice(0,7)===m&&matchSeries(r.sid)),resBy={};resRows.forEach(r=>(resBy[r.notif]=resBy[r.notif]||[]).push(r));
   const confs=DATA.confs.filter(c=>c.exact&&c.start&&matchSeries(c.sid)&&c.start<=last&&(c.end||c.start)>=first);
@@ -376,7 +380,7 @@ function renderCal(){
   const ms=[];let[y,mm]=TODAY.split('-').map(Number);for(let i=0;i<12;i++){ms.push(`${y}-${pad2(mm)}`);if(++mm>12){mm=1;y++}}
   if(!ms.includes(m))ms.unshift(m);
   const cnt=k=>[...LIVE,...PAST].filter(r=>r.exact&&r.month===k&&matchSeries(r.sid)&&win(r)&&(!r.past||F.past)).length;
-  let h=`<div class="cal-h"><h2>${KOM(m)}</h2><span>확정 마감 ${dl.filter(r=>!r.past).length}건, 초록 마감 ${absRows.filter(r=>r.abs>=TODAY).length}건, 결과 발표 ${resRows.length}건, 개최 ${confs.length}건, 날짜 미정 ${und.length}건</span></div>
+  let h=`<div class="cal-h"><h2>${KOM(m)}</h2><span>확정 마감 ${dl.filter(r=>!r.past).length}건, 초록 마감 ${absRows.filter(r=>r.abs>=todayOf(r)).length}건, 결과 발표 ${resRows.length}건, 개최 ${confs.length}건, 날짜 미정 ${und.length}건</span></div>
    <div class="mnav" role="group" aria-label="월 선택">${ms.map(k=>`<button data-m="${k}" aria-pressed="${k===m}" title="확정 마감 ${cnt(k)}건">${+k.slice(5)}월<b>${cnt(k)}</b></button>`).join('')}</div>`;
   if(und.length)h+=`<div class="undated">날짜가 아직 없는 예상 마감:${und.map(r=>`<button data-eid="${r.eid}" title="${esc(r.dlText)}">${esc(r.acr)} ${esc(r.cycle.replace(/\s*\(예상\)/,''))}</button>`).join('')}</div>`;
   const nW=Math.ceil((dow0+dim)/7);let grid='<div class="wdh">'+['일','월','화','수','목','금','토'].map(d=>`<div>${d}</div>`).join('')+'</div>';
@@ -403,7 +407,7 @@ function renderCal(){
 function renderTimeline(){renderCal();
   const rs=rows().sort((a,b)=>(!!a.past-!!b.past)||a.key.localeCompare(b.key)||a.acr.localeCompare(b.acr));
   const live=rs.filter(r=>!r.past),past=rs.filter(r=>r.past);
-  let lo=-1,html='';
+  let lo=-Infinity,html='';
   GROUPS.forEach(([hi,name])=>{const it=live.filter(r=>r.days>lo&&r.days<=hi);lo=hi;if(!it.length)return;
     const sorted=it.sort((a,b)=>(b.exact-a.exact)||a.key.localeCompare(b.key));
     html+=`<div class="gh"><h3>${name}</h3><span>${it.length}건 중 확정 ${it.filter(r=>r.exact).length}건</span></div>${sorted.map(itemH).join('')}`});
@@ -435,7 +439,7 @@ function renderConfs(){
 function renderAbout(){
   const C=DATA.changes||{},H=DATA.history||[];const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
   $('aboutBox').innerHTML=`
-  <section><h3>데이터 기준</h3><div class="kvs"><div>보고일</div><div>${M.report_date}</div><div>일부 재확인</div><div>${M.checked_at||'없음'}</div><div>오늘(KST)</div><div>${TODAY}</div><div>추적 규모</div><div>시리즈 ${DATA.stats.series}개, 회차 ${DATA.stats.editions}개, 투고 항목 ${DATA.stats.rows}건</div></div>
+  <section><h3>데이터 기준</h3><div class="kvs"><div>보고일</div><div>${M.report_date}</div><div>일부 재확인</div><div>${M.checked_at||'없음'}</div><div>오늘(KST)</div><div>${TODAY}</div><div>추적 규모</div><div>시리즈 ${DATA.series.length}개, 회차 ${Object.keys(ED).length}개, 투고 항목 ${DATA.rows.length}건</div></div>
    <p>${esc(M.checked_note||'')}</p><p>마감은 보고일 이후 바뀌었을 수 있습니다. 투고 직전에는 공식 CFP를 확인하세요. 남은 일수와 지난 마감 숨김은 페이지를 열 때마다 새로 계산합니다.</p></section>
   <section><h3>읽는 법</h3><ul><li>도형 모양은 분야입니다. 원은 AI, 마름모는 Security, 사각형은 CS입니다.</li><li>꽉 찬 도형은 확정 일정이고 빈 도형은 연례 주기로 추정한 예상 일정입니다.</li><li>빨간색은 30일 안, 주황색은 60일 안에 마감됩니다.</li><li>신뢰도 점은 초록이 공식 확정, 노랑이 회차는 공식이나 마감 미확인(또는 트래커 기준), 회색이 과거 주기 추정입니다.</li><li>등급 S는 Security Big-4 또는 정규화 점수 0.9 이상, A는 0.5 이상 또는 정보과학회 최우수, B는 정보과학회 우수입니다. 11월 보완 학회는 ICORE2026과 CCF 기준입니다. 등급 표시에 마우스를 올리면 근거가 보입니다.</li><li>★는 연구실 관심 분야와 연관된 학회입니다.</li><li>준비 시작 권장: ${Object.values(M.prep).map(esc).join(', ')}</li></ul></section>
   <section><h3>출처 우선순위</h3><ul>${(M.source_policy||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>
@@ -479,13 +483,16 @@ function renderHero(){
    <div class="kvr"><dt>대조하지 않은 일정</dt><dd>${unchecked?`<span class="st old"><i></i><b>${unchecked}건</b>&nbsp;${fmtD(M.report_date)} 자료 기준</span>`:`<span class="big">없음</span><span class="sub2">진행 중인 모든 일정을 공식 페이지와 대조함</span>`}<div class="sub2" style="margin-top:3px">"공식 미게시"는 마감이 아직 공고되지 않았다는 뜻이라 예상 일정입니다. 투고 전에 공식 CFP를 확인하세요.</div></dd></div>`}
 
 // ---- drawer
-function toICS(title,date,url,kind='마감'){const d=date.replace(/-/g,''),n=new Date(utc(date)+864e5).toISOString().slice(0,10).replace(/-/g,'');
+const icsUid=(eid,cycle,k)=>`${eid}-${encodeURIComponent((cycle||'').replace(/\s*\(예상\)/,''))}-${k}@pure.cau.ac.kr`;
+const ENC=new TextEncoder();
+function foldICS(line){const parts=[];let cur='',n=0;for(const ch of line){const k=ENC.encode(ch).length;if(n+k>(parts.length?74:75)){parts.push(cur);cur='';n=0}cur+=ch;n+=k}parts.push(cur);return parts.join('\r\n ')}
+function toICS(title,date,url,kind,uid){const d=date.replace(/-/g,''),n=new Date(utc(date)+864e5).toISOString().slice(0,10).replace(/-/g,'');
   const t=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n');
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PURE Lab//Planner//KO','BEGIN:VEVENT',`UID:${d}-${t(title).replace(/\W/g,'')}@pure-planner`,`DTSTAMP:${TODAY.replace(/-/g,'')}T000000Z`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${n}`,`SUMMARY:${t(title)} ${kind}`,url?`URL:${url}`:'','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:7일 전','TRIGGER:-P7D','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n')}
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PURE Lab//Planner//KO','BEGIN:VEVENT',`UID:${uid}`,`DTSTAMP:${TODAY.replace(/-/g,'')}T000000Z`,`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${n}`,`SUMMARY:${t(title)} ${kind}`,url?`URL:${url}`:'','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:7일 전','TRIGGER:-P7D','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).map(foldICS).join('\r\n')}
 function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 let lastFocus=null;
 function openDrawer(eid){const e=ED[eid];if(!e)return;const sid=eid.replace(/-\d{4}$/,''),s=SER[sid];lastFocus=document.activeElement;
-  const cyc=(e.cycles||[]).map((c,i)=>{const dd=c.paper_deadline?diff(c.paper_deadline):null;return `<tr><td>${esc(c.name||'')}</td><td>${c.abstract_deadline?fmtD(c.abstract_deadline):'-'}</td><td>${c.paper_deadline?`<b>${fmtD(c.paper_deadline)}</b> <span class="sub">${dd<0?'지남':dd+'일 남음'}</span>`:`<span class="sub">${esc(c.expected_text||'미정')}</span>`}</td><td>${c.notification?`<b>${fmtD(c.notification)}</b> <span class="sub">${diff(c.notification)<0?'지남':diff(c.notification)+'일 남음'}</span>${c.notification_note?`<div class="sub">${esc(c.notification_note)}</div>`:''}`:c.notification_text?`<span class="sub">${esc(c.notification_text)}</span>`:`<span class="sub">${dd!==null&&dd<0?'-':c.notification_state==='unpub'?'미공지':'확인 못 함'}</span>`}</td><td>${dd!==null&&dd>=0?`<button class="ics" data-ics="${eid}|${i}">마감 추가</button>`:''}${c.notification&&diff(c.notification)>=0?` <button class="ics" data-k="n" data-ics="${eid}|${i}">결과 발표 추가</button>`:''}</td></tr>`}).join('');
+  const cyc=(e.cycles||[]).map((c,i)=>{const dd=c.paper_deadline?diff(c.paper_deadline,isAoE(e.tz)?TODAY_AOE:TODAY):null;return `<tr><td>${esc(c.name||'')}</td><td>${c.abstract_deadline?fmtD(c.abstract_deadline):'-'}</td><td>${c.paper_deadline?`<b>${fmtD(c.paper_deadline)}</b> <span class="sub">${dd<0?'지남':dd+'일 남음'}</span>`:`<span class="sub">${esc(c.expected_text||'미정')}</span>`}</td><td>${c.notification?`<b>${fmtD(c.notification)}</b> <span class="sub">${diff(c.notification)<0?'지남':diff(c.notification)+'일 남음'}</span>${c.notification_note?`<div class="sub">${esc(c.notification_note)}</div>`:''}`:c.notification_text?`<span class="sub">${esc(c.notification_text)}</span>`:`<span class="sub">${dd!==null&&dd<0?'-':c.notification_state==='unpub'?'미공지':'확인 못 함'}</span>`}</td><td>${dd!==null&&dd>=0?`<button class="ics" data-ics="${eid}|${i}">마감 추가</button>`:''}${c.notification&&diff(c.notification)>=0?` <button class="ics" data-k="n" data-ics="${eid}|${i}">결과 발표 추가</button>`:''}</td></tr>`}).join('');
   const others=Object.entries(ED).filter(([k])=>k.startsWith(sid+'-')&&k!==eid).map(([k,x])=>`<a href="#" data-eid="${k}">${esc(x.label||k)}</a>`).join(', ');
   const L=[e.url&&['공식 홈페이지',e.url],e.cfp&&['CFP',e.cfp],e.sub&&['제출 시스템',e.sub],s.dblp&&['DBLP',s.dblp]].filter(Boolean).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`).join('  ');
   $('dbody').innerHTML=`<h2>${esc(e.label||eid)}${s.interest>=2?'<span class="star">★</span>':''}</h2><div class="full">${esc(s.full)}</div><div class="tags" style="margin-top:10px">${tagsH(s.tags)}${tierH(s)}${s.added?'<span class="new">NEW</span>':''}</div>
@@ -511,17 +518,17 @@ function render(){sync();if(F.tab==='timeline'){renderRunway();renderTimeline()}
 
 document.addEventListener('click',ev=>{const t=ev.target;
   if(t.closest('a[href]:not([href="#"])'))return;
-  const ic=t.closest('[data-ics]');if(ic){const[eid,i]=ic.dataset.ics.split('|'),e=ED[eid],c=e.cycles[+i],n=ic.dataset.k==='n';download(`${eid}-${(c.name||'deadline').replace(/\W+/g,'_')}${n?'-notification':''}.ics`,toICS(`${e.label} ${c.name||''}`.trim(),n?c.notification:c.paper_deadline,e.cfp||e.url,n?'결과 발표':'마감'));return}
+  const ic=t.closest('[data-ics]');if(ic){const[eid,i]=ic.dataset.ics.split('|'),e=ED[eid],c=e.cycles[+i],n=ic.dataset.k==='n';download(`${eid}-${(c.name||'deadline').replace(/\W+/g,'_')}${n?'-notification':''}.ics`,toICS(`${e.label} ${c.name||''}`.trim(),n?c.notification:c.paper_deadline,e.cfp||e.url,n?'결과 발표':'마감',icsUid(eid,c.name,n?'n':'d')));return}
   const d=t.closest('[data-eid]');if(d){ev.preventDefault();openDrawer(d.dataset.eid);return}
   const mb=t.closest('[data-m]');if(mb){F.m=mb.dataset.m;F.open='';render();return}
   const op=t.closest('[data-open]');if(op){F.open=F.open===op.dataset.open?'':op.dataset.open;render();return}
   const ts=t.closest('#topicBtns [data-topic],.tchip[data-topic]');if(ts){F.topic=F.topic===ts.dataset.topic?'all':ts.dataset.topic;render();return}
   const tab=t.closest('[data-tab]');if(tab){F.tab=tab.dataset.tab;if(F.tab==='ptmap'&&F.focus==='star')F.focus='pt';render();scrollTo(0,0);return}
   const b=t.closest('.pills[data-f] button');if(b){F[b.parentElement.dataset.f]=b.dataset.v;render()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drawer').classList.contains('open'))closeDrawer();
   if((e.key==='Enter'||e.key===' ')&&e.target.matches('.item,.ci')){e.preventDefault();openDrawer(e.target.dataset.eid)}});
 $('shade').onclick=closeDrawer;$('dx').onclick=closeDrawer;
-$('icsAll').onclick=()=>{const ev=LIVE.filter(r=>r.exact&&matchRow(r)).sort((a,b)=>a.key.localeCompare(b.key));if(!ev.length)return;const one=(r)=>toICS(`${r.acr} ${r.ed} ${r.cycle}`,r.dl,(ED[r.eid]||{}).cfp||(ED[r.eid]||{}).url).split('\r\n').filter(l=>!/^(BEGIN:VCALENDAR|VERSION|PRODID|END:VCALENDAR)/.test(l));const abs=LIVE.filter(r=>r.exact&&r.abs&&r.abs>=TODAY&&matchRow(r));const oneA=r=>toICS(`${r.acr} ${r.ed} ${r.cycle} 초록`,r.abs,(ED[r.eid]||{}).cfp||(ED[r.eid]||{}).url).split('\r\n').filter(l=>!/^(BEGIN:VCALENDAR|VERSION|PRODID|END:VCALENDAR)/.test(l));download('pure-planner-deadlines.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PURE Lab//Planner//KO',...ev.flatMap(one),...abs.flatMap(oneA),'END:VCALENDAR'].join('\r\n'))};
+$('icsAll').onclick=()=>{const ev=LIVE.filter(r=>r.exact&&matchRow(r)).sort((a,b)=>a.key.localeCompare(b.key));if(!ev.length)return;const one=(r)=>toICS(`${r.acr} ${r.ed} ${r.cycle}`,r.dl,(ED[r.eid]||{}).cfp||(ED[r.eid]||{}).url,'마감',icsUid(r.eid,r.cycle,'d')).split('\r\n').filter(l=>!/^(BEGIN:VCALENDAR|VERSION|PRODID|END:VCALENDAR)/.test(l));const abs=LIVE.filter(r=>r.exact&&r.abs&&r.abs>=todayOf(r)&&matchRow(r));const oneA=r=>toICS(`${r.acr} ${r.ed} ${r.cycle}`,r.abs,(ED[r.eid]||{}).cfp||(ED[r.eid]||{}).url,'초록 마감',icsUid(r.eid,r.cycle,'a')).split('\r\n').filter(l=>!/^(BEGIN:VCALENDAR|VERSION|PRODID|END:VCALENDAR)/.test(l));download('pure-planner-deadlines.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PURE Lab//Planner//KO',...ev.flatMap(one),...abs.flatMap(oneA),'END:VCALENDAR'].join('\r\n'))};
 $('exact').onchange=e=>{F.exact=e.target.checked;render()};
 $('past').onchange=e=>{F.past=e.target.checked;render()};
 $('gtopic').onchange=e=>{F.topic=e.target.value||'all';render()};
@@ -533,7 +540,7 @@ const h=new URLSearchParams(location.hash.slice(1));
 // 주소 값은 남이 만든 링크일 수 있다. m은 HTML에 들어가고 tab은 렌더 함수를 고르므로 모양이 맞을 때만 받는다
 const OK={m:v=>/^\d{4}-(0[1-9]|1[0-2])$/.test(v),tab:v=>['timeline','ptmap','confs','about'].includes(v)};
 for(const k of Object.keys(F)){if(h.has(k)&&(!OK[k]||OK[k](h.get(k))))F[k]=(k==='exact'||k==='past')?h.get(k)==='1':h.get(k)}
-$('q').value=F.q;if(innerWidth<=900)document.querySelector('.rail details').open=false;
+F.q=F.q.toLowerCase();$('q').value=F.q;if(innerWidth<=900)document.querySelector('.rail details').open=false;
 $('foot').textContent='PURE Lab 구성원에게 링크로만 공유하는 페이지입니다. 검색엔진에는 노출되지 않습니다. 날짜는 공식 사이트에서 최종 확인하세요.';
 renderHero();render();
 })();

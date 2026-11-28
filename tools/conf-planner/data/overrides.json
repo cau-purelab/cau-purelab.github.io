@@ -298,10 +298,11 @@
   "eid": "ecmlpkdd-2027",
   "start": "2027-08-30",
   "end": "2027-09-03",
-  "city": null,
-  "country": null,
+  "city": "Eindhoven",
+  "country": "Netherlands",
   "url": null,
-  "checked": "2026-11-24"
+  "checked": "2026-11-29",
+  "ref": "https://ecmlpkdd.org/2027/"
  },
  {
   "type": "conf",
@@ -600,5 +601,34 @@
   "set": {},
   "append_note": "[참고, 직전 회차 기준] OOPSLA 2027은 2라운드(저자 응답·수정 포함). 2028도 비슷할 것으로 추정(공식 미게시).",
   "checked": "2026-11-24"
+ },
+ {
+  "type": "deadline",
+  "eid": "lics-2027",
+  "cycle": "Main",
+  "abs": "2027-01-14",
+  "dl": "2027-01-21",
+  "tz": "AoE",
+  "note": "공식 CFP: 제목·짧은 초록 1/14, 본문 1/21 (AoE, firm). 결과 통보 4/15.",
+  "url": "https://lics.siglog.org/lics27/",
+  "ref": "https://lics.siglog.org/lics27/cfp.php",
+  "checked": "2026-11-29"
+ },
+ {
+  "type": "edition",
+  "eid": "rtas-2027",
+  "set": {
+   "url": "https://2027.rtas.org/"
+  },
+  "append_note": "[11/29] 공식 사이트는 2027.rtas.org (예전 링크는 2026 회차). 본문 마감 2026-11-05 (firm).",
+  "checked": "2026-11-29"
+ },
+ {
+  "type": "edition",
+  "eid": "ecmlpkdd-2027",
+  "set": {
+   "notes": "CFP not yet released as of Oct 3, 2026. [11/29] 공식 사이트: 2027-08-30~09-03, Eindhoven (예전 메모의 9/20~24는 틀림)."
+  },
+  "checked": "2026-11-29"
  }
 ]

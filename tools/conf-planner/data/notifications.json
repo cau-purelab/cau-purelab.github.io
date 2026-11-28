@@ -1687,5 +1687,92 @@
   "state": "unpub",
   "ref": "https://percom.org/dates",
   "checked": "2026-11-26"
+ },
+ {
+  "eid": "rtas-2027",
+  "cycle": "Main",
+  "date": "2027-01-28",
+  "ref": "https://2027.rtas.org/",
+  "checked": "2026-11-29",
+  "note": "공식에 잠정(tentative)으로 표기"
+ },
+ {
+  "eid": "sensys-2027",
+  "cycle": "Second",
+  "date": "2027-01-28",
+  "ref": "https://sensys.acm.org/2027/cfp.html",
+  "checked": "2026-11-29",
+  "note": "조기 통보 2026-12-17 (탈락 합의 논문은 더 일찍)"
+ },
+ {
+  "eid": "icde-2027",
+  "cycle": "Round 2",
+  "date": "2027-02-10",
+  "ref": "https://icde2027.github.io/important-dates.html",
+  "checked": "2026-11-29",
+  "note": "공식: 통보일은 대략적"
+ },
+ {
+  "eid": "pldi-2027",
+  "cycle": "Main",
+  "date": "2027-03-04",
+  "ref": "https://pldi27.sigplan.org/track/pldi-2027-papers",
+  "checked": "2026-11-29",
+  "tz": "AoE",
+  "note": "첫 통보. 수정 후 최종 채택 통보는 2027-04-01"
+ },
+ {
+  "eid": "imc-2027",
+  "cycle": "Cycle 1",
+  "date": "2027-02-25",
+  "ref": "https://conferences.sigcomm.org/imc/2027/",
+  "checked": "2026-11-29",
+  "note": "조기 탈락 통보 2027-01-05"
+ },
+ {
+  "eid": "isca-2027",
+  "cycle": "Main",
+  "date": "2027-03-26",
+  "ref": "https://iscaconf.org/isca2027/",
+  "checked": "2026-11-29",
+  "tz": "AoE"
+ },
+ {
+  "eid": "cvpr-2027",
+  "cycle": "Main",
+  "date": "2027-02-25",
+  "ref": "https://cvpr.thecvf.com/Conferences/2027/CallForPapers",
+  "checked": "2026-11-29",
+  "tz": "AoE"
+ },
+ {
+  "eid": "sp-2027",
+  "cycle": "Cycle 2",
+  "date": "2027-03-05",
+  "ref": "https://sp2027.ieee-security.org/cfpapers.html",
+  "checked": "2026-11-29",
+  "note": "조기 탈락 통보 2027-01-18. 투고가 많으면 일정을 조정할 수 있다고 공지"
+ },
+ {
+  "eid": "dac-2027",
+  "cycle": "Research Track",
+  "state": "unread",
+  "ref": "https://dac.com/2027/authors/call-for-contributions",
+  "checked": "2026-11-29"
+ },
+ {
+  "eid": "mmsys-2027",
+  "cycle": "Research Track - Second Round",
+  "date": "2026-12-22",
+  "ref": "https://2027.acmmmsys.org/deadlines.html",
+  "checked": "2026-11-29"
+ },
+ {
+  "eid": "dasfaa-2027",
+  "cycle": "Research",
+  "date": "2027-01-25",
+  "ref": "https://dasfaa2027.github.io/CallforResearchTrack/list.htm",
+  "checked": "2026-11-29",
+  "tz": "AoE"
  }
 ]

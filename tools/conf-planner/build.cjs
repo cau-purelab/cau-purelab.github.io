@@ -45,7 +45,7 @@ const setDl=(eid,cycle,o,ref,checked)=>{const r=row(eid,cycle)[0];if(!r)throw ne
   Object.assign(r,{exact:true,abs:o.abs||null,tz:o.tz===undefined?r.tz:o.tz,status:o.status||'cfp',confidence:o.conf||'High',src:'official',prepNote:null,...(o.name?{cycle:o.name}:{})});setMonth(r,o.dl);
   const cy=(e.cycles=e.cycles||[]);let c=cy.find(x=>x.name===cycle);if(!c){c={name:o.name||cycle};cy.push(c)}
   Object.assign(c,{name:o.name||c.name,abstract_deadline:o.abs||null,paper_deadline:o.dl,expected_text:undefined,expected_month:undefined});
-  if(o.tz!==undefined)e.tz=o.tz;if(o.url)e.url=o.url;e.srcType='official';e.verified=CHECKED;e.status=o.status||'cfp';e.conf='High';
+  if(o.tz!==undefined)e.tz=o.tz;if(o.url)e.url=o.url;e.srcType='official';e.verified=CHECKED;e.status=o.status||'cfp';e.conf=o.conf||'High';
   if(o.note)e.notes=(e.notes?e.notes+' ':'')+'[11/24] '+o.note;
   V2.push({eid,cycle:o.name||cycle,status:'VERIFIED',url:ref,d:checked||CHECKED2});};
 const U={pakdd:'https://pakdd2027.org/pages/calls/research',mobi:'https://www.sigmobile.org/mobisys/2027/call_for_papers/',icme:'https://2027.ieeeicme.org/about/important-dates',wisec:'https://ntu-dtc.github.io/wisec2027/',ifip:'https://ifipsec.org/dates.html',isca:'https://iscaconf.org/isca2027/',icdcs:'https://icdcs2027.icdcs.org/calls/call-for-research-papers/',colt:'https://learningtheory.org/colt2027/',sigcomm:'https://conferences.sigcomm.org/sigcomm/2027/submission/',sac:'https://sacworkshop.org/SAC27/',hpdc:'https://hpdc.sci.utah.edu/2027/',ase:'https://conf.researchr.org/dates/ase-2027',uist:'https://uist.acm.org/2027/',imc:'https://conferences.sigcomm.org/imc/2027/',icdm:'https://icdm2027-website.onrender.com/',icse:'https://conf.researchr.org/track/icse-2028/icse-2028-papers'};
@@ -73,6 +73,11 @@ E['iccv-2027'].notes=(E['iccv-2027'].notes||'')+' [11/24] 공식 헤더·Dates �
 E['rtss-2026'].url='https://2026.rtss.org/';
 // rows와 edition의 시간대 불일치 정리
 for(const r of D.rows){const e=E[r.eid];if(e&&e.tz&&!r.tz&&r.exact)r.tz=e.tz;}
+// 행에만 넣은 필수 초록 마감을 상세 창의 투고 사이클 표에도 넣는다(VLDB 월별, USENIX Sec Cycle 2)
+for(const r of D.rows)if(r.abs)for(const c of E[r.eid].cycles||[])if(c.paper_deadline===r.dl&&!c.abstract_deadline)c.abstract_deadline=r.abs;
+// 공식 마감이 확인된 회차에서 예상 시절 표식을 지운다(이름의 "(예상)", 기본 추정 메모, 개최일까지 확정이면 추정 근거)
+for(const e of Object.values(E)){if(!(e.cycles||[]).some(c=>c.paper_deadline)||e.srcType!=='official')continue;
+  e.label=(e.label||'').replace(/\s*\(예상\)\s*$/,'');e.notes=(e.notes||'').replace(/\d{4} 회차 공식 발표 전 — 연례 주기 기반 추정\.?\s*/,'').trim()||null;if(e.start)e.basis=null}
 for(const v of V2)D._v2=(D._v2||[]).concat(v);
 
 // --- 결과 발표일: 트래커 값은 믿지 않고 모두 지운 뒤, 공식 페이지에서 읽은 값(data/notifications.json)만 채운다
@@ -83,9 +88,13 @@ for(const e of Object.values(E))for(const c of e.cycles||[]){c.notification=null
   if(!rs.length){miss.push(n.eid+'|'+n.cycle+' (행 없음)');continue}
   // 날짜 형식·state 오타와, 표를 한 칸 어긋나게 읽으면 생기는 "마감보다 이른 결과일"을 막는다
   if(n.date?!/^\d{4}-\d{2}-\d{2}$/.test(n.date)||rs.some(r=>r.exact&&n.date<=r.dl):!n.text&&!['unpub','unread'].includes(n.state)){miss.push(n.eid+'|'+n.cycle+' (날짜 형식·순서 또는 state 오류)');continue}
+  // 결과일을 읽은 공식 페이지에는 마감도 있다. 마감이 예상으로 남아 있으면 그 갱신을 빠뜨린 것이다(LICS 2027이 그랬다)
+  if(n.date&&rs.every(r=>!r.exact)){miss.push(n.eid+'|'+n.cycle+' (결과일은 공식인데 마감이 예상 — overrides.json에 마감을 넣을 것)');continue}
   for(const r of rs){r.notif=n.date||null;r.notifText=n.text||null;r.notifState=n.date||n.text?'ok':n.state;r.notifNote=n.note||null;r.notifSrc=n.ref?{url:n.ref,d:n.checked}:null}
   for(const c of cs){c.notification=n.date||null;c.notification_text=n.text||null;c.notification_note=n.note||null;c.notification_state=n.date||n.text?'ok':n.state}
   cnt[n.date?'date':n.text?'text':n.state]++}
+ // 항목이 없으면 결과일이 조용히 비어 '다음 결과 발표'에서 빠진다 — 모든 행에 date·text·state 중 하나를 둔다
+ for(const r of D.rows)if(!r.notifState)miss.push(r.eid+'|'+r.cycle+' (항목 없음)');
  if(miss.length)throw new Error('data/notifications.json 항목 오류: '+miss.join(', '));console.log('결과 발표',cnt)}
 // --- 검증 결과 부착 (행 단위)
 const Vm=new Map();for(const v of [...JSON.parse(fs.readFileSync(path.join(__dirname,'data','checks.json'),'utf8')),...(D._v2||[])])Vm.set(v.eid+'|'+v.cycle,v);delete D._v2;
@@ -97,7 +106,7 @@ for(const v of V){const rs=row(v.eid,v.cycle);const k=override[v.eid]||MAP[v.sta
   const e=E[v.eid];if(e){(e.checks=e.checks||[]).push({cycle:v.cycle,s:k,url:v.url||null,d:v.d||CHECKED});}}
 D.meta.updated=CHECKED2;D.meta.check_counts={total:V.length,...n};
 D.meta.checked_note='11/23 72건 + 11/24 추가 대조를 공식 페이지와 맞춰 봄.';
-delete D.meta.seed_workbook;delete D.meta.sourcePolicy;
+delete D.meta.seed_workbook;delete D.meta.sourcePolicy;delete D.stats; // 원본 집계는 정정 전 숫자 — 화면이 데이터에서 직접 센다
 // --- 공개용 정리: 내부 워크북 표식·파일명 제거
 for(const s of D.series){if(s.ev){delete s.ev.workbook_user_list;if('workbook_cs' in s.ev){s.ev.cs_rank=s.ev.workbook_cs;delete s.ev.workbook_cs}}
   if(s.strategy)s.strategy=s.strategy.replace(/(사용자 )?워크북 (미)?포함(\([^)]*\))?\.?\s*/g,'').replace(/\s+/g,' ').replace(/^[→\-–·,.\s]+/,'').trim();}

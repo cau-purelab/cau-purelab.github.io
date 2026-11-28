@@ -4,13 +4,13 @@
 
 ## 일정 값을 고칠 때
 1. 공식 페이지를 직접 읽고 원문을 확인한다. 검색 요약이나 에이전트 보고만으로 바꾸지 않는다(PODS 개최일이 그렇게 틀렸다).
-2. `data/overrides.json`에 항목을 추가한다. `deadline`(abs, dl, tz, ref=근거 URL, checked=확인일), `conf`(start, end, city), `edition`(set) 세 종류.
+2. `data/overrides.json`에 항목을 추가한다. `deadline`(abs, dl, tz, conf, ref=근거 URL, checked=확인일), `conf`(start, end, city, country), `edition`(set, append_note), `row`(같은 회차의 다른 제출 단계를 새 행으로 — RSS 2단계 심사) 네 종류.
 3. 시간대가 페이지에 없으면 `tz`를 비운다. 날짜표가 아니라 규칙으로 계산한 값은 edition 메모에 "규칙에서 계산"을 적는다(변경 감지에서 제외됨).
 4. `node build.cjs` 로 `index.html`을 다시 만든다.
 
 ## 결과 발표일
 `data/notifications.json`에 회차별로 `date`(ISO) 또는 `text`와 `ref`(근거 URL), `checked`를 적는다. 아직 공고되지 않았으면 `state:"unpub"`, 페이지를 읽지 못했으면 `state:"unread"`. 날짜가 라벨 앞에 오는 표는 텍스트만 보지 말고 원본 HTML 구조로 짝을 확인한다.
-빌드는 날짜 형식(`YYYY-MM-DD`)·`state` 값이 틀리거나 결과일이 그 회차의 마감일보다 이르면 멈춘다(표를 한 칸 어긋나게 읽은 경우).
+빌드는 날짜 형식(`YYYY-MM-DD`)·`state` 값이 틀리거나 결과일이 그 회차의 마감일보다 이르면 멈춘다(표를 한 칸 어긋나게 읽은 경우). 결과일을 넣었는데 그 회차 마감이 아직 예상이어도 멈춘다 — 같은 공식 페이지에 마감도 있으니 `overrides.json`에 함께 넣을 것(LICS 2027). 모든 행에 항목이 있어야 하므로, 새 회차·행을 추가하면 이 파일에도 항목(모르면 `state:"unread"`)을 넣는다.
 
 ## 주간 변경 감지 (자동, 월요일 09:41 KST)
 `.github/workflows/conf-planner-check.yml`이 `check-changes.cjs`를 돌려 ①기록한 마감·결과 발표 날짜가 사라졌는지(결과 발표일은 마감이 지나도 발표일까지 계속 본다) ②공식 페이지에 새 날짜가 나타났는지(`data/page-baseline.json` 대비)를 찾고, 있으면 `conf-planner` 라벨 이슈로 알린다.
