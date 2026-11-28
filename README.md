@@ -85,22 +85,27 @@
 │   ├── sync_scholar.cjs           # Google Sites/Scholar 대조 → 논문 데이터 동기화 (이틀마다 워크플로가 실행)
 │   ├── update_scholar_metrics.cjs # Google Scholar citation 및 공개 JCR 라벨 갱신
 │   ├── check_retractions.cjs      # 아카이브에 철회 논문이 섞였는지 Crossref 전수 조회 (보고만)
-│   ├── lib.cjs                    # 스크립트 공용 유틸 (fetchText/normalize/titlesMatch 등)
+│   ├── lib.cjs                    # 스크립트 공용 유틸 (fetchText/normalize/titlesMatch/fetchScholarRows 등)
+│   ├── test_sync.cjs              # sync 판정 규칙 오프라인 테스트 (npm test — CI·배포·sync가 실행)
+│   ├── check-build.sh             # 빌드 산출물 점검 (플래너 대조·라우트 HTML·canonical·번들 예산 — CI·배포·sync가 실행)
 │   └── patch_publications.py      # 논문 데이터 일회성 수정/보강 (Python)
 ├── .github/
 │   ├── workflows/
 │   │   ├── deploy.yml             # main push → 검증·타입체크·빌드·배포·스모크 테스트
 │   │   ├── ci.yml                 # PR 검증 (배포 없이 같은 게이트 + 산출물·번들 예산 점검)
-│   │   └── sync-scholar.yml       # 이틀마다 논문 데이터 동기화 → 검증 통과 시 PR 자동 머지·배포
+│   │   ├── sync-scholar.yml       # 이틀마다 논문 데이터 동기화 → 검증 통과 시 PR 자동 머지·배포
+│   │   └── conf-planner-check.yml # 주 1회 학회 공식 페이지 변경 감지 → 이슈 (숨김 플래너용, 자동 반영 없음)
 │   └── dependabot.yml             # 의존성·액션 버전 자동 갱신 PR 설정 (npm major는 제외)
+├── tools/
+│   └── conf-planner/              # 숨김 페이지 '학회 투고 플래너' 원본 (data/*.json + template.html → build.cjs → public/conf-planner/)
 ├── docs/
 │   └── archive-cleanup-2026-09.md # 논문 아카이브 1회성 정리 기록 (제거·보류 판단 근거)
 ├── CLAUDE.md            # 작업 가이드 (규칙, 아키텍처, 알려진 한계, 작업 이력)
 ├── CREDITS.md           # 배포 이미지의 출처·라이선스 기록 — 이미지 추가 시 함께 갱신
 ├── LICENSE              # MIT
 ├── index.html           # SPA 진입 HTML. SEO 메타·JSON-LD의 원본이며 빌드가 라우트별 값으로 치환한다
-├── package.json         # 스크립트 6개 (dev / build / build:pages / preview / typecheck / validate)
-├── vite.config.ts       # base path, 코드 분할, __BUILD_DATE__ 주입
+├── package.json         # 스크립트 7개 (dev / build / build:pages / preview / typecheck / validate / test)
+├── vite.config.ts       # __BUILD_DATE__ 주입(build:pages가 정한 BUILD_DATE), SSR 번들 설정
 ├── tsconfig.json        # TypeScript 설정 (tsconfig.node.json은 빌드 도구용)
 ├── postcss.config.js    # Tailwind·autoprefixer 파이프라인
 ├── tailwind.config.js   # 스타일링 설정
@@ -285,17 +290,15 @@ GitHub의 예약 실행은 정시를 보장하지 않고 밀립니다(실측 지
     **한 곳만 바꾸면 빌드가 실패한다** — `scripts/site.cjs`가 `LAB_URL`과 대조하고,
     `create-pages-404.cjs`가 index.html의 잔여 도메인을 검사한다.
 4.  `npm run build:pages`로 `dist/sitemap.xml`·`feed.xml`·라우트 HTML의 URL이 모두 바뀐 것을 확인. ✅
-5.  배포 후 Google Search Console에 sitemap 재제출 — **미완료** (아래 "검색엔진 등록" 참고).
+5.  배포 후 Google Search Console에 sitemap 재제출 — **하지 않기로 함** (아래 "검색엔진 등록" 참고).
 
-### 검색엔진 등록 (아직 미등록)
+### 검색엔진 등록 (하지 않기로 함, 2026-11-06)
 
-색인 상태와 딥링크 오류를 확인할 창구가 없으므로 다음 두 곳에 등록할 것.
+연구실 결정으로 네이버 서치어드바이저 등록, Search Console 사이트맵 제출·색인 요청은 하지 않는다(CLAUDE.md 작업 규칙 13).
+검색 노출은 sitemap·robots·본문 프리렌더·한국어 메타에 맡긴다.
 
-*   **Google Search Console**: 도메인 속성으로 등록하고 대학 DNS 담당에 검증용 TXT 레코드를 신청한다.
-    커스텀 도메인 인증서 신청과 같은 티켓으로 묶는 편이 좋다
-    (조직 도메인 검증용 `_github-pages-challenge-cau-purelab` TXT도 함께 신청하면 서브도메인 탈취를 막는다).
-*   **Naver Search Advisor**: 루트 경로만으로 검증되므로 지금도 등록 가능하다.
-    발급받은 토큰을 `index.html`의 `TODO(lab): 검색엔진 등록` 주석에 있는 메타 태그에 넣고 주석을 해제한다.
+*   Google 소유 확인은 이미 되어 있다: `index.html`의 `google-site-verification` 메타 태그와 `public/googled74444b38c6d2830.html`.
+*   네이버를 나중에 등록하게 되면 `index.html`의 `naver-site-verification` 주석에 발급받은 토큰을 넣고 주석을 해제한다. 다시 하기 전에 연구실에 먼저 확인할 것.
 
 ---
 
