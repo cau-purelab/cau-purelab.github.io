@@ -74,7 +74,13 @@ async function main() {
   const summary = {};
 
   for (const [name, userId] of Object.entries(PROFILES)) {
-    const citationRows = await fetchScholarRows(userId, name);
+    // Scholar가 막혀도(캡차 포함) Sites의 JCR 라벨은 갱신한다. citation 값은 그대로 보존된다.
+    let citationRows = [];
+    try {
+      citationRows = await fetchScholarRows(userId, name);
+    } catch (error) {
+      console.warn(`[${name}] Scholar 목록을 읽지 못해 citation 갱신을 건너뜀 (JCR 라벨은 갱신): ${error.message}`);
+    }
     const citationsByTitle = new Map(citationRows.map(row => [normalize(row.title), row.citations]));
 
     let citationsUpdated = 0;

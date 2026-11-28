@@ -226,10 +226,10 @@ jobs:
             fi
           elif [ "$VERIFY_OUTCOME" = failure ]; then
             reason='데이터 검증 실패'
-            hint='수집 결과가 publications.json 무결성 규칙을 깼다. 로그의 검증 실패 목록을 확인할 것.'
+            hint='수집 결과가 publications.json 무결성 규칙을 깼거나, npm test(sync 판정 규칙 테스트)가 실패했다 — 테스트 실패면 수집 데이터가 아니라 scripts/ 코드 문제다. 로그의 실패 목록을 확인할 것.'
           elif [ "$BUILD_OUTCOME" = failure ]; then
             reason='빌드 검증 실패'
-            hint='수집 결과로 타입체크나 배포 빌드가 깨졌다. PR을 만들지 않았으므로 main과 라이브 사이트는 그대로다 — 로그의 오류를 확인할 것.'
+            hint='수집 결과로 타입체크나 배포 빌드가 깨졌거나, scripts/check-build.sh가 멈췄다(플래너 데이터만 고치고 public/conf-planner를 다시 빌드하지 않은 경우 등 — 수집과 무관한 원인일 수 있다). PR을 만들지 않았으므로 main과 라이브 사이트는 그대로다 — 로그의 오류를 확인할 것.'
           elif [ "$PR_OUTCOME" = failure ]; then
             reason='PR 생성 실패'
             hint="브랜치 push까지는 됐을 수 있다(auto/scholar-sync 확인). 권한 오류라면 Settings → Actions → General → Workflow permissions의 'Allow GitHub Actions to create and approve pull requests'를 볼 것 — 2026-09-16 PR #4 생성으로 한 번 해결된 항목이다."

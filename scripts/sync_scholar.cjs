@@ -206,6 +206,9 @@ async function fetchScholarDetail(href) {
   for (const m of html.matchAll(/<div class="gsc_oci_field">([^<]+)<\/div><div class="gsc_oci_value"[^>]*>([\s\S]*?)<\/div>/g)) {
     fields[m[1].trim()] = decodeHtml(stripTags(m[2])).trim();
   }
+  // 필드가 하나도 없으면 HTTP 200 캡차 페이지나 구조 변경이다. 빈 값으로 넘기면 '저자에 PI 없음 (없음)'으로
+  // 남의 논문처럼 보고된다(2026-11-29 보고 모드에서 Rho 교수 논문 2편이 그랬다).
+  if (!Object.keys(fields).length) throw new Error('Scholar 상세에서 필드를 하나도 읽지 못함 (캡차 페이지 또는 구조 변경)');
   return fields;
 }
 
@@ -498,7 +501,14 @@ async function main() {
       '→ 제목이 바뀐 같은 논문일 수 있어 위 항목만 자동 추가를 건너뜀. json 제목을 직접 맞춘 뒤 다시 실행할 것.'
     );
   }
-  unmatchedSites.filter(s => !isRenameSuspect(s)).forEach(s => {
+  // Scholar에 먼저 올라와 게재로 들어간 논문을 Sites가 나중에 심사 중 구역에 적으면 같은 제목이 생긴다 —
+  // 그대로 넣으면 쓰기 전 중복 검사에 걸려 동기화가 매번 멈추거나, 제목이 조금 다르면 사이트에 두 번 나온다.
+  const publishedNorms = rhoPubs.filter(p => !p.is_progress).map(p => normalize(p.title));
+  const isPublished = s => publishedNorms.some(t => titlesMatch(t, normalize(s.title)));
+  unmatchedSites.filter(isPublished).forEach(s => report.warnings.push(
+    `Sites 심사 중 구역에 있으나 아카이브에는 이미 게재됨 — 자동 추가 안 함 (Sites 상태 확인): "${s.title.slice(0, 60)}"`
+  ));
+  unmatchedSites.filter(s => !isRenameSuspect(s) && !isPublished(s)).forEach(s => {
     report.additionsProgress.push(s.title);
     if (APPLY) {
       rhoPubs.unshift({
