@@ -177,8 +177,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${ROUTES.map(
   route => `  <url>
     <loc>${absoluteUrl(route.path)}</loc>
-    <lastmod>${resolveLastmod(route.lastmod)}</lastmod>
-    <changefreq>${route.changefreq}</changefreq>
+${resolveLastmod(route.lastmod) ? `    <lastmod>${resolveLastmod(route.lastmod)}</lastmod>\n` : ''}    <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
   </url>`
 ).join('\n')}

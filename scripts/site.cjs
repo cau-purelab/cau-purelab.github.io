@@ -41,6 +41,8 @@ function seoMeta(routePath) {
  * - file     : dist에 생성할 파일명. GitHub Pages는 확장자 없는 경로를 <name>.html로 200 서빙한다
  *              (디렉터리 방식은 301 리다이렉트가 붙으므로 파일 방식을 쓴다).
  * - lastmod  : sitemap의 <lastmod> 출처. 'publications' | 'news' | 'latest' | 'build'
+ *              'build'는 내용이 바뀐 날을 알 수 없다는 뜻이라 <lastmod>를 쓰지 않는다 — 빌드 날짜를 쓰면
+ *              배포(이틀마다 sync)마다 바뀌어, 검색엔진이 이 사이트의 lastmod를 통째로 믿지 않게 된다.
  * - title/description은 seo-routes.json에서 채운다.
  */
 const ROUTES = [
@@ -75,6 +77,13 @@ function readLabUrl() {
 }
 
 /** src/constants.tsx의 PUBLICATIONS_UPDATED_AT 값 (YYYY-MM-DD, 없으면 null) */
+// /news는 수상 목록(src/data/awards.ts)도 보여 준다. 수상은 월 단위('2026.10')라 그달 1일로 센다.
+function readLatestAwardDate() {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'awards.ts'), 'utf8');
+  const months = [...src.matchAll(/\bdate:\s*['"](\d{4})\.(\d{2})['"]/g)].map(m => `${m[1]}-${m[2]}-01`);
+  return months.length ? months.sort().pop() : null;
+}
+
 function readPublicationsUpdatedAt() {
   const m = readConstants().match(/export\s+const\s+PUBLICATIONS_UPDATED_AT\s*=\s*["'](\d{4}-\d{2}-\d{2})["']/);
   return m ? m[1] : null;
@@ -146,6 +155,8 @@ function resolveLastmod(kind) {
   } catch {
     news = null;
   }
+  const award = readLatestAwardDate();
+  if (award && (!news || award > news)) news = award;
 
   switch (kind) {
     case 'publications':
@@ -156,6 +167,8 @@ function resolveLastmod(kind) {
       const candidates = [pubs, news].filter(Boolean);
       return candidates.length ? candidates.sort().pop() : buildDate;
     }
+    case 'build':
+      return null; // 알 수 없으면 쓰지 않는다(위 ROUTES 주석)
     default:
       return buildDate;
   }
