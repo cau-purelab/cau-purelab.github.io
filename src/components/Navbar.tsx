@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { LogoLockup } from './Logo';
 import { LAB_BRAND_NAME } from '../constants';
+import { normalizePath } from '../lib/seo';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -42,7 +43,7 @@ const Navbar = () => {
               768~1023px 구간은 아래 햄버거를 그대로 쓴다. */}
           <div className="hidden lg:flex items-center space-x-6">
             {navLinks.map((link) => {
-              const isActive = location.pathname === link.path;
+              const isActive = normalizePath(location.pathname) === link.path;
               return (
                 <Link
                   key={link.name}
@@ -77,7 +78,7 @@ const Navbar = () => {
         <div id="mobile-nav" className="lg:hidden bg-white border-b border-slate-100">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {navLinks.map((link) => {
-              const isActive = location.pathname === link.path;
+              const isActive = normalizePath(location.pathname) === link.path;
               return (
                 <Link
                   key={link.name}

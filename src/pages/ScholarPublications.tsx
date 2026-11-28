@@ -142,7 +142,7 @@ const ScholarPublications = () => {
   const tabParam = searchParams.get('tab');
   const activeTab = tabParam && professors.includes(tabParam) ? tabParam : professors[0];
   const selectedFunding = searchParams.get('fund');
-  const selectedYear = searchParams.get('year') || 'all';
+  const yearParam = searchParams.get('year') || 'all';
   const sortParam = searchParams.get('sort') as SortKey | null;
   const sortBy: SortKey = sortParam && SORT_KEYS.includes(sortParam) ? sortParam : 'year';
   const scopeParam = searchParams.get('show') as ScopeKey | null;
@@ -253,6 +253,11 @@ const ScholarPublications = () => {
     });
     return { years: [...years].sort((a, b) => b.localeCompare(a)), hasUnknown };
   }, [tabPubs]);
+  // 이 탭에 없는 연도(?year=1999)를 그대로 쓰면 빈 목록 위에 선택 상자는 'All years'로 보인다 — 전체로 돌린다
+  const selectedYear =
+    yearParam === 'all' || availableYears.years.includes(yearParam) || (yearParam === UNKNOWN_YEAR && availableYears.hasUnknown)
+      ? yearParam
+      : 'all';
 
   // 연도 → 검색 → (펀딩 | 범위) 순으로 집합을 좁힌다.
   // 펀딩 필터와 범위 선택은 서로 독립이라 마지막 단계에서 갈라 놓는다.
@@ -320,8 +325,10 @@ const ScholarPublications = () => {
         return a.title.localeCompare(b.title);
       }
       if (sortBy === 'title') return a.title.localeCompare(b.title);
-      // 'Funding code' 정렬 = 첫 번째 펀딩 태그의 알파벳순(태그 없는 논문은 뒤로)
-      return (a.funding_tags?.[0] || "zzz").localeCompare(b.funding_tags?.[0] || "zzz");
+      // 'Funding code' 정렬 = 첫 번째 펀딩 태그의 알파벳순(태그 없는 논문은 뒤로).
+      // 'Prof.' 공동연구 표시는 화면의 다른 곳처럼 펀딩이 아니므로 건너뛴다.
+      const firstFunding = (p: typeof a) => p.funding_tags?.find(tag => !COLLABORATOR_TAG_RE.test(tag)) || "zzz";
+      return firstFunding(a).localeCompare(firstFunding(b));
     });
     return sorted;
   }, [filteredPubs, scope, sortBy]);
@@ -532,7 +539,7 @@ const ScholarPublications = () => {
           </span>
           <span className="text-[11px] font-bold text-slate-600">
             {taggedCount} of {fundingScopedPubs.length.toLocaleString('en-US')} {SCOPE_NOUN[scope]} tagged
-            {urlQuery && ` matching "${urlQuery}"`}
+            {searchTerm && ` matching "${searchTerm}"`}
             {selectedYear !== 'all' && ` (${selectedYear === UNKNOWN_YEAR ? 'year unknown' : selectedYear})`}
             {selectedFunding && ` · filtering by ${selectedFunding}`}
           </span>

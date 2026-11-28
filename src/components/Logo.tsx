@@ -46,11 +46,11 @@ interface LogoMarkProps {
   className?: string;
 }
 
-let markSeq = 0;
-
 export const LogoMark: React.FC<LogoMarkProps> = ({ size = 40, className }) => {
-  // 한 페이지에 마크가 여러 번 놓여도 gradient/mask id가 충돌하지 않게 한다
-  const id = React.useMemo(() => `pure-mark-${++markSeq}`, []);
+  // 한 페이지에 마크가 여러 번 놓여도 gradient/mask id가 충돌하지 않게 한다. useId는 프리렌더와 브라우저에서
+  // 같은 값을 준다(예전의 모듈 카운터는 빌드 중 라우트를 거치며 계속 늘어 브라우저 값과 달랐다).
+  // url(#id) 참조에 쓰이므로 영문·숫자·밑줄·하이픈만 남긴다.
+  const id = `pure-mark-${React.useId().replace(/[^\w-]/g, '')}`;
   const ref = (name: string) => `${id}-${name}`;
 
   // 32px 이하에서 그림자·광택은 서브픽셀로 뭉개져 덩어리만 흐린다
