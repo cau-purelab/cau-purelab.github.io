@@ -71,7 +71,8 @@ export const AWARDS: Award[] = [
     event: 'DID (Decentralized Identity) Business Model Patent Idea Competition, 2024 Blockchain Promotion Week × Web3 Conference, Seoul',
     organizer: SEB,
     peopleKind: 'team',
-    people: ['Byeongcheon Lee', 'Sangmin Kim'],
+    // 팀 구성·순서·영문 표기는 사용자 제공(2026-11-29): 전승훈, 강윤석, 김상민, 이병천
+    people: ['Seunghoon Jeon', 'Yoonseok Kang', 'Sangmin Kim', 'Byeongcheon Lee'],
   },
 ];
 
