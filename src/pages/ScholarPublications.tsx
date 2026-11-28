@@ -149,8 +149,8 @@ const ScholarPublications = () => {
   const scope: ScopeKey = scopeParam && SCOPE_KEYS.includes(scopeParam) ? scopeParam : DEFAULT_SCOPE;
   const urlQuery = searchParams.get('q') || '';
 
-  // 검색어만 로컬 state다. 입력 1글자마다 라우트를 이동시키면 페이지가 다시 마운트되면서
-  // 입력창이 포커스를 잃는다. 타이핑은 즉시 반영하고, 다른 필터를 바꾸거나 Enter를 누를 때 URL에 함께 기록한다.
+  // 검색어만 로컬 state다. 입력 1글자마다 URL을 바꾸면 뒤로가기 기록이 글자 수만큼 쌓인다.
+  // 타이핑은 즉시 반영하고, 다른 필터를 바꾸거나 Enter를 누를 때 URL에 함께 기록한다.
   const [searchTerm, setSearchTerm] = useState(urlQuery);
   useEffect(() => { setSearchTerm(urlQuery); }, [urlQuery]);
 
@@ -392,7 +392,7 @@ const ScholarPublications = () => {
         {[
           { label: 'Publications', value: scholarStats.papers, icon: BookOpen },
           { label: 'In Progress', value: scholarStats.inProgress, icon: RefreshCw },
-          { label: 'Citations (archived)', value: scholarStats.totalCitations.toLocaleString(), icon: Quote },
+          { label: 'Citations (archived)', value: scholarStats.totalCitations.toLocaleString('en-US'), icon: Quote },
           { label: 'h-index (archived)', value: scholarStats.hIndex, icon: TrendingUp },
         ].map(({ label, value, icon: Icon }) => (
           <div key={label} className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 flex items-center gap-3">
@@ -419,7 +419,7 @@ const ScholarPublications = () => {
           {' '}— career-wide totals that include work published before the lab was established.
         </p>
         <p className="mt-1">
-          Computed from the {scholarStats.papers.toLocaleString()} papers archived on this page as of {PUBLICATIONS_UPDATED_AT}.
+          Computed from the {scholarStats.papers.toLocaleString('en-US')} papers archived on this page as of {PUBLICATIONS_UPDATED_AT}.
           This archive may not mirror every record on the profile, so the citation total and h-index can differ from the profile's own figures.
         </p>
         <p className="mt-1">
@@ -438,7 +438,7 @@ const ScholarPublications = () => {
               {SCOPE_OPTIONS.map(({ key, label }) => (
                 <button key={key} type="button" onClick={() => handleScopeChange(key)} aria-pressed={scope === key}
                   className={`flex-1 md:flex-none px-3 sm:px-4 py-1.5 rounded-lg font-bold text-xs transition-all ${scope === key ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>
-                  {label} <span className="font-black tabular-nums">{scopeCounts[key].toLocaleString()}</span>
+                  {label} <span className="font-black tabular-nums">{scopeCounts[key].toLocaleString('en-US')}</span>
                 </button>
               ))}
             </div>
@@ -487,7 +487,7 @@ const ScholarPublications = () => {
             여기서 개별 해제·전체 해제가 된다. */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <p role="status" className="text-xs font-bold text-slate-600">
-            {processedPubs.length.toLocaleString()} of {tabPubs.length.toLocaleString()} papers
+            {processedPubs.length.toLocaleString('en-US')} of {tabPubs.length.toLocaleString('en-US')} papers
           </p>
           {selectedYear !== 'all' && (
             <button type="button" onClick={() => handleYearChange('all')}
@@ -531,7 +531,7 @@ const ScholarPublications = () => {
             <span className="text-xs font-black uppercase tracking-widest text-slate-700">Funding Portfolio</span>
           </span>
           <span className="text-[11px] font-bold text-slate-600">
-            {taggedCount} of {fundingScopedPubs.length.toLocaleString()} {SCOPE_NOUN[scope]} tagged
+            {taggedCount} of {fundingScopedPubs.length.toLocaleString('en-US')} {SCOPE_NOUN[scope]} tagged
             {urlQuery && ` matching "${urlQuery}"`}
             {selectedYear !== 'all' && ` (${selectedYear === UNKNOWN_YEAR ? 'year unknown' : selectedYear})`}
             {selectedFunding && ` · filtering by ${selectedFunding}`}
@@ -680,7 +680,7 @@ const ScholarPublications = () => {
             {/* 범위(Published/In progress) 때문에 0건인 경우가 있다 — 다른 범위에 결과가 있으면 그리로 가는 길을 준다 */}
             {scope !== 'all' && scopeCounts.all > 0 && (
               <button type="button" onClick={() => handleScopeChange('all')} className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2 text-xs font-bold text-slate-700 hover:border-blue-400 hover:text-blue-700 transition-colors">
-                Show all {scopeCounts.all.toLocaleString()} matching papers
+                Show all {scopeCounts.all.toLocaleString('en-US')} matching papers
               </button>
             )}
             {hasActiveFilters && (

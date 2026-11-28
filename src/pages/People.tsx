@@ -218,8 +218,9 @@ const PublicationsModal = ({ isOpen, onClose, member, publications }: { isOpen: 
                   <PublicationItem key={pub.url || pub.title} pub={pub} bib={bib} sortYear={sortYear} />
                 ))}
                 <div className="pt-2 text-center">
+                  {/* show=all: 아카이브 기본 범위는 '게재'라, 이 모달이 먼저 보여 준 진행 중 논문이 빠진다 */}
                   <Link
-                    to={`/scholar?tab=${encodeURIComponent(member.name)}`}
+                    to={`/scholar?tab=${encodeURIComponent(member.name)}&show=all`}
                     onClick={onClose}
                     className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-blue-700 transition-colors"
                   >

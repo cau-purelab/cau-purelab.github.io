@@ -32,7 +32,14 @@ const PageLoader = () => (
  * 라우트가 lazy 청크라 첫 프레임에는 대상이 아직 없을 수 있어 몇 프레임만 재시도한다.
  */
 const scrollToHash = (hash: string) => {
-  const id = decodeURIComponent(hash.slice(1));
+  // '/news#100%'처럼 잘못된 % 표기는 decodeURIComponent가 던진다. 이 컴포넌트는 오류 경계 밖이라
+  // 그대로 두면 사이트 전체가 빈 화면이 된다.
+  let id = '';
+  try {
+    id = decodeURIComponent(hash.slice(1));
+  } catch {
+    return;
+  }
   if (!id) return;
   let tries = 0;
   const tick = () => {
@@ -142,12 +149,13 @@ class RouteErrorBoundary extends React.Component<{ children: React.ReactNode }, 
   }
 }
 
-// 라우트가 바뀌면 경계 상태도 초기화되도록 location.key를 key로 준다.
+// 라우트가 바뀌면 경계 상태도 초기화되도록 경로를 key로 준다. location.key는 쿼리만 바뀌어도 새로
+// 생기므로, 그걸 쓰면 Scholar 필터를 바꿀 때마다 페이지가 통째로 다시 만들어져 열린 패널이 닫히고 포커스를 잃는다.
 const RoutedContent = () => {
   const location = useLocation();
 
   return (
-    <RouteErrorBoundary key={location.key}>
+    <RouteErrorBoundary key={location.pathname}>
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<Home />} />
