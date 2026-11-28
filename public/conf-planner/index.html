@@ -485,7 +485,7 @@ function renderHero(){
   const w30=LIVE.filter(r=>r.exact&&r.days<=30),lab30=w30.filter(r=>isLab(SER[r.sid]));
   const nres=ALL.filter(r=>r.notif&&r.notif>=TODAY).sort((a,b)=>(isLab(SER[b.sid])-isLab(SER[a.sid]))||a.notif.localeCompare(b.notif)).slice(0,3).sort((a,b)=>a.notif.localeCompare(b.notif));
   const cc=M.check_counts,unchecked=LIVE.filter(r=>!r.chk).length;
-  const nl=r=>`<div class="nl"><b data-eid="${r.eid}">${esc(r.acr)} ${r.ed} ${esc(r.cycle)}</b><span class="d">${fmtK(r.dl)} (${wday(r.dl)})${r.tz?' '+esc(r.tz):''}</span><span class="dd ${urg(r.days)}">${r.days?'D-'+r.days:'오늘 마감'}</span></div>`;
+  const nl=r=>`<div class="nl"><b data-eid="${r.eid}">${esc(r.acr)} ${r.ed} ${esc(r.cycle)}</b><span class="d">${fmtK(r.dl)} (${wday(r.dl)})${r.tz?' '+esc(r.tz):''}</span>${kst(r.dl,r.tz,r.time)?`<span class="d">한국 시간 ${kst(r.dl,r.tz,r.time)}</span>`:''}<span class="dd ${urg(r.days)}">${r.days?'D-'+r.days:'오늘 마감'}</span></div>`;
   $('heroKV').innerHTML=`
    <div class="kvr"><dt>다음 마감</dt><dd>${next.map(nl).join('')||'확정된 마감이 없습니다'}<div class="sub2">연구실 관심 학회와 프라이버시·보안 전용 학회 기준, 최종 제출일</div></dd></div>
    <div class="kvr"><dt>다음 결과 발표</dt><dd>${nres.map(r=>`<div class="nl"><b data-eid="${r.eid}">${esc(r.acr)} ${r.ed} ${esc(r.cycle)}</b><span class="d">${fmtK(r.notif)} (${wday(r.notif)})</span><span class="dd">D-${diff(r.notif)}</span></div>`).join('')||'공식으로 공고된 결과 발표일이 없습니다'}<div class="sub2">공식 페이지에 날짜가 공고된 회차만 표시, 관심 학회 우선</div></dd></div>
