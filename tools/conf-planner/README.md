@@ -10,9 +10,10 @@
 
 ## 결과 발표일
 `data/notifications.json`에 회차별로 `date`(ISO) 또는 `text`와 `ref`(근거 URL), `checked`를 적는다. 아직 공고되지 않았으면 `state:"unpub"`, 페이지를 읽지 못했으면 `state:"unread"`. 날짜가 라벨 앞에 오는 표는 텍스트만 보지 말고 원본 HTML 구조로 짝을 확인한다.
+빌드는 날짜 형식(`YYYY-MM-DD`)·`state` 값이 틀리거나 결과일이 그 회차의 마감일보다 이르면 멈춘다(표를 한 칸 어긋나게 읽은 경우).
 
 ## 주간 변경 감지 (자동, 월요일 09:41 KST)
-`.github/workflows/conf-planner-check.yml`이 `check-changes.cjs`를 돌려 ①기록한 마감 날짜가 사라졌는지 ②공식 페이지에 새 날짜가 나타났는지(`data/page-baseline.json` 대비)를 찾고, 있으면 `conf-planner` 라벨 이슈로 알린다.
+`.github/workflows/conf-planner-check.yml`이 `check-changes.cjs`를 돌려 ①기록한 마감·결과 발표 날짜가 사라졌는지(결과 발표일은 마감이 지나도 발표일까지 계속 본다) ②공식 페이지에 새 날짜가 나타났는지(`data/page-baseline.json` 대비)를 찾고, 있으면 `conf-planner` 라벨 이슈로 알린다.
 - 자동 반영·배포는 없다. 알림을 받으면 공식 페이지를 직접 읽고 `overrides.json`을 고친 뒤 `node build.cjs` 결과와 함께 커밋한다.
 - 수동: `node check-changes.cjs --no-update`(기준선 갱신 안 함, 보고서는 `check-report.md`, 커밋하지 않음).
 - 한계: 날짜를 JS로 그리는 페이지는 못 읽고, 소식 날짜가 늘면 오탐이 난다. 연장 공지가 옛 날짜를 남기면 ①은 놓치고 ②가 잡는다.
