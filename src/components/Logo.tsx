@@ -173,4 +173,3 @@ export const LogoLockup: React.FC<LogoLockupProps> = ({ size = 40, className }) 
   );
 };
 
-export default LogoMark;

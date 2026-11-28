@@ -4,18 +4,15 @@ export const LAB_SHORT_NAME = "PURE";
 export const LAB_FULL_NAME = "Privacy, Unlearning, and Robust Engineering Lab";
 export const LAB_NAME = `${LAB_SHORT_NAME}(${LAB_FULL_NAME})`;
 // 히어로 부제는 넓은 화면에서 한 줄로 두되, 폭이 모자라면 "and" 앞에서 접히게 한다.
-// 그래서 문장을 접합점 기준 두 절로 보관한다. 메타 설명에 쓰는 한 문장은 여기서 합쳐 만들어
-// 화면과 <meta description>이 갈라지지 않게 한다.
+// 그래서 문장을 접합점 기준 두 절로 보관한다. (메타 설명은 src/data/seo-routes.json이 출처다.)
 export const LAB_DESCRIPTION_CLAUSES = [
   "Advancing privacy-preserving AI, machine unlearning,",
   "and robust engineering for trustworthy systems.",
 ] as const;
-export const LAB_DESCRIPTION = LAB_DESCRIPTION_CLAUSES.join(" ");
 export const LAB_URL = "https://pure.cau.ac.kr";
 export const LAB_EMAIL = "purelab.cau@gmail.com";
 // Google Analytics 4 측정 ID (공개값 — 비밀 아님). src/lib/analytics.ts가 정식 도메인에서만 쓴다.
 export const GA_MEASUREMENT_ID = "G-G6810EMH75";
-export const LAB_AFFILIATION = "Chung-Ang University";
 // Footer의 지도 링크 검색어. index.html JSON-LD의 PostalAddress와 같은 주소를 쓴다.
 export const LAB_ADDRESS_QUERY = "Chung-Ang University, 84 Heukseok-ro, Dongjak-gu, Seoul 06974, Republic of Korea";
 export const LAB_ESTABLISHED_YEAR = 2024;
@@ -78,33 +75,6 @@ export const PI_NAME_VARIANTS = [
   "S. Rho", "S Rho",
   "M. Y. Lee", "M.Y. Lee", "MY Lee",
 ];
-
-// 이니셜 아바타 — 사진이 없는 구성원용.
-// 외부 아바타 서비스(ui-avatars.com)에 구성원 실명을 쿼리로 보내지 않기 위해 인라인 SVG data URI로 만든다.
-// 색은 이름 해시로 결정되므로 매 로드마다 바뀌지 않는다. (외부 요청 0건)
-const AVATAR_COLORS = ["#1e3a8a", "#0f766e", "#7c2d12", "#4c1d95", "#155e75", "#9f1239"];
-
-export function initialsAvatar(name: string): string {
-  const initials = name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map(word => word.charAt(0).toUpperCase())
-    .join("");
-  let hash = 0;
-  for (let i = 0; i < name.length; i += 1) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
-  const background = AVATAR_COLORS[hash % AVATAR_COLORS.length];
-  // 캔버스는 정사각이 아니라 세로형이다 — People 카드의 사진 칸이 176x262(비율 0.67)이고,
-  // 정사각 SVG를 넣으면 object-cover가 좌우를 잘라내며 글자만 커진다(측정: 보이는 폭의 84%).
-  // 같은 비율로 내보내면 잘림이 없어지고 글자는 열 폭의 40% 남짓이 된다.
-  const svg =
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 380" width="256" height="380">' +
-    `<rect width="256" height="380" fill="${background}"/>` +
-    '<text x="128" y="190" fill="#ffffff" font-family="Inter, Helvetica, Arial, sans-serif" ' +
-    `font-size="76" font-weight="600" text-anchor="middle" dominant-baseline="middle">${initials}</text>` +
-    "</svg>";
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-}
 
 // 1. 뉴스 데이터
 // ⚠ 이 배열 리터럴은 scripts/site.cjs가 정규식으로 파싱해 dist/feed.xml(RSS)과 sitemap lastmod를 만든다.
@@ -235,7 +205,6 @@ export const PUBLICATIONS: Publication[] =[
     authors:["Sungwoo Park", "Sangmin Kim", "Byeongcheon Lee", "Muazzam Maqsood", "Mi Young Lee", "Seungmin Rho"],
     venue: "Future Generation Computer Systems",
     tags: ["Machine Unlearning", "LightGBM"],
-    isSelected: true,
     status: "Submitted",
     bibtex: "@article{Park2026SHAP,\n title={SHAP-Guided Leaf-Value Adjustment for Efficient Unlearning in LightGBM},\n author={Park, Sungwoo and Kim, Sangmin and Lee, Byeongcheon and Maqsood, Muazzam and Lee, Mi Young and Rho, Seungmin},\n journal={Future Generation Computer Systems},\n year={2026}\n}"
   },
@@ -246,7 +215,6 @@ export const PUBLICATIONS: Publication[] =[
     authors:["Asma Sattar", "Maryam Bukhari", "Zahoor ur Rehman", "Saman Khalid", "Yangsun Lee", "Seungmin Rho"],
     venue: "Scientific Reports, 16, 4560",
     tags:["Federated Learning", "Supply Chain"],
-    isSelected: true,
     link: "https://doi.org/10.1038/s41598-025-34578-z"
   },
   {
@@ -257,7 +225,6 @@ export const PUBLICATIONS: Publication[] =[
     authors:["Byeongcheon Lee", "Sangmin Kim", "Muazzam Maqsood", "Jihoon Moon", "Seungmin Rho"],
     venue: "CMC-Computers, Materials & Continua, 81(1)",
     tags:["Anomaly Detection", "Time Series"],
-    isSelected: true,
     link: "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:27LrP4qxOz0C"
   },
   {
@@ -267,7 +234,6 @@ export const PUBLICATIONS: Publication[] =[
     authors:["Sangmin Kim", "Byeongcheon Lee", "Jihoon Moon", "Seungmin Rho"],
     venue: "Computer Modeling in Engineering & Sciences (CMES), 143(2)",
     tags:["NLP", "Social Security"],
-    isSelected: true,
     link: "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:Wq2b2clWBLsC"
   },
   {
@@ -277,7 +243,6 @@ export const PUBLICATIONS: Publication[] =[
     authors:["Sangmin Kim", "Byeongcheon Lee", "Sungwoo Park", "Mi Young Lee", "Seungmin Rho"],
     venue: "Annals of Computer Science and Information Systems, 45, 95-101",
     tags:["Machine Unlearning", "Knowledge Distillation"],
-    isSelected: true,
     link: "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:-6RzNnnwWf8C"
   },
   {
@@ -287,7 +252,6 @@ export const PUBLICATIONS: Publication[] =[
     authors:["Sungwoo Park", "Byeongcheon Lee", "Sangmin Kim", "Seungyeob Chae", "Mi Young Lee", "Seungmin Rho"],
     venue: "Journal of Platform Technology, 13(6), 21-32",
     tags:["Watermarking", "Unlearning"],
-    isSelected: true
   },
   {
     id: 'p7',
@@ -296,7 +260,6 @@ export const PUBLICATIONS: Publication[] =[
     authors:["Byeongcheon Lee", "Sangmin Kim", "Sungwoo Park", "Seungmin Rho", "Mi Young Lee"],
     venue: "ECAI 2025 Workshop (TRUST-AI)",
     tags:["GANs", "Unlearning"],
-    isSelected: true,
     link: "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:__bU50VfleQC"
   },
   {
