@@ -530,7 +530,9 @@ $('topicBtns').innerHTML=M.topics.pt.map(([k])=>`<button class="tchip" data-topi
 $('gtopic').innerHTML='<option value="">선택 안 함</option>'+M.topics.gen.map(([k])=>`<option value="${k}">${esc(TL[k])}</option>`).join('');
 
 const h=new URLSearchParams(location.hash.slice(1));
-for(const k of Object.keys(F)){if(h.has(k))F[k]=(k==='exact'||k==='past')?h.get(k)==='1':h.get(k)}
+// 주소 값은 남이 만든 링크일 수 있다. m은 HTML에 들어가고 tab은 렌더 함수를 고르므로 모양이 맞을 때만 받는다
+const OK={m:v=>/^\d{4}-(0[1-9]|1[0-2])$/.test(v),tab:v=>['timeline','ptmap','confs','about'].includes(v)};
+for(const k of Object.keys(F)){if(h.has(k)&&(!OK[k]||OK[k](h.get(k))))F[k]=(k==='exact'||k==='past')?h.get(k)==='1':h.get(k)}
 $('q').value=F.q;if(innerWidth<=900)document.querySelector('.rail details').open=false;
 $('foot').textContent='PURE Lab 구성원에게 링크로만 공유하는 페이지입니다. 검색엔진에는 노출되지 않습니다. 날짜는 공식 사이트에서 최종 확인하세요.';
 renderHero();render();
