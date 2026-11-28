@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   define: {
     // Footer의 빌드 날짜와 과제 진행 여부(src/data/projects.ts)에 쓰인다. build:pages는 브라우저용과
@@ -17,5 +17,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
+    // 프리렌더용 빌드(dist-ssr)에는 entry-server.js만 있으면 된다 — public/(2MB 남짓)까지 복사하지 않는다
+    copyPublicDir: !isSsrBuild,
   },
-});
+}));

@@ -121,22 +121,31 @@ jobs:
 
   # 사람이 푸시한 배포가 실패하면 GitHub이 그 사람에게 메일을 보낸다. sync-scholar.yml이 부른 배포는
   # 봇 이름으로 돌아 알릴 사람이 없다 — main에는 새 데이터가 들어갔는데 라이브는 옛 상태로 남는다.
+  # 열린 이슈 = 지금 실패 중이라는 뜻을 지키려고, 배포가 다시 성공하면(누가 푸시했든) 그 이슈를 닫는다.
   notify:
     needs: [build, deploy]
-    if: failure() && github.actor == 'github-actions[bot]'
+    if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Report failure as an issue
+      - name: Report failure as an issue, or close it on recovery
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          ACTOR: ${{ github.actor }}
         run: |
           title="Deploy failed: 자동 배포(Scholar Sync) 실패"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty' || true)
+          if [ "$DEPLOY_RESULT" = success ]; then
+            if [ -n "$existing" ]; then gh issue close "$existing" --repo "$GITHUB_REPOSITORY" --comment "배포가 다시 성공했습니다: $RUN_URL" || true; fi
+            exit 0
+          fi
+          # 취소는 실패가 아니고, 사람이 부른 배포는 GitHub이 그 사람에게 알린다
+          if [ "$DEPLOY_RESULT" = cancelled ] || [ "$ACTOR" != "github-actions[bot]" ]; then exit 0; fi
           body="Scholar 동기화가 부른 배포가 실패했습니다. main에는 머지됐지만 라이브 사이트는 이전 상태입니다.
 
           - 실행 로그: $RUN_URL
           - 원인을 고친 뒤 Actions → Deploy to GitHub Pages → Run workflow로 다시 배포할 것."
-          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty' || true)
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
           else
