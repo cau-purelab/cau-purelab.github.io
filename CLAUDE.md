@@ -8,7 +8,9 @@
   - 커스텀 도메인은 `public/CNAME`에도 기록해 둔다(워크플로 배포에서는 무시되지만 설정 유실 시 복구 근거).
 - **Deployment**: GitHub Pages organization user site — main push 시 `.github/workflows/deploy.yml`이 자동 배포 (push = 즉시 라이브 반영)
   - 파이프라인: 설정 검증 → 데이터 검증 → `npm ci` → 타입체크 → `build:pages` → 배포 → 스모크 테스트(딥링크 200 확인)
-  - PR에는 `.github/workflows/ci.yml`이 배포 없이 같은 게이트를 돌린다(+ 빌드 산출물 점검과 초기 번들 예산 130KB 검사). deploy.yml은 main push에만 반응하므로 PR 검증은 이쪽이 담당한다.
+  - PR에는 `.github/workflows/ci.yml`이 배포 없이 같은 게이트를 돌린다. 빌드 산출물 점검(플래너 페이지가 데이터와 같은지, 라우트별 HTML·canonical·404 noindex, 초기 번들 예산 130KB)은 `scripts/check-build.sh` 하나에 있고 ci.yml·deploy.yml·sync-scholar.yml이 모두 돈다(2026-11-29 전에는 PR에서만 돌아, main에 바로 푸시하는 실제 변경에는 한 번도 돌지 않았다).
+  - 배포 스모크 테스트는 Pages가 알려 준 주소가 `site.cjs`의 `SITE_URL`과 다르면 실패한다(커스텀 도메인이 풀리면 github.io에서 모든 경로가 200이라 예전 검사는 통과했다). sync가 부른 배포(봇 실행)가 실패하면 `Deploy failed: …` 이슈가 열린다 — 봇 실행은 실패 메일을 받을 사람이 없다.
+  - `build:pages`는 `BUILD_DATE`를 한 번 정해 두 vite 빌드와 사이트맵이 같은 날짜를 쓴다(sh의 `export`를 쓰므로 WSL·CI에서 돌린다).
 - **Stack**: React 19 + TypeScript, Vite 6, Tailwind CSS 3, React Router 7, React Helmet Async, Lucide React
 
 ---
@@ -41,7 +43,7 @@ python scripts/patch_publications.py     # publications.json 일회성 수동 �
 - 실패 이슈는 종료 코드 1이나 그 뒤 단계(검증·빌드·PR·머지·배포 호출)가 깨졌을 때만 열린다. 제목에 원인 구분이 붙고(`Scholar Sync failed: 수집 차단 (Scholar 403/429)`, `… 자동 머지 실패` 등 — 2026-10-01 전에는 `Weekly Scholar Sync failed: …`) 다시 성공하면 닫힌다. ⚠ **Scholar 차단만 일어난 회차는 초록 실행 + `::warning::`으로 끝나 이슈가 열리지 않는다** — 차단이 계속되는지 보려면 이슈가 아니라 실행 로그의 경고를 봐야 한다.
 - 실행 로그를 볼 때 `gh run view <id> --log`는 이 워크플로에서 **빈 출력**을 준다. `gh api repos/cau-purelab/cau-purelab.github.io/actions/runs/<id>/logs > logs.zip`으로 받아 풀어 볼 것.
 
-테스트 스위트 없음 — 변경 후 `npm run typecheck` + `npm run build:pages` 성공 + `npm run dev`로 해당 페이지 육안 확인이 기본 검증.
+화면 테스트 스위트는 없다 — 변경 후 `npm run typecheck` + `npm run build:pages` 성공 + `npm run dev`로 해당 페이지 육안 확인이 기본 검증. `npm test`(`scripts/test_sync.cjs`)는 sync가 사람 확인 없이 데이터를 쓰는 판정(저자 게이트·학회 구역 파서·프리프린트 차단)만 오프라인으로 검사하며 CI·배포·sync 검증 단계가 돌린다.
 
 ---
 
@@ -81,7 +83,7 @@ python scripts/patch_publications.py     # publications.json 일회성 수동 �
 **`scripts/`**: `site.cjs`(정본 URL `SITE_URL` + 라우트 목록 `ROUTES`의 단일 출처. `constants.tsx`의 `LAB_URL`과 어긋나면 throw — CI가 배포 전에 잡는다), `create-pages-404.cjs`(라우트별 정적 HTML·404.html·sitemap.xml·robots.txt 생성), `prerender.cjs`(라우트별 HTML의 `#root`에 본문 렌더 — SSG), `create-rss.cjs`(NEWS → feed.xml), `validate_data.cjs`(publications.json 무결성), `sync_scholar.cjs`(통합 동기화 — Google Sites in-review 섹션과 Scholar 프로필을 json과 대조해 상태 변경/신규 논문/출판 전환을 감지·반영하고 constants.tsx 정합성도 검사), `update_scholar_metrics.cjs`(Scholar citation + Google Sites의 `[SCIE-Q1 Top N%]` 라벨 수집 — Clarivate 원자료 아님), `check_retractions.cjs`(게재 항목을 Crossref에서 찾아 철회 공지·`updated-by`가 있는지 전수 조회 — 보고만), `patch_publications.py`(수동 일회성 패치용), `lib.cjs`(공용 유틸: fetchText/normalize/titlesMatch, 철회 접두·삭제한 철회 레코드 목록 등).
 
 **숨김 페이지 — 학회 투고 플래너(2026-11-24~)**: `https://pure.cau.ac.kr/conf-planner/`. 연구실 교수·학생끼리 **링크만 공유**하는 페이지라 사이트의 어떤 링크·내비·sitemap·robots·feed에도 넣지 않는다(`noindex,nofollow,noarchive`). 주소는 `/conf-planner/` 그대로라 짐작하면 열린다(2026-11-24 무작위 토큰 `-b8feafcb`를 뗌 — 이전 링크는 깨졌다). **비밀 페이지가 아니다** — 저장소가 공개라 주소를 아는 누구나 볼 수 있다. 경로를 바꾸면 이전 링크는 깨진다.
-- 원본은 `tools/conf-planner/`(`public/` 밖 — `public/`에 두면 데이터 파일까지 그대로 배포된다). `data/base.json`(2026-11-05 원본) + `data/overrides.json`(공식 페이지로 정정한 마감·개최일·2단계 행, 항목별 근거 URL·확인일) + `data/checks.json`(공식 대조 이력) + `template.html`(화면) → `node tools/conf-planner/build.cjs`가 `public/conf-planner/index.html`을 만든다. 데이터가 바뀌면 **빌드 결과를 같이 커밋**해야 배포에 반영된다.
+- 원본은 `tools/conf-planner/`(`public/` 밖 — `public/`에 두면 데이터 파일까지 그대로 배포된다). `data/base.json`(2026-11-05 원본) + `data/overrides.json`(공식 페이지로 정정한 마감·개최일·2단계 행, 항목별 근거 URL·확인일) + `data/checks.json`(공식 대조 이력) + `template.html`(화면) → `node tools/conf-planner/build.cjs`가 `public/conf-planner/index.html`을 만든다. 데이터가 바뀌면 **빌드 결과를 같이 커밋**해야 배포에 반영된다(잊으면 `scripts/check-build.sh`가 다시 빌드해 대조하고 배포를 멈춘다). 주소의 `#` 값(필터 상태)은 남이 만든 링크일 수 있어 `m`·`tab`은 모양이 맞을 때만 받는다 — 2026-11-29 전에는 `#m=`에 넣은 HTML이 그대로 실행됐다.
 - **일정 값은 공식 페이지 원문으로만 고친다.** 검색 요약이나 에이전트 보고만 믿고 바꾸지 말 것(PODS 개최일이 검색 요약과 에이전트 보고 양쪽에서 한 번씩 틀렸다). 시간대가 페이지에 없으면 비워 둔다. 날짜표가 아니라 규칙으로 계산한 값(VLDB 월별 초록)은 edition 메모에 "규칙에서 계산"을 적는다.
 - 남은 일수·지난 마감 숨김은 열 때마다 브라우저가 오늘(KST) 기준으로 다시 계산한다. 그래서 데이터는 오래돼도 D-day는 맞지만 **일정 자체는 공식 대조 시점 그대로**이므로 화면 상단의 "학회 정보 업데이트" 날짜와 "공식 확인/미게시/근거 못 찾음/대조하지 않은 일정" 건수가 사실을 말하게 둔다.
 - 주기 점검: `node tools/conf-planner/check-changes.cjs --days 60`이 앞으로 60일 안 확정 마감의 공식 페이지에 기록한 날짜가 아직 적혀 있는지 보고한다(자동 반영 없음, JS로 그리는 페이지는 오탐 가능). 상세 절차는 `tools/conf-planner/README.md`.
@@ -105,8 +107,8 @@ python scripts/patch_publications.py     # publications.json 일회성 수동 �
    - **표시 크기에서 눈으로 확인할 것**: Research 페이지에서 **568×320px**로 렌더된다(1600px의 0.355배). 원본만 보고 판단하면 화면에서 아무것도 안 보인다(2026-09-17에 그렇게 실패했다). 현재 `robust-ai-engineering.webp`의 파이프라인 라벨은 이 크기에서 8px 남짓이라 글자로는 읽히지 않는다 — 구도는 읽히지만 **글자에 의미를 싣지 말 것**.
    - **로고는 이미지가 아니라 컴포넌트**: `src/components/Logo.tsx`의 `LogoMark`·`LogoLockup`을 쓴다. 내비와 푸터가 같은 마크를 공유하고 페이지 폰트(Inter)를 상속한다. 마크는 글자가 없는 도형 3개(방패=경계, 노치=제거, 코어=보존된 모델)이고 16px에서도 같은 실루엣이다. `favicon-16.png`·`favicon-32.png`·`favicon.png`(512×512)와 `og-image.png`만 래스터로 유지하며, 이들은 마크와 같은 좌표를 쓰므로 한쪽만 고치면 어긋난다.
    - **출처 기록**: 배포하는 이미지의 출처·라이선스·가한 편집은 `CREDITS.md`에 적는다. 외부 이미지를 추가·교체하면 그 표를 반드시 함께 갱신할 것(CC BY 계열을 쓰면 푸터 표기도 필요하다).
-2. **멤버 사진**: `public/assets/{이름}.jpg`. GitHub Pages는 경로 대소문자를 구분하므로 파일명과 `MEMBERS[].image` 경로가 글자 단위로 같아야 한다 — 실제로 `Mi young Lee.jpg`는 이름(`Mi Young Lee`)과 대소문자가 다르고 constants.tsx가 경로를 그대로 적어 맞추고 있다. 사진이 없으면 `initialsAvatar(name)`가 인라인 SVG 이니셜 아바타를 만든다(외부 요청 0건 — 예전의 ui-avatars.com 호출은 실명이 외부로 나가서 걷어냈다).
-   학생 사진은 354×472 JPEG(3:4 증명사진 비율)로 맞춘다 — Byeongcheon Lee·Sangmin Kim·Junyoung Lee·Hyungjun Park 사진이 이 크기다(Hyunok Kim만 658×846). 카드 사진 칸 자체는 3:4가 아니다: 640px 미만은 정사각, 그 이상은 폭 176px·높이 262px 이상(≈2:3, `initialsAvatar` 주석과 같은 값)이고 `object-cover`가 남는 부분을 잘라 낸다. 수 MB짜리 원본(예: 4344×5792 PNG)이 오면 줄여서 넣고, 원본은 `design/photo-source/`에 두되 커밋하지 않는다(.gitignore).
+2. **멤버 사진**: `public/assets/{이름}.jpg`. GitHub Pages는 경로 대소문자를 구분하므로 파일명과 `MEMBERS[].image` 경로가 글자 단위로 같아야 한다 — 실제로 `Mi young Lee.jpg`는 이름(`Mi Young Lee`)과 대소문자가 다르고 constants.tsx가 경로를 그대로 적어 맞추고 있다. 사진이 없으면 카드에 "No Image"가 나온다. 외부 아바타 서비스는 쓰지 말 것(예전의 ui-avatars.com 호출은 실명이 외부로 나가서 걷어냈고, 대신 만들어 둔 이니셜 아바타 함수는 쓰는 곳이 없어 2026-11-29에 지웠다).
+   학생 사진은 354×472 JPEG(3:4 증명사진 비율)로 맞춘다 — Byeongcheon Lee·Sangmin Kim·Junyoung Lee·Hyungjun Park 사진이 이 크기다(Hyunok Kim만 658×846). 카드 사진 칸 자체는 3:4가 아니다: 640px 미만은 정사각, 그 이상은 폭 176px·높이 262px 이상(≈2:3)이고 `object-cover`가 남는 부분을 잘라 낸다. 수 MB짜리 원본(예: 4344×5792 PNG)이 오면 줄여서 넣고, 원본은 `design/photo-source/`에 두되 커밋하지 않는다(.gitignore).
 3. **People 논문 모달**: `member.name`이 publications.json의 키와 정확히 일치해야 논문이 표시됨 (현재 `"Seungmin Rho"`, `"Mi Young Lee"`만 해당).
 4. **publications.json 수정**: node 스크립트로 수행하고, 저장 후 ①`JSON.parse` 유효성 ②제목·bibtex 중복 여부 ③항목 수 변화를 검증할 것. UTF-8, 2-space indent 유지.
 5. **patch_publications.py**: 패치 적용이 끝나면 4개 배열을 다시 비워둘 것 (재실행 시 오염 방지).
@@ -189,4 +191,5 @@ python scripts/patch_publications.py     # publications.json 일회성 수동 �
 | 2026-11-24 | 플래너 전수 대조 완료 — 남은 예상 일정 128건을 공식 페이지로 확인(새로 공고된 마감 CoNEXT 2·SC 1건, 개최일·개최지 정정 6건, 링크 오류 정정). 배너를 key-value로, 캘린더에 초록 마감 칩, RSS 2단계 심사 행 추가 |
 | 2026-11-24 | 플래너 주간 변경 감지 — `conf-planner-check.yml`(월 09:41 KST)이 공식 페이지의 새 날짜·사라진 날짜를 기준선과 비교해 이슈로 알림(자동 반영·배포 없음). 첫 기준선 265곳, 연속 재실행 오탐 0건·인위적 변경은 검출 확인 |
 | 2026-11-26 | 플래너에 결과 발표일 반영 — 목록·월간 캘린더(결과 칩)·상단 요약·상세 표·ICS(결과 발표 추가). 246개 회차를 공식 페이지로 대조해 53건 확정, 178건 미공지, 11건 미확인 |
+| 2026-11-29 | 저장소 전체 감사 20건 반영 — 플래너 주소(`#m=`)로 스크립트가 실행되던 구멍 차단. Sites에서 빠진 진행 중 논문 1편 때문에 신규 투고 자동 추가가 통째로 막혀 2026-10~11 동안 5편이 사이트에 못 들어오던 문제 해결(제목이 비슷한 항목만 보류). sync: 출판 전환에 신규 추가와 같은 게이트(프리프린트·PI 저자·철회), 저자 게이트를 저자 단위 비교로(‘Rhodes’ 오탐), 같은 실행 중 중복 추가 방지와 쓰기 전 중복 검사, 학회 구역 파서가 이상한 줄에서 멈추지 않게, 지표 단계 실패가 동기화분을 버리지 않게, checkout 토큰 미보관. 배포: 빌드 산출물 점검을 모든 배포에, 플래너 데이터·커밋본 대조, 정본 도메인 스모크 테스트, 봇 배포 실패 이슈, 빌드 날짜 통일. 화면: Scholar 필터 변경 때 페이지 재생성, `#%` 주소의 빈 화면, 로케일별 숫자 표기의 하이드레이션 불일치, People 모달 링크. 플래너 주간 점검은 이슈를 기준선보다 먼저 만든다. 안 쓰는 코드 정리(이니셜 아바타 등) |
 | 2026-10-06 | Rho 교수 개인 홈페이지(https://seungminrho.vercel.app/)를 People 카드 Website 링크와 JSON-LD Person `url`에 반영(카드 링크는 원래 Google Sites — Google Sites는 sync 기준 소스로만 남음), `create-pages-404.cjs` 허용 origin에 추가 |
