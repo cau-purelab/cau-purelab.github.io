@@ -1,6 +1,64 @@
 {
   "Seungmin Rho": [
     {
+      "title": "MFAT: A Multi-Scale Feature Fusion and Deformable Attention Transformer with Beam Search for Sequential Deepfake Detection",
+      "author": "Asma Sattar, Yasmeen Ansari, Anam Mustaqeem, Muazzam Maqsood, D.C. Park, S Rho",
+      "journal": "IEEE Access",
+      "status": "Submitted, Oct. 2026",
+      "funding_tags": [
+        "ITRC-26",
+        "Prof. MYLee"
+      ],
+      "year": "2026",
+      "is_progress": true
+    },
+    {
+      "title": "Herding-Conditioned Latent Feature Modulation for Stock Return Forecasting using a Gated Temporal Fusion Transformer",
+      "author": "Asma Sattar, Yasmeen Ansari, Anam Mustaqeem, Muazzam Maqsood, MY Lee, S Rho",
+      "journal": "Humanities and Social Sciences Communications",
+      "status": "Submitted, Nov. 2026",
+      "funding_tags": [
+        "Convg_Security-26"
+      ],
+      "year": "2026",
+      "is_progress": true
+    },
+    {
+      "title": "A reinforcement learning assisted framework with clustering-guided episodic market memory for stock portfolio management",
+      "author": "Asma Sattar, Yasmeen Ansari, Anam Mustaqeem, Muazzam Maqsood, MY Lee, S Rho",
+      "journal": "IEEE Access",
+      "status": "Submitted, Nov. 2026",
+      "funding_tags": [
+        "Convg_Security-26"
+      ],
+      "year": "2026",
+      "is_progress": true
+    },
+    {
+      "title": "HA-STGNN-Mamba: Forecast-horizon-adaptive state space modeling for graph- based multi-asset price forecasting",
+      "author": "Asma Sattar, Yasmeen Ansari, Anam Mustaqeem, M. Bukhari, MY Lee, S Rho",
+      "journal": "CMC",
+      "status": "Submitted, Nov. 2026",
+      "funding_tags": [
+        "Convg_Security-26"
+      ],
+      "year": "2026",
+      "is_progress": true
+    },
+    {
+      "title": "BEDOL: Bounded energy dynamics with observation-conditioned latents for 24-step-ahead multisite solar power forecasting",
+      "author": "J. Moon, S Rho",
+      "journal": "AIMS Mathematics",
+      "status": "Submitted, Nov. 2026",
+      "funding_tags": [
+        "Prof. JHMoon"
+      ],
+      "year": "2026",
+      "is_progress": true,
+      "jcr": "SCIE-Q1 Top 8.9% | IF=1.8",
+      "jcr_source": "https://sites.google.com/view/seungminrho/home"
+    },
+    {
       "title": "A Novel Hybrid Multi-Scale Temporal Relations-based Graph Neural Networks for Stock Price Forecasting Using Commodity Indices and Events",
       "author": "A. Sattar, Y. Ansari, A. Mustaqeem, M. Bukhari, M.Y. Lee, S Rho",
       "journal": "CMC",
