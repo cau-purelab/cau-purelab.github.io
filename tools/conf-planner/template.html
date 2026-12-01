@@ -241,24 +241,16 @@ details.far>summary{cursor:pointer;font:700 20px var(--disp);padding:8px 0}
 #drawer th{text-align:left;font-weight:500;color:var(--mut);padding:4px 6px;border-bottom:1px solid var(--line)}
 #drawer td{padding:7px 6px;border-bottom:1px solid var(--tint);vertical-align:top}
 #drawer .nx{margin:6px 0;padding-left:18px;font-size:13.5px;line-height:1.7}
-#drawer .ring{margin:6px 0 12px}
-.ring svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;font-family:var(--body)}
-.ring .band{fill:none;stroke:var(--tint);stroke-width:16}
-.ring path.rv{stroke:var(--mut);stroke-opacity:.22;stroke-width:16}.ring path.rv.me{stroke:var(--ai);stroke-opacity:.38}
-.ring .sep{stroke:var(--surface);stroke-width:1.5}
-.ring .mo{font-size:9px;fill:var(--mut);text-anchor:middle;dominant-baseline:central}
-.ring path{fill:none;stroke:var(--line);stroke-width:1.4}
-.ring path.on{stroke:var(--ai);stroke-width:2.2}
-.ring #ra path{fill:var(--ai);stroke:none}.ring #rb path{fill:var(--line);stroke:none}
-.ring .now{stroke:var(--hot);stroke-width:2.5}
-.ring .nd{fill:var(--mut);stroke:var(--surface);stroke-width:2}
-.ring .nd.es{fill:var(--surface);stroke:var(--mut);stroke-width:1.8}
-.ring .nd.hi{fill:var(--ai)}.ring .nd.es.hi{fill:var(--surface);stroke:var(--ai);stroke-width:2.2}
-.ring .res{fill:var(--surface);stroke:var(--ai);stroke-width:1.6}.ring .res.lo{stroke:var(--mut)}
-.ring .lb{font-size:12.5px;font-weight:600;fill:var(--mut)}.ring .lb.hi{fill:var(--ink)}.ring .lb.me{fill:var(--ai);font-weight:700}
-.ring .dt{font-size:10.5px;font-weight:400;fill:var(--mut)}
-.ring figcaption{margin-top:4px}
-@media (max-width:520px){.ring .lb{font-size:15px}.ring .dt{font-size:12.5px}.ring .mo{font-size:11px}}
+.tree{overflow-x:auto;margin:8px 0 10px}
+.tree svg{display:block;height:auto;font-family:var(--body)} /* 글자를 줄이지 않고 좁은 화면에서는 옆으로 밀어 본다 */
+.tree .hd{font-size:11px;fill:var(--mut)}
+.tree rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.tree .l1 rect{stroke:var(--ai)}.tree .me rect{fill:#efedfb;stroke:var(--ai)}.tree .es rect{stroke-dasharray:4 3}
+.tree .nm{font-size:12.5px;font-weight:600;fill:var(--ink)}.tree .me .nm{fill:var(--ai)}
+.tree .dt{font-size:11px;fill:var(--mut)}
+.tree [data-eid]{cursor:pointer}.tree [data-eid]:hover rect{fill:var(--tint)}
+.tree path{fill:none;stroke-width:1.6}.tree path.a{stroke:var(--ai)}.tree path.b{stroke:#9fb0c0}
+.tree #taa path{fill:var(--ai);stroke:none}.tree #tab path{fill:#9fb0c0;stroke:none}
 .ics{border:1px solid var(--teal);color:var(--teal);background:none;border-radius:999px;padding:1px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
 .ics:hover{background:var(--teal);color:#fff}
 footer{margin-top:56px;padding:20px 0 56px;color:var(--mut);font-size:12.5px}
@@ -565,41 +557,26 @@ function download(name,text){const a=document.createElement('a');a.href=URL.crea
 const ARR=['acl','emnlp','naacl','eacl'];
 const NEXT={icml:['neurips','aaai'],ijcai:['neurips'],neurips:['iclr'],aaai:['icml','ijcai'],iclr:['icml'],cvpr:['iccv','eccv'],iccv:['cvpr'],eccv:['cvpr'],...Object.fromEntries(ARR.map(a=>[a,ARR]))};
 const byKey=(a,b)=>a.key.localeCompare(b.key);
-// 연간 흐름 고리: 1월이 맨 위, 시계 방향. 학회는 다음 마감(지금 연 회차는 그 회차) 위치, 화살표는 결과 발표(없으면 마감)에서 다음 후보로. ARR은 마감 순서대로 잇는다.
-const FIELD=[['머신러닝',['icml','ijcai','neurips','aaai','iclr']],['컴퓨터 비전',['cvpr','iccv','eccv']],['NLP(ARR)',ARR]];
-function ringH(eid,sid,cur){const f=FIELD.find(([,g])=>g.includes(sid));if(!f)return'';
-  const N=f[1].map(x=>{const r=x===sid?cur:LIVE.filter(r=>r.sid===x).sort(byKey)[0];if(!r)return null;
-    const ms=[...new Set((r.dlText.split('(')[0].match(/\d{4}-\d{2}/g)||[]).map(m=>+m.slice(5)))];
-    return {sid:x,acr:r.acr,d:r.dl||r.key,n:r.notif,exact:r.exact,t:r.exact?`${+r.dl.slice(5,7)}/${+r.dl.slice(8)}`:`${ms.join('~')}월 예상`}}).filter(Boolean);
-  if(!N.some(n=>n.sid===sid))return'';
-  const cx=200,cy=168,R=110,f1=v=>v.toFixed(1);
-  const ang=d=>(Date.UTC(2001,+d.slice(5,7)-1,+d.slice(8,10))-Date.UTC(2001,0,1))/864e5/365*2*Math.PI-Math.PI/2;
-  const pt=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
-  const by=Object.fromEntries(N.map(n=>[n.sid,n])),srt=[...N].sort((a,b)=>ang(a.d)-ang(b.d));
-  const E=(f[1]===ARR?srt.map((n,i)=>[n,srt[(i+1)%srt.length]]):N.flatMap(n=>NEXT[n.sid].filter(x=>by[x]).map(x=>[n,by[x]]))).filter(([a,b])=>a!==b);
-  const hot=new Set(E.filter(([a])=>a.sid===sid).map(([,b])=>b.sid));
-  const arc=([a,b])=>{const a1=ang(a.n||a.d),a2=ang(b.d),d=(a2-a1+4*Math.PI)%(2*Math.PI),k=Math.max(.12,.9-.8*Math.min(d,2*Math.PI-d)/Math.PI),on=a.sid===sid;
-    const[x1,y1]=pt(a1,R-9),[x2,y2]=pt(a2,R-11),[qx,qy]=pt(a1+d/2,R*k);
-    return `<path class="${on?'on':''}" d="M${f1(x1)} ${f1(y1)}Q${f1(qx)} ${f1(qy)} ${f1(x2)} ${f1(y2)}" marker-end="url(#${on?'ra':'rb'})"/>`};
-  const mo=Array.from({length:12},(_,i)=>{const[x1,y1]=pt(ang(`2001-${pad2(i+1)}-01`),R-8),[x2,y2]=pt(ang(`2001-${pad2(i+1)}-01`),R+8),[tx,ty]=pt(ang(`2001-${pad2(i+1)}-15`),R);
-    return `<line class="sep" x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}"/><text class="mo" x="${f1(tx)}" y="${f1(ty)}">${i+1}</text>`}).join('');
-  const[n1,m1]=pt(ang(TODAY),R-10),[n2,m2]=pt(ang(TODAY),R+12);
-  let prev=-9,far=false;
-  const lab=srt.map(n=>{const a=ang(n.d),c=Math.cos(a),s=Math.sin(a);far=a-prev<.3&&!far;prev=a;
-    const[x,y]=pt(a,R+(far?40:18)),anc=c>.3?'start':c<-.3?'end':'middle',y0=y+(s<-.3?-16:s>.3?10:-3),cl=n.sid===sid?'me':hot.has(n.sid)?'hi':'';
-    return `<text class="lb ${cl}" x="${f1(x)}" y="${f1(y0)}" text-anchor="${anc}">${esc(n.acr)}<tspan class="dt" x="${f1(x)}" dy="12">${esc(n.t)}</tspan></text>`}).join('');
-  const rv=N.filter(n=>n.n).map(n=>{const a1=ang(n.d),a2=ang(n.n),d=(a2-a1+4*Math.PI)%(2*Math.PI),[x1,y1]=pt(a1,R),[x2,y2]=pt(a2,R); // 심사 기간: 마감 → 결과 발표
-    return `<path class="rv ${n.sid===sid?'me':''}" d="M${f1(x1)} ${f1(y1)}A${R} ${R} 0 ${d>Math.PI?1:0} 1 ${f1(x2)} ${f1(y2)}"/>`}).join('');
-  const dots=N.map(n=>{const[x,y]=pt(ang(n.d),R),hi=n.sid===sid||hot.has(n.sid),[rx,ry]=n.n?pt(ang(n.n),R):[];
-    return `${n.n?`<circle class="res ${hi?'':'lo'}" cx="${f1(rx)}" cy="${f1(ry)}" r="3.5"/>`:''}<circle class="nd ${n.exact?'':'es'} ${hi?'hi':''}" cx="${f1(x)}" cy="${f1(y)}" r="${n.sid===sid?7:5.5}"/>`}).join('');
-  const title=`${f[0]} 연간 투고 흐름: ${E.map(([a,b])=>a.acr+' → '+b.acr).join(', ')}`;
-  return `<figure class="ring"><svg viewBox="0 0 400 330" role="img" aria-label="${esc(title)}"><defs><marker id="ra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z"/></marker><marker id="rb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z"/></marker></defs>
-    <circle class="band" cx="${cx}" cy="${cy}" r="${R}"/>${rv}${mo}${E.filter(([a])=>a.sid!==sid).map(arc).join('')}${E.filter(([a])=>a.sid===sid).map(arc).join('')}<line class="now" x1="${f1(n1)}" y1="${f1(m1)}" x2="${f1(n2)}" y2="${f1(m2)}"/>${dots}${lab}</svg>
-    <figcaption class="sub">${f[0]} 학회의 한 해. 1월(맨 위)부터 시계 방향이고, 채운 점은 공식 마감, 빈 점은 예상 마감, 작은 고리는 결과 발표, 진한 띠는 마감부터 결과 발표까지의 심사 기간, 빨간 눈금은 오늘입니다.</figcaption></figure>`}
+// 결과 발표일(없으면 마감) 뒤 각 후보 학회의 첫 마감, 가까운 순.
+const nextOf=r=>{const from=r.notif||r.dl||r.key,after=from>TODAY?from:TODAY;
+  return (NEXT[r.sid]||[]).map(x=>LIVE.filter(c=>c.sid===x&&c.eid!==r.eid&&c.key>after).sort(byKey)[0]).filter(Boolean).sort(byKey)};
+const md=d=>`${+d.slice(5,7)}/${+d.slice(8)}`;
+const whenT=r=>(/^Cycle (\d)$/.test(r.cycle)?r.cycle.slice(6)+'차 · ':'')+(r.exact?`${md(r.dl)} 마감${r.notif?` · ${md(r.notif)} 결과`:''}`:`${[...new Set((r.dlText.split('(')[0].match(/\d{4}-\d{2}/g)||[]).map(m=>+m.slice(5)))].join('~')}월 예상`);
+// 재투고 흐름도: 지금 회차 → 결과 뒤 다음 후보(최대 2) → 그다음 후보(각 최대 2). 실선 상자는 공식 마감, 점선은 예상.
+function treeH(root,L1){if(!L1.length)return'';
+  const BW=132,GX=30,RH=50,BH=38,TOP=22,X=[0,BW+GX,2*(BW+GX)];
+  const kids=L1.map(r=>nextOf(r).slice(0,2)),box=[],edge=[];let row=0;
+  const B=(r,c,y,k)=>box.push(`<g class="bx ${k} ${r.exact?'':'es'}"${k==='me'?'':` data-eid="${r.eid}"`}><rect x="${X[c]+1}" y="${y}" width="${BW-2}" height="${BH}" rx="7"/><text class="nm" x="${X[c]+10}" y="${y+16}">${esc(r.acr)} ${r.ed}</text><text class="dt" x="${X[c]+10}" y="${y+30}">${esc(whenT(r))}</text></g>`);
+  const E=(c,y1,y2,k)=>edge.push(`<path class="${k}" d="M${X[c]+BW} ${y1+BH/2}H${X[c]+BW+GX/2}V${y2+BH/2}H${X[c+1]-2}" marker-end="url(#ta${k})"/>`);
+  const ys=L1.map((r,i)=>{const n=Math.max(1,kids[i].length),y=TOP+(row+(n-1)/2)*RH;
+    kids[i].forEach((c,j)=>{const yc=TOP+(row+j)*RH;B(c,2,yc,'l2');E(1,y,yc,'b')});row+=n;B(r,1,y,'l1');return y});
+  const y0=TOP+(row-1)/2*RH,cols=kids.some(k=>k.length)?3:2,W=X[cols-1]+BW,H=TOP+row*RH-(RH-BH);B(root,0,y0,'me');ys.forEach(y=>E(0,y0,y,'a'));
+  const head=['지금 회차','결과 뒤 다음 후보','그다음 후보'].slice(0,cols).map((t,c)=>`<text class="hd" x="${X[c]+2}" y="12">${t}</text>`).join('');
+  return `<div class="tree"><svg width="${W}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`재투고 흐름: ${root.acr} ${root.ed} 다음은 ${L1.map(r=>r.acr+' '+r.ed).join(' 또는 ')}`)}"><defs>${['a','b'].map(k=>`<marker id="ta${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z"/></marker>`).join('')}</defs>${head}${edge.join('')}${box.join('')}</svg></div>`}
 function nextH(eid,sid){const last=ALL.filter(r=>r.eid===eid).sort(byKey).pop();if(!NEXT[sid]||!last)return'';
-  const n=last.notif,from=n||last.dl||last.key,after=from>TODAY?from:TODAY;
-  const li=NEXT[sid].map(x=>LIVE.filter(r=>r.sid===x&&r.eid!==eid&&r.key>after).sort(byKey)[0]).filter(Boolean).sort(byKey).map(r=>`<li><a href="#" data-eid="${r.eid}">${esc(r.acr)} ${r.ed}</a>${r.cycle==='Main'?'':' '+esc(r.cycle)}: ${r.exact?`${r.abs?`초록 ${fmtD(r.abs)}, `:''}마감 ${fmtD(r.dl)}${n?`, 결과 발표 ${diff(r.dl,n)}일 뒤`:''}${r.abs&&n&&r.abs<n?' (초록은 결과 발표 전에 마감)':''}`:`마감 ${esc(r.dlText)}`}</li>`).join('');
-  return `<h4>재투고 경로</h4>${ringH(eid,sid,last)}<div class="sub">${n?`결과 발표(${fmtD(n)}) 뒤 가장 가까운 다음 후보 마감입니다.`:'결과 발표일이 아직 없어 논문 마감 뒤 일정으로 골랐습니다. 결과가 나오기 전 마감에는 같은 논문을 동시에 낼 수 없는 학회가 대부분입니다.'}</div>${li?`<ul class="nx">${li}</ul>`:'<div class="sub">다음 후보의 일정이 아직 없습니다.</div>'}${ARR.includes(sid)?`<div class="sub">ARR은 합격 여부를 정하지 않습니다. 리뷰·메타리뷰를 받은 뒤 학회에 커밋하거나, 고쳐서 다음 ARR 주기에 다시 냅니다. 메타리뷰 점수 1.5는 바로 다음 주기에 다시 낼 수 없고, 1은 다시 낼 수 없습니다(<a href="https://aclrollingreview.org/cfp" target="_blank" rel="noopener noreferrer">ARR CFP</a>).</div>`:''}`}
+  const n=last.notif,cand=nextOf(last);
+  const li=cand.map(r=>`<li><a href="#" data-eid="${r.eid}">${esc(r.acr)} ${r.ed}</a>${r.cycle==='Main'?'':' '+esc(r.cycle)}: ${r.exact?`${r.abs?`초록 ${fmtD(r.abs)}, `:''}마감 ${fmtD(r.dl)}${n?`, 결과 발표 ${diff(r.dl,n)}일 뒤`:''}${r.abs&&n&&r.abs<n?' (초록은 결과 발표 전에 마감)':''}`:`마감 ${esc(r.dlText)}`}</li>`).join('');
+  return `<h4>재투고 경로</h4>${treeH(last,cand.slice(0,2))}<div class="sub">${n?`결과 발표(${fmtD(n)}) 뒤 가장 가까운 다음 후보 마감입니다.`:'결과 발표일이 아직 없어 논문 마감 뒤 일정으로 골랐습니다. 결과가 나오기 전 마감에는 같은 논문을 동시에 낼 수 없는 학회가 대부분입니다.'} 실선 상자는 공식 마감, 점선 상자는 예상 마감입니다.</div>${li?`<ul class="nx">${li}</ul>`:'<div class="sub">다음 후보의 일정이 아직 없습니다.</div>'}${ARR.includes(sid)?`<div class="sub">ARR은 합격 여부를 정하지 않습니다. 리뷰·메타리뷰를 받은 뒤 학회에 커밋하거나, 고쳐서 다음 ARR 주기에 다시 냅니다. 메타리뷰 점수 1.5는 바로 다음 주기에 다시 낼 수 없고, 1은 다시 낼 수 없습니다(<a href="https://aclrollingreview.org/cfp" target="_blank" rel="noopener noreferrer">ARR CFP</a>).</div>`:''}`}
 let lastFocus=null;
 function openDrawer(eid){const e=ED[eid];if(!e)return;const sid=eid.replace(/-\d{4}$/,''),s=SER[sid];lastFocus=document.activeElement;
   const cyc=(e.cycles||[]).map((c,i)=>{const dd=c.paper_deadline?diff(c.paper_deadline,isAoE(e.tz)?TODAY_AOE:TODAY):null;return `<tr><td>${esc(c.name||'')}</td><td>${c.abstract_deadline?fmtD(c.abstract_deadline)+kstH(c.abstract_deadline,e.tz):'-'}</td><td>${c.paper_deadline?`<b>${fmtD(c.paper_deadline)}</b> <span class="sub">${dd<0?'지남':dd+'일 남음'}</span>${kstH(c.paper_deadline,e.tz,timeOf(eid,c.paper_deadline))}`:`<span class="sub">${esc(c.expected_text||'미정')}</span>`}</td><td>${c.notification?`<b>${fmtD(c.notification)}</b> <span class="sub">${diff(c.notification)<0?'지남':diff(c.notification)+'일 남음'}</span>${c.notification_note?`<div class="sub">${esc(c.notification_note)}</div>`:''}`:c.notification_text?`<span class="sub">${esc(c.notification_text)}</span>`:`<span class="sub">${dd!==null&&dd<0?'-':c.notification_state==='unpub'?'미공지':'확인 못 함'}</span>`}</td><td>${dd!==null&&dd>=0?`<button class="ics" data-ics="${eid}|${i}">마감 추가</button>`:''}${c.notification&&diff(c.notification)>=0?` <button class="ics" data-k="n" data-ics="${eid}|${i}">결과 발표 추가</button>`:''}</td></tr>`}).join('');
