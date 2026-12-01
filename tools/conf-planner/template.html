@@ -241,6 +241,7 @@ details.far>summary{cursor:pointer;font:700 20px var(--disp);padding:8px 0}
 #drawer th{text-align:left;font-weight:500;color:var(--mut);padding:4px 6px;border-bottom:1px solid var(--line)}
 #drawer td{padding:7px 6px;border-bottom:1px solid var(--tint);vertical-align:top}
 #drawer .nx{margin:6px 0;padding-left:18px;font-size:13.5px;line-height:1.7}
+#drawer .wt{margin:10px 0 0;font-size:13px;line-height:1.65}
 .tree{overflow-x:auto;margin:8px 0 10px}
 .tree svg{display:block;height:auto;font-family:var(--body)} /* 글자를 줄이지 않고 좁은 화면에서는 옆으로 밀어 본다 */
 .tree .hd{font-size:11px;fill:var(--mut)}
@@ -250,6 +251,8 @@ details.far>summary{cursor:pointer;font:700 20px var(--disp);padding:8px 0}
 .tree .dt{font-size:11px;fill:var(--mut)}
 .tree [data-eid]{cursor:pointer}.tree [data-eid]:hover rect{fill:var(--tint)}
 .tree path{fill:none;stroke-width:1.6}.tree path.a{stroke:var(--ai)}.tree path.b{stroke:#9fb0c0}
+.tree .bx rect.tb{fill:var(--tint);stroke:none}.tree .bx rect.tb.S{fill:var(--ink)}
+.tree .tt{font:600 10px var(--disp);fill:var(--calm);text-anchor:middle}.tree .tt.S{fill:#fff}
 .tree #taa path{fill:var(--ai);stroke:none}.tree #tab path{fill:#9fb0c0;stroke:none}
 .ics{border:1px solid var(--teal);color:var(--teal);background:none;border-radius:999px;padding:1px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
 .ics:hover{background:var(--teal);color:#fff}
@@ -495,7 +498,7 @@ function renderAbout(){
    <li>날짜 옆 시간대는 공식 페이지 표기입니다. 그 아래 '한국 시간'은 AoE·UTC-12 마감(그날 23:59, 한국으로는 다음 날 20:59)과 공식 페이지에 시각이 적힌 마감에만 나옵니다. AoE 마감의 남은 일수도 AoE 날짜로 셉니다.</li>
    <li>대조 표시: '공식 페이지 확인'은 원문에서 값을 확인했다는 뜻, '공식 미게시 확인'은 공식 사이트를 읽었지만 아직 마감이 공고되지 않았다는 뜻, '공식 근거 못 찾음'은 페이지를 읽지 못했거나 해당 회차 페이지가 없다는 뜻입니다.</li>
    <li>결과 발표는 공식 날짜가 있으면 날짜를, 아직 없으면 '미공지'를 보여 줍니다. 별표(*)는 첫 통보와 최종 통보가 다른 경우의 메모입니다.</li>
-   <li>상세 창의 '재투고 경로'는 결과 발표일(없으면 마감일) 뒤 가장 가까운 다음 후보 학회의 마감입니다. 후보는 ML(ICML → NeurIPS·AAAI → ICLR → ICML), 비전(CVPR → ICCV·ECCV → CVPR), NLP(ARR 학회끼리)의 흔한 흐름이고, 공식 규정은 아닙니다.</li>
+   <li>상세 창의 '재투고 경로'는 아직 낼 수 있는 가장 가까운 회차에 냈다고 보고, 결과 발표 뒤에 오는 다음 후보 학회의 마감을 보여 줍니다. 결과 발표일이 공지되지 않았으면 마감에 그 학회의 공식 심사 기간(기록이 없으면 플래너에 기록된 심사 기간의 중앙값)을 더한 날을 결과로 봅니다. 심사 중에 다른 곳에 내는 경로가 나오지 않게 하려는 것입니다. ML(ICML → NeurIPS·AAAI → ICLR → ICML), 비전(CVPR → ICCV·ECCV → CVPR), NLP(ARR 학회끼리) 주요 학회는 흔한 흐름을 따르고, 그 밖의 B티어 이상 학회는 주제가 비슷한 묶음(아래 '추적 범위')에서 같은 티어 중 가장 가까운 곳과 티어와 상관없이 가장 빠른 곳을 고르되, 결과 뒤 2주(결과일이 추정이면 30일) 안에 마감하는 촉박한 곳은 피합니다(그런 곳밖에 없을 때만 보여 줌). 흐름도 상자 오른쪽 위 글자는 티어입니다. 그 아래에는 같은 주제 묶음에서 결과를 기다리는 동안 마감이라 내기 어려운 학회와, 결과 뒤 2주(결과일이 추정이면 30일) 안에 마감하거나 초록 마감이 결과 전이라 애매한 학회를 적습니다. 어느 쪽이든 공식 규정은 아닙니다.</li>
    <li>캘린더 파일은 시각을 아는 마감을 그 시각의 일정으로 만들어, 한국 캘린더에서는 한국 시간으로 보입니다. 시각을 모르면 공식 날짜의 종일 일정입니다. 7일 전 알림이 들어 있습니다.</li>
    <li>신뢰도 점은 초록이 공식 확정, 노랑이 회차는 공식이나 마감 미확인, 회색이 과거 주기 추정입니다.</li>
    <li>등급 S는 Security Big-4 또는 정규화 점수 0.9 이상, A는 0.5 이상 또는 정보과학회 최우수, B는 정보과학회 우수입니다. 11월에 추가한 학회는 ICORE2026과 CCF 기준입니다. 등급에 마우스를 올리면 근거가 보입니다.</li>
@@ -505,6 +508,7 @@ function renderAbout(){
   <section class="wide"><h3>추적 범위</h3>
    <details><summary>2026-11에 새로 추가한 학회 ${(C.new_series||[]).length}개</summary><ul>${li(C.new_series)}</ul></details>
    <details><summary>검토 후 제외한 학회 ${(C.excluded||[]).length}개</summary><ul>${li(C.excluded)}</ul></details>
+   <details><summary>재투고 경로의 주제 묶음 ${RGROUPS.length}개</summary><ul>${RGROUPS.map(([n,g])=>`<li>${esc(n)}: ${g.filter(x=>SER[x]).map(x=>esc(SER[x].acr)+' '+SER[x].ev.tier).join(', ')}</li>`).join('')}</ul></details>
    ${(C.rank_note||[]).length?`<details><summary>기존 학회 등급 조정 ${C.rank_note.length}건</summary><ul>${li(C.rank_note)}</ul></details>`:''}</section>`}
 
 // ---- runway: 오늘부터 다음 마감까지 선이 뻗는다. 선이 짧을수록 급하다.
@@ -557,26 +561,65 @@ function download(name,text){const a=document.createElement('a');a.href=URL.crea
 const ARR=['acl','emnlp','naacl','eacl'];
 const NEXT={icml:['neurips','aaai'],ijcai:['neurips'],neurips:['iclr'],aaai:['icml','ijcai'],iclr:['icml'],cvpr:['iccv','eccv'],iccv:['cvpr'],eccv:['cvpr'],...Object.fromEntries(ARR.map(a=>[a,ARR]))};
 const byKey=(a,b)=>a.key.localeCompare(b.key);
-// 결과 발표일(없으면 마감) 뒤 각 후보 학회의 첫 마감, 가까운 순.
-const nextOf=r=>{const from=r.notif||r.dl||r.key,after=from>TODAY?from:TODAY;
-  return (NEXT[r.sid]||[]).map(x=>LIVE.filter(c=>c.sid===x&&c.eid!==r.eid&&c.key>after).sort(byKey)[0]).filter(Boolean).sort(byKey)};
+// NEXT가 없는 B티어 이상 학회는 주제가 비슷한 묶음 안에서 고른다(학회 하나는 한 묶음에만).
+const RGROUPS=[['머신러닝·AI 일반','neurips icml iclr aaai ijcai aistats uai colt aamas ecai ecmlpkdd ijcnn icdl'],['컴퓨터 비전·생체','cvpr iccv eccv wacv accv bmvc miccai icip fg ijcb'],['NLP·음성','acl emnlp naacl eacl coling icassp interspeech'],
+  ['멀티미디어','mm icme icmr mmm mmsys'],['로보틱스','icra iros corl rss'],['데이터마이닝·웹·IR','kdd www sigir cikm wsdm icdm pakdd sdm ecir recsys icwsm bigdata'],['데이터베이스','sigmod vldb icde pods edbt sigspatial dasfaa'],
+  ['보안·프라이버시','sp ccs usenixsec ndss eurosp acsac esorics asiaccs csf pets raid codaspy acns wisec ifipsec icissp trustbus pst satml dimva acisp trustcom ares cans dbsec nss sac soups'],['암호','crypto eurocrypt asiacrypt ches tcc pkc tosc sacrypt ctrsa fc'],
+  ['신뢰성·Safety','dsn srds safecomp issre'],['시스템','sosp osdi eurosys atc fast icdcs mlsys sigmetrics'],['컴퓨터 구조·HPC','isca micro hpca asplos pact sc ppopp hpdc'],['설계 자동화·실시간','dac iccad rtss rtas'],
+  ['네트워크·모바일','sigcomm nsdi mobicom mobisys sensys infocom conext mobihoc imc globecom percom'],['소프트웨어공학','icse fse ase issta'],['PL·검증','pldi popl oopsla icfp cav lics'],['이론','stoc focs soda podc spaa'],
+  ['HCI·사회기술','chi uist cscw ubicomp facct'],['그래픽스·시각화','siggraph siggraphasia vis']].map(([n,ids])=>[n,ids.split(' ')]);
+const SG=Object.fromEntries(RGROUPS.flatMap(([n,g])=>g.map(x=>[x,n]))),TR={S:0,A:1,B:2};
+// 결과 발표일이 없으면 마감 + 이 학회의 공식 심사 기간(기록된 마감→결과 중 가장 긴 값), 기록이 없으면 전체 중앙값으로 본다.
+// 마감 바로 뒤를 고르면 심사 중에 다른 곳에 내는(중복 투고) 경로가 된다 — 2026-12-02 점검 때 1단계 후보 200개 중 129개가 그랬다.
+const RV={};for(const r of DATA.rows)if(r.exact&&r.dl&&r.notif)RV[r.sid]=Math.max(RV[r.sid]||0,diff(r.notif,r.dl));
+const RV_MED=(v=>v[v.length>>1])(Object.values(RV).sort((a,b)=>a-b));
+const addD=(d,n)=>new Date(utc(d)+n*864e5).toISOString().slice(0,10);
+const resultOf=r=>r.notif||addD(r.dl||r.key,RV[r.sid]||RV_MED);
+const tightW=r=>r.notif?14:30; // 결과 뒤 이 기간 안 마감은 고칠 시간이 짧아 '애매'(결과일이 추정이면 넓게)
+const absEarly=(c,res)=>c.exact&&c.abs&&c.abs<=res;
+const BYS={};for(const r of [...LIVE].sort(byKey))(BYS[r.sid]||(BYS[r.sid]=[])).push(r);
+// 결과 발표 뒤 각 후보 학회의 첫 마감. NEXT(게시물 흐름)는 촉박해도 그대로 두고 '애매' 목록에 함께 보인다.
+// 묶음 규칙은 '애매'한 마감(결과 뒤 tightW일 안, 초록이 결과 전)을 건너뛴다 — 2026-12-02 점검 때 179곳 중 66곳이 추천과 '애매'에 동시에 올랐다.
+const nextOf=r=>{const res=resultOf(r),after=res>TODAY?res:TODAY,firstAfter=(x,lim,strict)=>(BYS[x]||[]).find(c=>c.eid!==r.eid&&c.key>lim&&!(strict&&absEarly(c,res)));
+  if(NEXT[r.sid])return NEXT[r.sid].map(x=>firstAfter(x,after)).filter(Boolean).sort(byKey);
+  const g=RGROUPS.find(([n])=>n===SG[r.sid]);if(!g)return[];
+  const t=TR[SER[r.sid].ev.tier],gap=c=>Math.abs(TR[SER[c.sid].ev.tier]-t),roomy=res>TODAY?addD(res,tightW(r)):TODAY;
+  const pick=strict=>{const c=g[1].filter(x=>x!==r.sid).map(x=>firstAfter(x,strict?roomy:after,strict)).filter(Boolean);
+    const same=[...c].sort((x,y)=>gap(x)-gap(y)||byKey(x,y))[0],fast=c.filter(x=>x!==same).sort(byKey)[0];
+    return [same,fast].filter(Boolean).sort(byKey)}; // 같은 급에서 가장 가까운 곳 + 티어와 상관없이 가장 빠른 곳
+  const p=pick(true);return p.length?p:pick(false)}; // 여유 있는 곳이 없으면 촉박한 곳이라도(그때는 '애매' 목록에도 나온다)
 const md=d=>`${+d.slice(5,7)}/${+d.slice(8)}`;
-const whenT=r=>(/^Cycle (\d)$/.test(r.cycle)?r.cycle.slice(6)+'차 · ':'')+(r.exact?`${md(r.dl)} 마감${r.notif?` · ${md(r.notif)} 결과`:''}`:`${[...new Set((r.dlText.split('(')[0].match(/\d{4}-\d{2}/g)||[]).map(m=>+m.slice(5)))].join('~')}월 예상`);
+const SHORT={'USENIX Security':'USENIX Sec'};
+// 상자 폭을 넘는 글자는 줄여서 맞춘다(대략적인 글자 폭 추정).
+const fit=(t,px,w)=>[...t].reduce((a,ch)=>a+(/[가-힣]/.test(ch)?1:/[\s·.,\/:~-]/.test(ch)?.32:/[A-Z&@0-9]/.test(ch)?.66:.56)*px,0)>w?` textLength="${w}" lengthAdjust="spacingAndGlyphs"`:'';
+const cyN=c=>(c.match(/(?:Cycle|Round) (\d+)/)||[])[1]||(/\bSecond\b/.test(c)?'2':'');
+const estM=r=>`${[...new Set([...r.dlText.split('(')[0].matchAll(/(?:\d{4}-|~\s*)(\d{2})\b/g)].map(m=>+m[1]))].join('~')}월 예상`; // '2027-03 말 ~ 04 초'처럼 뒤 달에 연도가 없는 표기도 읽는다
+const whenT=r=>(cyN(r.cycle)?cyN(r.cycle)+'차 · ':'')+(r.exact?`${md(r.dl)} 마감${r.notif?` · ${md(r.notif)} 결과`:''}`:estM(r));
 // 재투고 흐름도: 지금 회차 → 결과 뒤 다음 후보(최대 2) → 그다음 후보(각 최대 2). 실선 상자는 공식 마감, 점선은 예상.
+const tb=(r,x,y)=>{const t=SER[r.sid].ev.tier;return t in TR?`<rect class="tb ${t}" x="${x}" y="${y}" width="15" height="14" rx="4"/><text class="tt ${t}" x="${x+7.5}" y="${y+10.5}">${t}</text>`:''};
 function treeH(root,L1){if(!L1.length)return'';
-  const BW=132,GX=30,RH=50,BH=38,TOP=22,X=[0,BW+GX,2*(BW+GX)];
+  const BW=136,GX=18,RH=50,BH=38,TOP=22,X=[0,BW+GX,2*(BW+GX)];
   const kids=L1.map(r=>nextOf(r).slice(0,2)),box=[],edge=[];let row=0;
-  const B=(r,c,y,k)=>box.push(`<g class="bx ${k} ${r.exact?'':'es'}"${k==='me'?'':` data-eid="${r.eid}"`}><rect x="${X[c]+1}" y="${y}" width="${BW-2}" height="${BH}" rx="7"/><text class="nm" x="${X[c]+10}" y="${y+16}">${esc(r.acr)} ${r.ed}</text><text class="dt" x="${X[c]+10}" y="${y+30}">${esc(whenT(r))}</text></g>`);
+  const B=(r,c,y,k)=>box.push(`<g class="bx ${k} ${r.exact?'':'es'}"${k==='me'?'':` data-eid="${r.eid}"`}><rect x="${X[c]+1}" y="${y}" width="${BW-2}" height="${BH}" rx="7"/><text class="nm" x="${X[c]+10}" y="${y+16}"${fit(`${SHORT[r.acr]||r.acr} ${r.ed}`,12.5,BW-36)}>${esc(SHORT[r.acr]||r.acr)} ${r.ed}</text><text class="dt" x="${X[c]+10}" y="${y+30}"${fit(whenT(r),11,BW-18)}>${esc(whenT(r))}</text>${tb(r,X[c]+BW-22,y+6)}</g>`);
   const E=(c,y1,y2,k)=>edge.push(`<path class="${k}" d="M${X[c]+BW} ${y1+BH/2}H${X[c]+BW+GX/2}V${y2+BH/2}H${X[c+1]-2}" marker-end="url(#ta${k})"/>`);
   const ys=L1.map((r,i)=>{const n=Math.max(1,kids[i].length),y=TOP+(row+(n-1)/2)*RH;
     kids[i].forEach((c,j)=>{const yc=TOP+(row+j)*RH;B(c,2,yc,'l2');E(1,y,yc,'b')});row+=n;B(r,1,y,'l1');return y});
   const y0=TOP+(row-1)/2*RH,cols=kids.some(k=>k.length)?3:2,W=X[cols-1]+BW,H=TOP+row*RH-(RH-BH);B(root,0,y0,'me');ys.forEach(y=>E(0,y0,y,'a'));
   const head=['지금 회차','결과 뒤 다음 후보','그다음 후보'].slice(0,cols).map((t,c)=>`<text class="hd" x="${X[c]+2}" y="12">${t}</text>`).join('');
-  return `<div class="tree"><svg width="${W}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`재투고 흐름: ${root.acr} ${root.ed} 다음은 ${L1.map(r=>r.acr+' '+r.ed).join(' 또는 ')}`)}"><defs>${['a','b'].map(k=>`<marker id="ta${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z"/></marker>`).join('')}</defs>${head}${edge.join('')}${box.join('')}</svg></div>`}
-function nextH(eid,sid){const last=ALL.filter(r=>r.eid===eid).sort(byKey).pop();if(!NEXT[sid]||!last)return'';
-  const n=last.notif,cand=nextOf(last);
+  return `<div class="tree"><svg width="${W}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`재투고 흐름: ${root.acr} ${root.ed} 다음은 ${L1.map(r=>r.acr+' '+r.ed).join(' 또는 ')}`)}"><defs>${['a','b'].map(k=>`<marker id="ta${k}" viewBox="0 0 8 8" refX="8" refY="4" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z"/></marker>`).join('')}</defs>${head}${edge.join('')}${box.join('')}</svg></div>`}
+function nextH(eid,sid){const mine=ALL.filter(r=>r.eid===eid).sort(byKey),cur=mine.find(r=>!isPast(r))||mine[mine.length-1]; // 아직 낼 수 있는 가장 가까운 회차, 없으면 결과를 기다리는 마지막 회차
+  if(!cur||!(NEXT[sid]||SG[sid]))return'';const n=cur.notif,cand=nextOf(cur);
   const li=cand.map(r=>`<li><a href="#" data-eid="${r.eid}">${esc(r.acr)} ${r.ed}</a>${r.cycle==='Main'?'':' '+esc(r.cycle)}: ${r.exact?`${r.abs?`초록 ${fmtD(r.abs)}, `:''}마감 ${fmtD(r.dl)}${n?`, 결과 발표 ${diff(r.dl,n)}일 뒤`:''}${r.abs&&n&&r.abs<n?' (초록은 결과 발표 전에 마감)':''}`:`마감 ${esc(r.dlText)}`}</li>`).join('');
-  return `<h4>재투고 경로</h4>${treeH(last,cand.slice(0,2))}<div class="sub">${n?`결과 발표(${fmtD(n)}) 뒤 가장 가까운 다음 후보 마감입니다.`:'결과 발표일이 아직 없어 논문 마감 뒤 일정으로 골랐습니다. 결과가 나오기 전 마감에는 같은 논문을 동시에 낼 수 없는 학회가 대부분입니다.'} 실선 상자는 공식 마감, 점선 상자는 예상 마감입니다.</div>${li?`<ul class="nx">${li}</ul>`:'<div class="sub">다음 후보의 일정이 아직 없습니다.</div>'}${ARR.includes(sid)?`<div class="sub">ARR은 합격 여부를 정하지 않습니다. 리뷰·메타리뷰를 받은 뒤 학회에 커밋하거나, 고쳐서 다음 ARR 주기에 다시 냅니다. 메타리뷰 점수 1.5는 바로 다음 주기에 다시 낼 수 없고, 1은 다시 낼 수 없습니다(<a href="https://aclrollingreview.org/cfp" target="_blank" rel="noopener noreferrer">ARR CFP</a>).</div>`:''}`}
+  return `<h4>재투고 경로</h4>${treeH(cur,cand.slice(0,2))}<div class="sub">${n?`결과 발표(${fmtD(n)}) 뒤 마감만 골랐습니다.`:`결과 발표일이 아직 없어 마감 ${RV[sid]?`${RV[sid]}일 뒤(이 학회의 공식 심사 기간)`:`약 ${RV_MED}일 뒤(플래너에 기록된 심사 기간의 중앙값)`}를 결과로 보고 그 뒤 마감만 골랐습니다.`} ${NEXT[sid]?'':`'${SG[sid]}' 묶음에서 같은 티어 중 가장 가까운 곳과, 티어와 상관없이 가장 빠른 곳입니다(결과 뒤 ${tightW(cur)}일 안은 촉박해서 피함). `}실선 상자는 공식 마감, 점선은 예상입니다.</div>${li?`<ul class="nx">${li}</ul>`:'<div class="sub">다음 후보의 일정이 아직 없습니다.</div>'}${waitH(cur,sid)}${ARR.includes(sid)?`<div class="sub">ARR은 합격 여부를 정하지 않습니다. 리뷰·메타리뷰를 받은 뒤 학회에 커밋하거나, 고쳐서 다음 ARR 주기에 다시 냅니다. 메타리뷰 점수 1.5는 바로 다음 주기에 다시 낼 수 없고, 1은 다시 낼 수 없습니다(<a href="https://aclrollingreview.org/cfp" target="_blank" rel="noopener noreferrer">ARR CFP</a>).</div>`:''}`}
+// 결과를 기다리는 동안: 같은 묶음 학회의 첫 마감이 심사 기간 안이면 '어려움', 결과 뒤 2주(결과일이 추정이면 30일) 안이거나 초록 마감이 결과 전이면 '애매'.
+function waitH(cur,sid){const res=resultOf(cur);if(res<=TODAY)return'';
+  const from=[cur.dl||cur.key,TODAY].sort()[1],W=tightW(cur),g=(RGROUPS.find(([x])=>x===SG[sid])||[0,[]])[1];
+  const pool=g.filter(x=>x!==sid).map(x=>(BYS[x]||[]).find(c=>c.eid!==cur.eid&&c.key>from)).filter(Boolean).sort(byKey);
+  const it=(r,why)=>`<a href="#" data-eid="${r.eid}">${esc(r.acr)} ${r.ed}</a> <span class="sub">${esc((cyN(r.cycle)?cyN(r.cycle)+'차 ':'')+(r.exact?md(r.dl):estM(r))+(why?', '+why:''))}</span>`;
+  const hard=pool.filter(r=>r.key<=res).map(r=>it(r,'')),
+    soft=pool.filter(r=>r.key>res&&(diff(r.key,res)<=W||absEarly(r,res))).map(r=>it(r,absEarly(r,res)?`초록 ${md(r.abs)}이 결과 전`:`결과 뒤 ${r.exact&&cur.notif?'':'약 '}${diff(r.key,res)}일`));
+  const p=(t,a)=>`<p class="wt"><b>${t}</b><br>${a.length?a.join(', '):'<span class="sub">없음</span>'}</p>`;
+  return p(`결과를 기다리는 동안 마감이라 내기 어려운 학회 (${fmtD(from)} ~ ${fmtD(res)}${cur.notif?'':' 추정'})`,hard)+p(`결과 직후라 애매한 학회 (결과 뒤 ${W}일 안이거나 초록 마감이 결과 전)`,soft)}
 let lastFocus=null;
 function openDrawer(eid){const e=ED[eid];if(!e)return;const sid=eid.replace(/-\d{4}$/,''),s=SER[sid];lastFocus=document.activeElement;
   const cyc=(e.cycles||[]).map((c,i)=>{const dd=c.paper_deadline?diff(c.paper_deadline,isAoE(e.tz)?TODAY_AOE:TODAY):null;return `<tr><td>${esc(c.name||'')}</td><td>${c.abstract_deadline?fmtD(c.abstract_deadline)+kstH(c.abstract_deadline,e.tz):'-'}</td><td>${c.paper_deadline?`<b>${fmtD(c.paper_deadline)}</b> <span class="sub">${dd<0?'지남':dd+'일 남음'}</span>${kstH(c.paper_deadline,e.tz,timeOf(eid,c.paper_deadline))}`:`<span class="sub">${esc(c.expected_text||'미정')}</span>`}</td><td>${c.notification?`<b>${fmtD(c.notification)}</b> <span class="sub">${diff(c.notification)<0?'지남':diff(c.notification)+'일 남음'}</span>${c.notification_note?`<div class="sub">${esc(c.notification_note)}</div>`:''}`:c.notification_text?`<span class="sub">${esc(c.notification_text)}</span>`:`<span class="sub">${dd!==null&&dd<0?'-':c.notification_state==='unpub'?'미공지':'확인 못 함'}</span>`}</td><td>${dd!==null&&dd>=0?`<button class="ics" data-ics="${eid}|${i}">마감 추가</button>`:''}${c.notification&&diff(c.notification)>=0?` <button class="ics" data-k="n" data-ics="${eid}|${i}">결과 발표 추가</button>`:''}</td></tr>`}).join('');
