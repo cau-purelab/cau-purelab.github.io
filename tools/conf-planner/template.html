@@ -240,6 +240,7 @@ details.far>summary{cursor:pointer;font:700 20px var(--disp);padding:8px 0}
 #drawer table{width:100%;border-collapse:collapse;font-size:13px}
 #drawer th{text-align:left;font-weight:500;color:var(--mut);padding:4px 6px;border-bottom:1px solid var(--line)}
 #drawer td{padding:7px 6px;border-bottom:1px solid var(--tint);vertical-align:top}
+#drawer .nx{margin:6px 0;padding-left:18px;font-size:13.5px;line-height:1.7}
 .ics{border:1px solid var(--teal);color:var(--teal);background:none;border-radius:999px;padding:1px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
 .ics:hover{background:var(--teal);color:#fff}
 footer{margin-top:56px;padding:20px 0 56px;color:var(--mut);font-size:12.5px}
@@ -484,6 +485,7 @@ function renderAbout(){
    <li>날짜 옆 시간대는 공식 페이지 표기입니다. 그 아래 '한국 시간'은 AoE·UTC-12 마감(그날 23:59, 한국으로는 다음 날 20:59)과 공식 페이지에 시각이 적힌 마감에만 나옵니다. AoE 마감의 남은 일수도 AoE 날짜로 셉니다.</li>
    <li>대조 표시: '공식 페이지 확인'은 원문에서 값을 확인했다는 뜻, '공식 미게시 확인'은 공식 사이트를 읽었지만 아직 마감이 공고되지 않았다는 뜻, '공식 근거 못 찾음'은 페이지를 읽지 못했거나 해당 회차 페이지가 없다는 뜻입니다.</li>
    <li>결과 발표는 공식 날짜가 있으면 날짜를, 아직 없으면 '미공지'를 보여 줍니다. 별표(*)는 첫 통보와 최종 통보가 다른 경우의 메모입니다.</li>
+   <li>상세 창의 '재투고 경로'는 결과 발표일(없으면 마감일) 뒤 가장 가까운 다음 후보 학회의 마감입니다. 후보는 ML(ICML → NeurIPS·AAAI → ICLR → ICML), 비전(CVPR → ICCV·ECCV → CVPR), NLP(ARR 학회끼리)의 흔한 흐름이고, 공식 규정은 아닙니다.</li>
    <li>캘린더 파일은 시각을 아는 마감을 그 시각의 일정으로 만들어, 한국 캘린더에서는 한국 시간으로 보입니다. 시각을 모르면 공식 날짜의 종일 일정입니다. 7일 전 알림이 들어 있습니다.</li>
    <li>신뢰도 점은 초록이 공식 확정, 노랑이 회차는 공식이나 마감 미확인, 회색이 과거 주기 추정입니다.</li>
    <li>등급 S는 Security Big-4 또는 정규화 점수 0.9 이상, A는 0.5 이상 또는 정보과학회 최우수, B는 정보과학회 우수입니다. 11월에 추가한 학회는 ICORE2026과 CCF 기준입니다. 등급에 마우스를 올리면 근거가 보입니다.</li>
@@ -541,6 +543,14 @@ function toICS(title,date,url,kind,uid,tz,time){const d=date.replace(/-/g,''),n=
   const t=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n');
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PURE Lab//Planner//KO','BEGIN:VEVENT',`UID:${uid}`,`DTSTAMP:${TODAY.replace(/-/g,'')}T000000Z`,...when,`SUMMARY:${t(title)} ${kind}`,memo?`DESCRIPTION:${t(memo)}`:'',url?`URL:${url}`:'','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:7일 전','TRIGGER:-P7D','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean).map(foldICS).join('\r\n')}
 function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+// 재투고 경로: 결과 발표일(없으면 마감) 뒤 가장 가까운 다음 후보 마감. 후보는 분야의 통상 흐름이라 공식 규정이 아니고, 날짜는 플래너 데이터.
+const ARR=['acl','emnlp','naacl','eacl'];
+const NEXT={icml:['neurips','aaai'],ijcai:['neurips'],neurips:['iclr'],aaai:['icml','ijcai'],iclr:['icml'],cvpr:['iccv','eccv'],iccv:['cvpr'],eccv:['cvpr'],...Object.fromEntries(ARR.map(a=>[a,ARR]))};
+const byKey=(a,b)=>a.key.localeCompare(b.key);
+function nextH(eid,sid){const last=ALL.filter(r=>r.eid===eid).sort(byKey).pop();if(!NEXT[sid]||!last)return'';
+  const n=last.notif,from=n||last.dl||last.key,after=from>TODAY?from:TODAY;
+  const li=NEXT[sid].map(x=>LIVE.filter(r=>r.sid===x&&r.eid!==eid&&r.key>after).sort(byKey)[0]).filter(Boolean).sort(byKey).map(r=>`<li><a href="#" data-eid="${r.eid}">${esc(r.acr)} ${r.ed}</a>${r.cycle==='Main'?'':' '+esc(r.cycle)}: ${r.exact?`${r.abs?`초록 ${fmtD(r.abs)}, `:''}마감 ${fmtD(r.dl)}${n?`, 결과 발표 ${diff(r.dl,n)}일 뒤`:''}${r.abs&&n&&r.abs<n?' (초록은 결과 발표 전에 마감)':''}`:`마감 ${esc(r.dlText)}`}</li>`).join('');
+  return `<h4>재투고 경로</h4><div class="sub">${n?`결과 발표(${fmtD(n)}) 뒤 가장 가까운 다음 후보 마감입니다.`:'결과 발표일이 아직 없어 논문 마감 뒤 일정으로 골랐습니다. 결과가 나오기 전 마감에는 같은 논문을 동시에 낼 수 없는 학회가 대부분입니다.'}</div>${li?`<ul class="nx">${li}</ul>`:'<div class="sub">다음 후보의 일정이 아직 없습니다.</div>'}${ARR.includes(sid)?`<div class="sub">ARR은 합격 여부를 정하지 않습니다. 리뷰·메타리뷰를 받은 뒤 학회에 커밋하거나, 고쳐서 다음 ARR 주기에 다시 냅니다. 메타리뷰 점수 1.5는 바로 다음 주기에 다시 낼 수 없고, 1은 다시 낼 수 없습니다(<a href="https://aclrollingreview.org/cfp" target="_blank" rel="noopener noreferrer">ARR CFP</a>).</div>`:''}`}
 let lastFocus=null;
 function openDrawer(eid){const e=ED[eid];if(!e)return;const sid=eid.replace(/-\d{4}$/,''),s=SER[sid];lastFocus=document.activeElement;
   const cyc=(e.cycles||[]).map((c,i)=>{const dd=c.paper_deadline?diff(c.paper_deadline,isAoE(e.tz)?TODAY_AOE:TODAY):null;return `<tr><td>${esc(c.name||'')}</td><td>${c.abstract_deadline?fmtD(c.abstract_deadline)+kstH(c.abstract_deadline,e.tz):'-'}</td><td>${c.paper_deadline?`<b>${fmtD(c.paper_deadline)}</b> <span class="sub">${dd<0?'지남':dd+'일 남음'}</span>${kstH(c.paper_deadline,e.tz,timeOf(eid,c.paper_deadline))}`:`<span class="sub">${esc(c.expected_text||'미정')}</span>`}</td><td>${c.notification?`<b>${fmtD(c.notification)}</b> <span class="sub">${diff(c.notification)<0?'지남':diff(c.notification)+'일 남음'}</span>${c.notification_note?`<div class="sub">${esc(c.notification_note)}</div>`:''}`:c.notification_text?`<span class="sub">${esc(c.notification_text)}</span>`:`<span class="sub">${dd!==null&&dd<0?'-':c.notification_state==='unpub'?'미공지':'확인 못 함'}</span>`}</td><td>${dd!==null&&dd>=0?`<button class="ics" data-ics="${eid}|${i}">마감 추가</button>`:''}${c.notification&&diff(c.notification)>=0?` <button class="ics" data-k="n" data-ics="${eid}|${i}">결과 발표 추가</button>`:''}</td></tr>`}).join('');
@@ -550,6 +560,7 @@ function openDrawer(eid){const e=ED[eid];if(!e)return;const sid=eid.replace(/-\d
   <div class="kv"><div>개최</div><div>${esc(confText(e)||'미정')}</div><div>장소</div><div>${esc(place(e)||'미정')}</div><div>타임존</div><div>${esc(e.tz||'-')}</div><div>상태</div><div>${ST[e.status]||''}, ${CF[e.conf]||''}</div><div>주요 분야</div><div>${esc(s.fields)}</div><div>프라이버시·보안</div><div>${relH(s)||'일반 분야'} ${topicsH(s)}</div><div>등급 근거</div><div>${esc(evText(s))}</div><div>연례 주기</div><div>${esc(s.typCycle||'')}${s.typSub?`, 투고는 보통 ${esc(s.typSub)}`:''}${s.typConf?`, 개최는 보통 ${esc(s.typConf)}`:''}</div><div>출처</div><div>${esc(e.srcType||'')}, 확인일 ${esc(e.verified||'')}</div>${(e.checks||[]).length?`<div>공식 대조</div><div>${e.checks.map(c=>`${esc(c.cycle)}: ${CHK[c.s]}${c.url?` (<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">근거</a>)`:''}`).join('<br>')}</div>`:''}${e.staleLinkRemoved?'<div>링크</div><div>이전 회차 링크라 제거함. 공식 페이지 게시 전.</div>':''}</div>
   <h4>투고 사이클</h4><table><thead><tr><th>사이클</th><th>초록</th><th>논문 마감</th><th>결과 발표</th><th></th></tr></thead><tbody>${cyc||'<tr><td colspan=5 class="sub">정보 없음</td></tr>'}</tbody></table>
   ${e.basis?`<p class="sub">추정 근거: ${esc(e.basis)}</p>`:''}
+  ${nextH(eid,sid)}
   <h4>투고 전략</h4><div>${esc(s.strategy)}</div>
   ${e.notes?`<h4>메모</h4><div class="sub" style="font-size:13px">${esc(e.notes)}</div>`:''}
   <h4>링크</h4><div>${L||'-'}</div>
