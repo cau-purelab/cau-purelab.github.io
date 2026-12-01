@@ -17,6 +17,7 @@
 
 ## 재투고 경로 (상세 창, 2026-12-01~)
 `template.html`의 `NEXT`가 시리즈별 다음 후보(ML: ICML→NeurIPS·AAAI, NeurIPS→ICLR, AAAI→ICML·IJCAI, ICLR→ICML, IJCAI→NeurIPS / 비전: CVPR→ICCV·ECCV, ICCV·ECCV→CVPR / NLP: ARR 학회끼리)를 정한다. 출처는 연간 투고 흐름을 정리한 인스타그램 게시물(@colorless.phd, 2026-12-01)과 기존 '투고 전략' 문구다. 후보 목록은 흔한 흐름일 뿐 공식 규정이 아니고, 화면의 날짜는 플래너 데이터(공식 결과 발표일이 있으면 그 뒤, 없으면 마감 뒤 첫 마감)에서 계산한다. 게시물의 날짜 숫자는 옮기지 않았다. ARR 문구(합불 없음·커밋 또는 재제출·메타리뷰 1.5/1 재제출 제한)는 https://aclrollingreview.org/cfp 원문(2026-12-01 확인) 기준이다 — ARR 규칙이 바뀌면 같이 고칠 것.
+같은 절 위의 고리 그림(`ringH`, 분야 묶음은 `FIELD`)은 이미지 파일이 아니라 열 때마다 그리는 SVG다. 1월이 맨 위인 한 해 고리에 학회를 다음 마감 날짜(지금 연 회차는 그 회차) 위치에 두고, 결과 발표일이 있으면 마감~결과를 진한 띠(심사 기간)로, `NEXT` 흐름을 화살표로 그린다(ARR은 마감 순서대로 잇는다). 다음 회차 행이 없는 학회(예: 짝수 해 ECCV)는 고리에서 빠진다. 게시물 이미지를 옮긴 것이 아니라 같은 내용을 플래너 데이터로 다시 그린 것이다.
 
 ## 주간 변경 감지 (자동, 월요일 09:41 KST)
 `.github/workflows/conf-planner-check.yml`이 `check-changes.cjs`를 돌려 ①기록한 마감·결과 발표 날짜가 사라졌는지(결과 발표일은 마감이 지나도 발표일까지 계속 본다) ②공식 페이지에 새 날짜가 나타났는지(`data/page-baseline.json` 대비)를 찾고, 있으면 `conf-planner` 라벨 이슈로 알린다.
