@@ -353,7 +353,7 @@ const ALL=DATA.rows.map(r=>({...r,days:diff(r.key,todayOf(r))}));
 const estEnd=r=>((r.dlText||'').match(/~\s*(\d{4}-\d{2})/)||[])[1]||r.month;
 const isPast=r=>r.exact?r.days<0:estEnd(r)<TODAY.slice(0,7);
 const PAST=ALL.filter(isPast).map(r=>({...r,past:true})), LIVE=ALL.filter(r=>!isPast(r));
-const F={m:TODAY.slice(0,7),open:'',tag:'all',focus:'star',tier:'all',win:'all',exact:false,past:false,q:'',topic:'all',tab:'timeline'};
+const F={m:TODAY.slice(0,7),open:'',tag:'all',focus:'all',tier:'all',win:'all',exact:false,past:false,q:'',topic:'all',tab:'timeline'};
 const isLab=s=>s.interest>=2||s.ptrel==='core';
 function matchSeries(sid,noTopic){const s=SER[sid];
   if(!noTopic&&F.topic!=='all'&&!(s.topics||[]).includes(F.topic))return false;
@@ -644,7 +644,7 @@ function sync(){document.querySelectorAll('.pills[data-f]').forEach(g=>g.querySe
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===F.tab)));
   ['timeline','ptmap','confs','about'].forEach(t=>$('p-'+t).hidden=t!==F.tab);
   $('rail').hidden=F.tab==='about';$('hero').hidden=F.tab!=='timeline';
-  const p=new URLSearchParams();Object.entries(F).forEach(([k,v])=>{if(k==='open'||(k==='m'&&v===TODAY.slice(0,7)))return;const d={focus:'star',tab:'timeline'}[k]||'all';if(v&&v!==d&&v!==false)p.set(k,v===true?'1':v);if(k==='focus'&&v!=='star')p.set(k,v)});history.replaceState(null,'',p.toString()?'#'+p:location.pathname+location.search)}
+  const p=new URLSearchParams();Object.entries(F).forEach(([k,v])=>{if(k==='open'||(k==='m'&&v===TODAY.slice(0,7)))return;const d={tab:'timeline'}[k]||'all';if(v&&v!==d&&v!==false)p.set(k,v===true?'1':v)});history.replaceState(null,'',p.toString()?'#'+p:location.pathname+location.search)}
 function render(){sync();if(F.tab==='timeline'){renderRunway();renderTimeline()}else({ptmap:renderPT,confs:renderConfs,about:()=>{renderAbout();$('cnt').textContent=''}})[F.tab]()}
 
 document.addEventListener('click',ev=>{const t=ev.target;
