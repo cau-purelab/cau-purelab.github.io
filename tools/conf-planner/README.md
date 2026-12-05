@@ -4,9 +4,14 @@
 
 ## 일정 값을 고칠 때
 1. 공식 페이지를 직접 읽고 원문을 확인한다. 검색 요약이나 에이전트 보고만으로 바꾸지 않는다(PODS 개최일이 그렇게 틀렸다).
-2. `data/overrides.json`에 항목을 추가한다. `deadline`(abs, dl, tz, conf, ref=근거 URL, checked=확인일), `conf`(start, end, city, country), `edition`(set, append_note), `row`(같은 회차의 다른 제출 단계를 새 행으로 — RSS 2단계 심사) 네 종류.
+2. `data/overrides.json`에 항목을 추가한다. `deadline`(abs, dl, tz, conf, ref=근거 URL, checked=확인일), `conf`(start, end, city, country), `edition`(set, append_note), `row`(같은 회차의 다른 제출 단계를 새 행으로 — RSS 2단계 심사), `drop`(공식 페이지에 없는 예상 사이클 삭제 — ECML-PKDD 2027 저널 트랙이 상시 접수 한 번으로 바뀐 경우) 다섯 종류. `deadline`에 `name`을 주면 사이클 이름도 바꾼다(FAST 2028 Cycle 1 → Spring) — 이때 `notifications.json` 항목도 새 이름으로 고친다. 메모 앞 `[MM/DD]` 표식은 `checked`에서 만든다.
 3. 시간대가 페이지에 없으면 `tz`를 비운다. 마감 시각이 적혀 있으면 `time`(그 시간대 기준 `HH:MM`, 예: VLDB `17:00` PT)도 적는다 — 화면은 AoE·UTC-12(정의상 23:59)이거나 `time`이 있을 때만 '한국 시간 …'을 보여 주고, 모르면 표시하지 않는다. 캘린더 파일(.ics)도 같아서, 시각을 아는 마감만 시각 있는 일정이 된다. 한국 시간으로 바꿀 수 있는 시간대는 `template.html`의 `ZONE`(AoE·UTC-12·UTC·PT)뿐이라, 다른 시간대를 쓰면 거기에 IANA 이름을 추가한다. 날짜표가 아니라 규칙으로 계산한 값은 edition 메모에 "규칙에서 계산"을 적는다(변경 감지에서 제외됨).
 4. `node build.cjs` 로 `index.html`을 다시 만든다.
+
+## 교수님 월간 자료 반영
+교수님이 매달 주는 플래너 HTML(`.orca/drops/top_conferences_YYYY_MM.html`, 커밋하지 않음)은 통째로 덮어쓰지 않는다. 2026-12 자료는 11월판이 아니라 10월판에서 이어져 11월에 추가한 시리즈 29개·프라이버시·보안 분류가 빠져 있었다.
+1. `node tools/conf-planner/compare-source.cjs <파일.html> [회차 id ...]` — 지금 배포본과 비교해 '새 정보(교수님 확정·우리 예상)', '값이 다름', '결과일만 새로 있음', 개최일 차이, 우리에게 없는 회차를 보고한다. 회차 id를 주면 그 회차의 교수님 원자료(메모·근거 URL)도 보여 준다. 보고만 한다.
+2. 후보마다 공식 페이지 원문을 읽고, 맞는 값만 위 절차대로 넣는다. 교수님 값도 틀릴 수 있다 — 2026-12 자료의 SIGCOMM '결과 7/18'은 CFP의 논문 게재일이었고, COLM 2027 개최일은 2026 회차 값이었고, ECML-PKDD 개최일은 옛 값이었다.
 
 ## 변경 기록 ('출처와 변경사항' 탭)
 일정을 고치거나 화면을 바꾸면 `data/changelog.json` 맨 앞에 날짜와 항목을 추가한다(구성원이 읽는 문장, ~습니다체). 탭 상단의 '마지막 공식 확인'·대조 건수·결과 발표일 건수는 빌드가 데이터에서 계산하므로 손으로 고치지 않는다.
