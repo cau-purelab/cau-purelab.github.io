@@ -39,6 +39,7 @@ for(const [id,e] of Object.entries(E)){const ey=+id.slice(-4);const old=u=>u&&(u
 // ===== 2026-11-23/24 2차 대조: 연구실 동료 Gemini 세션 보고 + 공식 페이지 직접 재확인 (읽어서 일치한 값만) =====
 const V2=[];
 const sid=id=>id.replace(/-\d{4}$/,'');
+const tagOf=d=>'['+(d||CHECKED2).slice(5).replace('-','/')+'] '; // 메모 앞 확인일 표식 (예: [12/06])
 const mkConf=(eid)=>{let c=conf(eid);if(c)return c;const s=D.series.find(x=>x.id===sid(eid)),e=E[eid];c={eid,sid:s.id,acr:s.acr,ed:+eid.slice(-4),label:e.label,tags:s.tags,tier:s.ev.tier,exact:false,key:'9999',month:'9999',text:null,city:null,country:null,status:e.status,confidence:'Medium',interest:s.interest};D.confs.push(c);return c;};
 const setConf=(eid,start,end,city,country,url)=>{const e=E[eid];Object.assign(e,{start,end,expConf:null});if(city){e.city=city;e.country=country||e.country||null}if(url)e.url=url;
   const c=mkConf(eid);Object.assign(c,{exact:true,start,end,key:start,month:start.slice(0,7),text:null,city:e.city,country:e.country});};
@@ -46,8 +47,8 @@ const setDl=(eid,cycle,o,ref,checked)=>{const r=row(eid,cycle)[0];if(!r)throw ne
   Object.assign(r,{exact:true,abs:o.abs||null,tz:o.tz===undefined?r.tz:o.tz,...(o.time?{time:o.time}:{}),status:o.status||'cfp',confidence:o.conf||'High',src:'official',prepNote:null,...(o.name?{cycle:o.name}:{})});setMonth(r,o.dl);
   const cy=(e.cycles=e.cycles||[]);let c=cy.find(x=>x.name===cycle);if(!c){c={name:o.name||cycle};cy.push(c)}
   Object.assign(c,{name:o.name||c.name,abstract_deadline:o.abs||null,paper_deadline:o.dl,expected_text:undefined,expected_month:undefined});
-  if(o.tz!==undefined)e.tz=o.tz;if(o.url)e.url=o.url;e.srcType='official';e.verified=CHECKED;e.status=o.status||'cfp';e.conf=o.conf||'High';
-  if(o.note)e.notes=(e.notes?e.notes+' ':'')+'[11/24] '+o.note;
+  if(o.tz!==undefined)e.tz=o.tz;if(o.url)e.url=o.url;e.srcType='official';e.verified=[e.verified,checked||CHECKED].filter(Boolean).sort().pop(); // 화면의 '확인일' — 예전에는 11-23 고정이었다e.status=o.status||'cfp';e.conf=o.conf||'High';
+  if(o.note)e.notes=(e.notes?e.notes+' ':'')+tagOf(checked)+o.note;
   V2.push({eid,cycle:o.name||cycle,status:'VERIFIED',url:ref,d:checked||CHECKED2});};
 const U={pakdd:'https://pakdd2027.org/pages/calls/research',mobi:'https://www.sigmobile.org/mobisys/2027/call_for_papers/',icme:'https://2027.ieeeicme.org/about/important-dates',wisec:'https://ntu-dtc.github.io/wisec2027/',ifip:'https://ifipsec.org/dates.html',isca:'https://iscaconf.org/isca2027/',icdcs:'https://icdcs2027.icdcs.org/calls/call-for-research-papers/',colt:'https://learningtheory.org/colt2027/',sigcomm:'https://conferences.sigcomm.org/sigcomm/2027/submission/',sac:'https://sacworkshop.org/SAC27/',hpdc:'https://hpdc.sci.utah.edu/2027/',ase:'https://conf.researchr.org/dates/ase-2027',uist:'https://uist.acm.org/2027/',imc:'https://conferences.sigcomm.org/imc/2027/',icdm:'https://icdm2027-website.onrender.com/',icse:'https://conf.researchr.org/track/icse-2028/icse-2028-papers'};
 // --- 마감·개최 정정은 data/overrides.json (항목별 근거 URL·확인일 포함)
@@ -59,7 +60,10 @@ for(const o of JSON.parse(fs.readFileSync(path.join(__dirname,'data','overrides.
     const base=row(o.from.eid,o.from.cycle)[0];if(!base)throw new Error('row 없음 '+o.from.eid);
     const nr={...base,cycle:o.cycle,abs:o.abs||null,tz:o.tz===undefined?base.tz:o.tz,chk:undefined};setMonth(nr,o.dl);D.rows.push(nr);
     const e=E[o.from.eid];e.cycles=e.cycles||[];e.cycles.push({name:o.cycle,abstract_deadline:o.abs||null,paper_deadline:o.dl,notification:o.notification||null});
-    if(o.note)e.notes=(e.notes?e.notes+' ':'')+'[11/24] '+o.note;V2.push({eid:o.from.eid,cycle:o.cycle,status:'VERIFIED',url:o.ref,d:o.checked||CHECKED2})}
+    if(o.note)e.notes=(e.notes?e.notes+' ':'')+tagOf(o.checked)+o.note;V2.push({eid:o.from.eid,cycle:o.cycle,status:'VERIFIED',url:o.ref,d:o.checked||CHECKED2})}
+  else if(o.type==='drop'){ // 공식 페이지에 없는 예상 사이클을 지운다(예: 상시 접수 한 번으로 바뀐 저널 트랙)
+    const n=D.rows.length;D.rows=D.rows.filter(r=>!(r.eid===o.eid&&r.cycle===o.cycle));if(D.rows.length===n)throw new Error('row 없음 '+o.eid+' '+o.cycle);
+    const e=E[o.eid];e.cycles=(e.cycles||[]).filter(c=>c.name!==o.cycle);if(o.note)e.notes=(e.notes?e.notes+' ':'')+tagOf(o.checked)+o.note}
   else throw new Error('알 수 없는 오버라이드: '+o.type)}
 // ISCA 산업 트랙은 본 트랙 행을 복제해 추가
 {const base=row('isca-2027','Main')[0];const nr={...base,cycle:'Industry Track',abs:'2026-12-06'};setMonth(nr,'2026-12-13');D.rows.push(nr);E['isca-2027'].cycles.push({name:'Industry Track',abstract_deadline:'2026-12-06',paper_deadline:'2026-12-13'});V2.push({eid:'isca-2027',cycle:'Industry Track',status:'VERIFIED',url:U.isca,d:CHECKED2});}
@@ -99,7 +103,7 @@ for(const e of Object.values(E))for(const c of e.cycles||[]){c.notification=null
  if(miss.length)throw new Error('data/notifications.json 항목 오류: '+miss.join(', '));D.meta.notif_counts=cnt;console.log('결과 발표',cnt)}
 // --- 검증 결과 부착 (행 단위)
 const Vm=new Map();for(const v of [...JSON.parse(fs.readFileSync(path.join(__dirname,'data','checks.json'),'utf8')),...(D._v2||[])])Vm.set(v.eid+'|'+v.cycle,v);delete D._v2;
-const V=[...Vm.values()];
+const V=[...Vm.values()].filter(v=>row(v.eid,v.cycle).length); // 이름이 바뀌거나 지운 사이클의 옛 대조 기록은 상세 창·건수에서 뺀다
 const MAP={STILL_UNPUBLISHED:'unpub',VERIFIED:'ok',CORRECTED:'ok',NEWLY_PUBLISHED:'ok',ESTIMATE_CONFIRMED_STILL_UNPUBLISHED:'unpub',TRACKER_ONLY:'none',UNVERIFIED:'none'};
 const override={'codaspy-2027':'ok','icml-2027':'ok','vldb-2027':'ok','colm-2027':'none'};
 let n={ok:0,unpub:0,none:0};

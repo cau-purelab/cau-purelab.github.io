@@ -1,24 +1,17 @@
 [
  {
   "eid": "ecmlpkdd-2027",
-  "cycle": "Cycle 1 (예상)",
-  "state": "unpub",
-  "ref": "https://ecmlpkdd.org/2027/",
-  "checked": "2026-11-26"
- },
- {
-  "eid": "ecmlpkdd-2027",
-  "cycle": "Cycle 2 (예상)",
-  "state": "unpub",
-  "ref": "https://ecmlpkdd.org/2027/",
-  "checked": "2026-11-26"
+  "cycle": "Journal Track",
+  "text": "상시 심사 — 제출 후 약 8주에 1차 결정(목표), 6/20까지 최종 채택돼야 2027 발표",
+  "ref": "https://ecmlpkdd.org/2027/submissions-journal-track/",
+  "checked": "2026-12-06"
  },
  {
   "eid": "ecmlpkdd-2027",
   "cycle": "Cycle 3 (예상)",
   "state": "unpub",
   "ref": "https://ecmlpkdd.org/2027/",
-  "checked": "2026-11-26"
+  "checked": "2026-12-06"
  },
  {
   "eid": "rss-2027",
@@ -61,23 +54,24 @@
  {
   "eid": "miccai-2027",
   "cycle": "Main",
-  "state": "unpub",
-  "ref": "https://miccai.org/upcoming-conferences",
-  "checked": "2026-11-26"
+  "date": "2027-06-11",
+  "ref": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html",
+  "checked": "2026-12-06",
+  "note": "최종 결과. 조기 채택 통보·리뷰 공개는 2027-05-06"
  },
  {
   "eid": "fast-2028",
-  "cycle": "Cycle 1",
-  "state": "unpub",
-  "ref": "https://www.usenix.org/conference/fast28",
-  "checked": "2026-11-26"
+  "cycle": "Spring",
+  "date": "2027-06-03",
+  "ref": "https://www.usenix.org/conference/fast28/call-for-papers",
+  "checked": "2026-12-06"
  },
  {
   "eid": "fast-2028",
-  "cycle": "Cycle 2",
-  "state": "unpub",
-  "ref": "https://www.usenix.org/conference/fast28",
-  "checked": "2026-11-26"
+  "cycle": "Fall",
+  "date": "2027-12-07",
+  "ref": "https://www.usenix.org/conference/fast28/call-for-papers",
+  "checked": "2026-12-06"
  },
  {
   "eid": "focs-2027",
@@ -253,9 +247,10 @@
  {
   "eid": "siggraph-2027",
   "cycle": "Technical Papers",
-  "state": "unpub",
-  "ref": "https://s2027.siggraph.org/",
-  "checked": "2026-11-26"
+  "date": "2027-04-05",
+  "ref": "https://s2027.siggraph.org/program/technical-papers/",
+  "checked": "2026-12-06",
+  "note": "조건부 채택 통보. 최종 채택은 5/11 최종본 심사 뒤"
  },
  {
   "eid": "icmr-2027",
@@ -506,7 +501,8 @@
   "cycle": "Main",
   "state": "unpub",
   "ref": "https://conferences.sigcomm.org/sigcomm/2027/cfp/",
-  "checked": "2026-11-26"
+  "checked": "2026-12-06",
+  "note": "CFP의 7/18은 결과 발표가 아니라 채택 논문 공식 게재일(학회 3주 전). 결과 발표일은 아직 없음"
  },
  {
   "eid": "vis-2027",
@@ -714,7 +710,8 @@
   "eid": "mobicom-2027",
   "cycle": "Winter",
   "state": "unpub",
-  "checked": "2026-11-26"
+  "checked": "2026-12-06",
+  "ref": "https://www.sigmobile.org/mobicom/2027/cfp.html"
  },
  {
   "eid": "mobihoc-2027",
