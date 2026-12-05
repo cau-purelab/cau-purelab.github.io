@@ -24,7 +24,9 @@ sec('우리에게 없는 교수님 회차');console.log(' ',Object.keys(P.editio
 const base=c=>c.replace(/\s*\(예상\)/,'');const byE={};for(const r of O.rows)(byE[r.eid]=byE[r.eid]||[]).push(r);
 const fmt=r=>[r.abs&&'초록 '+r.abs,'논문 '+(r.dl||r.dlText),r.tz,r.notif&&'결과 '+r.notif].filter(Boolean).join(' / ');
 const out={'새 정보 (교수님 확정, 우리 예상)':[],'값이 다름':[],'결과일만 새로 있음':[],'같음':[]};
-for(const r of P.rows){if(!r.exact)continue;const c=byE[r.eid]||[];const m=c.find(x=>x.cycle===r.cycle)||c.find(x=>base(x.cycle)===base(r.cycle))||c.find(x=>x.dl===r.dl);
+for(const r of P.rows){if(!r.exact)continue;const c=byE[r.eid]||[];
+  // 같은 이름 사이클이 여럿이면(VLDB 'PVLDB monthly') 마감이 같은 행부터 짝짓는다 — 첫 행과 비교하면 '값이 다름'으로 잘못 나온다
+  const m=c.find(x=>x.cycle===r.cycle&&x.dl===r.dl)||c.find(x=>x.cycle===r.cycle)||c.find(x=>base(x.cycle)===base(r.cycle))||c.find(x=>x.dl===r.dl);
   if(!m)continue;const tag=`${r.eid} ${r.cycle}: 교수님 ${fmt(r)} | 우리 ${fmt(m)}`;
   if(!m.exact)out['새 정보 (교수님 확정, 우리 예상)'].push(tag);
   else if(m.dl!==r.dl||(r.abs&&m.abs!==r.abs)||(r.notif&&m.notif&&m.notif!==r.notif))out['값이 다름'].push(tag);
