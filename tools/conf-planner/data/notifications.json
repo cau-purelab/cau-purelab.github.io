@@ -263,9 +263,9 @@
  {
   "eid": "podc-2027",
   "cycle": "Main",
-  "state": "unpub",
   "ref": "https://www.podc.org/podc2027/call-for-papers/",
-  "checked": "2026-11-26"
+  "checked": "2026-12-06",
+  "state": "unpub"
  },
  {
   "eid": "iccv-2027",
@@ -448,11 +448,11 @@
  {
   "eid": "pods-2027",
   "cycle": "Cycle 2",
-  "date": "2027-03-01",
-  "ref": "https://2027.sigmod.org/calls_papers_important_dates.shtml",
-  "checked": "2026-11-26",
+  "ref": "https://2027.sigmod.org/calls_papers_pods_research.shtml",
+  "checked": "2026-12-06",
+  "date": "2027-02-08",
   "tz": "AoE",
-  "note": "최종 통보. 1차 통보는 2027-02-08"
+  "note": "첫 통보. 수정 후 최종 통보는 2027-03-01"
  },
  {
   "eid": "sigmetrics-2027",
@@ -463,31 +463,35 @@
  },
  {
   "eid": "sigmod-2028",
-  "cycle": "Cycle 1",
-  "state": "unpub",
-  "ref": "https://2027.sigmodconf.hosting.acm.org/calls_papers_important_dates.shtml",
-  "checked": "2026-11-26"
+  "cycle": "Round 1",
+  "ref": "https://2028.sigmod.org/calls/dates/",
+  "checked": "2026-12-06",
+  "date": "2027-04-25",
+  "note": "첫 통보(수락·거절·수정 요청). 수정 후 최종 통보는 2027-06-18"
  },
  {
   "eid": "sigmod-2028",
-  "cycle": "Cycle 2",
-  "state": "unpub",
-  "ref": "https://2027.sigmodconf.hosting.acm.org/calls_papers_important_dates.shtml",
-  "checked": "2026-11-26"
+  "cycle": "Round 2",
+  "ref": "https://2028.sigmod.org/calls/dates/",
+  "checked": "2026-12-06",
+  "date": "2027-07-28",
+  "note": "첫 통보(수락·거절·수정 요청). 수정 후 최종 통보는 2027-09-20"
  },
  {
   "eid": "sigmod-2028",
-  "cycle": "Cycle 3",
-  "state": "unpub",
-  "ref": "https://2027.sigmodconf.hosting.acm.org/calls_papers_important_dates.shtml",
-  "checked": "2026-11-26"
+  "cycle": "Round 3",
+  "ref": "https://2028.sigmod.org/calls/dates/",
+  "checked": "2026-12-06",
+  "date": "2027-10-23",
+  "note": "첫 통보(수락·거절·수정 요청). 수정 후 최종 통보는 2027-12-16"
  },
  {
   "eid": "sigmod-2028",
-  "cycle": "Cycle 4",
-  "state": "unpub",
-  "ref": "https://2027.sigmodconf.hosting.acm.org/calls_papers_important_dates.shtml",
-  "checked": "2026-11-26"
+  "cycle": "Round 4",
+  "ref": "https://2028.sigmod.org/calls/dates/",
+  "checked": "2026-12-06",
+  "date": "2028-01-23",
+  "note": "첫 통보(수락·거절·수정 요청). 수정 후 최종 통보는 2028-03-17"
  },
  {
   "eid": "ijcnn-2027",
@@ -696,9 +700,9 @@
  {
   "eid": "interspeech-2027",
   "cycle": "Main",
-  "date": "2027-06-02",
-  "ref": "https://interspeech2027.org/for_authors/key_dates/",
-  "checked": "2026-11-26"
+  "ref": "https://interspeech2027.org/",
+  "checked": "2026-12-06",
+  "date": "2027-06-02"
  },
  {
   "eid": "soups-2027",
@@ -913,17 +917,17 @@
  },
  {
   "eid": "esorics-2027",
-  "cycle": "Cycle 1",
-  "state": "unpub",
-  "ref": "https://www.esorics2027.org",
-  "checked": "2026-11-26"
+  "cycle": "Winter",
+  "ref": "https://www.esorics2027.org/call-for/papers",
+  "checked": "2026-12-06",
+  "date": "2027-03-10"
  },
  {
   "eid": "esorics-2027",
-  "cycle": "Cycle 2",
-  "state": "unpub",
-  "ref": "https://www.esorics2027.org",
-  "checked": "2026-11-26"
+  "cycle": "Spring",
+  "ref": "https://www.esorics2027.org/call-for/papers",
+  "checked": "2026-12-06",
+  "date": "2027-06-12"
  },
  {
   "eid": "acns-2027",
@@ -1360,9 +1364,10 @@
  {
   "eid": "ecai-2027",
   "cycle": "Main",
-  "date": "2027-07-15",
-  "ref": "https://ecai2027.org/",
-  "checked": "2026-11-26"
+  "ref": "https://ecai2027.org/calls/main-track.html",
+  "checked": "2026-12-06",
+  "date": "2027-07-16",
+  "note": "최종 통보. 1단계(조기 탈락) 통보는 2027-06-11"
  },
  {
   "eid": "pact-2027",
@@ -1753,9 +1758,9 @@
  {
   "eid": "dac-2027",
   "cycle": "Research Track",
-  "state": "unread",
-  "ref": "https://dac.com/2027/authors/call-for-contributions",
-  "checked": "2026-11-29"
+  "ref": "https://dac.com/2027/program/research-manuscript-submissions",
+  "checked": "2026-12-06",
+  "state": "unpub"
  },
  {
   "eid": "mmsys-2027",
