@@ -77,6 +77,8 @@ E['iccv-2027'].notes=(E['iccv-2027'].notes||'')+' [11/24] 공식 헤더·Dates �
 {const e=E['icwsm-2027'];e.city='Edinburgh';e.country='Scotland';const c=conf('icwsm-2027');if(c){c.city='Edinburgh';c.country='Scotland'}}
 {const e=E['acisp-2027'];e.city='Melbourne';e.country='Australia';const c=conf('acisp-2027');if(c){c.city='Melbourne';c.country='Australia'}e.notes=(e.notes||'')+' [11/24] 공식 사이트: 개최지 Melbourne, 개최일 "To be announced". Gemini 보고는 config.csv에 2027-07-07~10이 있다고 했으나 직접 확인하지 못해 미정으로 둠.';}
 E['rtss-2026'].url='https://2026.rtss.org/';
+// 공식 주소를 다시 넣은 회차에서 '이전 회차 링크라 제거함. 공식 페이지 게시 전.' 안내는 틀린 말이 된다(ESORICS·SIGMOD 2028 등 16곳)
+for(const e of Object.values(E))if(e.staleLinkRemoved&&(e.url||e.cfp))delete e.staleLinkRemoved;
 // rows와 edition의 시간대 불일치 정리
 for(const r of D.rows){const e=E[r.eid];if(e&&e.tz&&!r.tz&&r.exact)r.tz=e.tz;}
 // 행에만 넣은 필수 초록 마감을 상세 창의 투고 사이클 표에도 넣는다(VLDB 월별, USENIX Sec Cycle 2)
