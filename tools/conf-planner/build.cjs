@@ -47,7 +47,8 @@ const setDl=(eid,cycle,o,ref,checked)=>{const r=row(eid,cycle)[0];if(!r)throw ne
   Object.assign(r,{exact:true,abs:o.abs||null,tz:o.tz===undefined?r.tz:o.tz,...(o.time?{time:o.time}:{}),status:o.status||'cfp',confidence:o.conf||'High',src:'official',prepNote:null,...(o.name?{cycle:o.name}:{})});setMonth(r,o.dl);
   const cy=(e.cycles=e.cycles||[]);let c=cy.find(x=>x.name===cycle);if(!c){c={name:o.name||cycle};cy.push(c)}
   Object.assign(c,{name:o.name||c.name,abstract_deadline:o.abs||null,paper_deadline:o.dl,expected_text:undefined,expected_month:undefined});
-  if(o.tz!==undefined)e.tz=o.tz;if(o.url)e.url=o.url;e.srcType='official';e.verified=[e.verified,checked||CHECKED].filter(Boolean).sort().pop(); // 화면의 '확인일' — 예전에는 11-23 고정이었다e.status=o.status||'cfp';e.conf=o.conf||'High';
+  if(o.tz!==undefined)e.tz=o.tz;if(o.url)e.url=o.url;e.srcType='official';e.status=o.status||'cfp';e.conf=o.conf||'High';
+  e.verified=[e.verified,checked||CHECKED].filter(Boolean).sort().pop(); // 화면의 '확인일' — 예전에는 11-23 고정이었다
   if(o.note)e.notes=(e.notes?e.notes+' ':'')+tagOf(checked)+o.note;
   V2.push({eid,cycle:o.name||cycle,status:'VERIFIED',url:ref,d:checked||CHECKED2});};
 const U={pakdd:'https://pakdd2027.org/pages/calls/research',mobi:'https://www.sigmobile.org/mobisys/2027/call_for_papers/',icme:'https://2027.ieeeicme.org/about/important-dates',wisec:'https://ntu-dtc.github.io/wisec2027/',ifip:'https://ifipsec.org/dates.html',isca:'https://iscaconf.org/isca2027/',icdcs:'https://icdcs2027.icdcs.org/calls/call-for-research-papers/',colt:'https://learningtheory.org/colt2027/',sigcomm:'https://conferences.sigcomm.org/sigcomm/2027/submission/',sac:'https://sacworkshop.org/SAC27/',hpdc:'https://hpdc.sci.utah.edu/2027/',ase:'https://conf.researchr.org/dates/ase-2027',uist:'https://uist.acm.org/2027/',imc:'https://conferences.sigcomm.org/imc/2027/',icdm:'https://icdm2027-website.onrender.com/',icse:'https://conf.researchr.org/track/icse-2028/icse-2028-papers'};
