@@ -1,6 +1,18 @@
 {
   "Seungmin Rho": [
     {
+      "title": "Offline Multi-Teacher Knowledge Distillation from Frame, Temporal, and Audio Experts into a Compact Deepfake Detector",
+      "author": "Syed Azmul Hasan, S Rho, Mi Young Lee, Mohammad Farhad Bulbul",
+      "journal": "CMES-Computer Modeling in Engineering & Sciences",
+      "status": "Submitted, Dec. 2026",
+      "funding_tags": [
+        "ITRC-27",
+        "Prof. MYLee"
+      ],
+      "year": "2026",
+      "is_progress": true
+    },
+    {
       "title": "MFAT: A Multi-Scale Feature Fusion and Deformable Attention Transformer with Beam Search for Sequential Deepfake Detection",
       "author": "Asma Sattar, Yasmeen Ansari, Anam Mustaqeem, Muazzam Maqsood, D.C. Park, S Rho",
       "journal": "IEEE Access",
@@ -49,7 +61,7 @@
       "title": "BEDOL: Bounded energy dynamics with observation-conditioned latents for 24-step-ahead multisite solar power forecasting",
       "author": "J. Moon, S Rho",
       "journal": "AIMS Mathematics",
-      "status": "Submitted, Nov. 2026",
+      "status": "Under Review, Nov. 2026",
       "funding_tags": [
         "Prof. JHMoon"
       ],
