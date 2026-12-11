@@ -1,6 +1,20 @@
 {
   "Seungmin Rho": [
     {
+      "title": "An LLM-driven trajectory-conditioned adaptive holding-based reinforcement learning for risk-aware stock trading",
+      "author": "Asma Sattar, Yasmeen Ansari, Ibrar Hussain, Muazzam Maqsood, MY Lee, S Rho",
+      "journal": "Expert Systems With Applications",
+      "status": "Submitted, Dec. 2026",
+      "funding_tags": [
+        "ITRC-27",
+        "Prof. MYLee"
+      ],
+      "year": "2026",
+      "is_progress": true,
+      "jcr": "SCIE-Q1 Top 5% | IF=9.4",
+      "jcr_source": "https://sites.google.com/view/seungminrho/home"
+    },
+    {
       "title": "Offline Multi-Teacher Knowledge Distillation from Frame, Temporal, and Audio Experts into a Compact Deepfake Detector",
       "author": "Syed Azmul Hasan, S Rho, Mi Young Lee, Mohammad Farhad Bulbul",
       "journal": "CMES-Computer Modeling in Engineering & Sciences",
@@ -15,7 +29,7 @@
     {
       "title": "MFAT: A Multi-Scale Feature Fusion and Deformable Attention Transformer with Beam Search for Sequential Deepfake Detection",
       "author": "Asma Sattar, Yasmeen Ansari, Anam Mustaqeem, Muazzam Maqsood, D.C. Park, S Rho",
-      "journal": "IEEE Access",
+      "journal": "PeerJ",
       "status": "Submitted, Oct. 2026",
       "funding_tags": [
         "ITRC-26",
