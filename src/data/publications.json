@@ -1,9 +1,9 @@
 {
   "Seungmin Rho": [
     {
-      "title": "An LLM-driven trajectory-conditioned adaptive holding-based reinforcement learning for risk-aware stock trading",
-      "author": "Asma Sattar, Yasmeen Ansari, Ibrar Hussain, Muazzam Maqsood, MY Lee, S Rho",
-      "journal": "Expert Systems With Applications",
+      "title": "Trustworthiness Is Not Evidence of Signal: A Permutation-Null Audit of Calibration, Explanation Stability and Uncertainty in Parkinson’s Disease Classification",
+      "author": "MY Lee, S Rho, BulBul",
+      "journal": "Computer Methods and Programs in Biomedicine",
       "status": "Submitted, Dec. 2026",
       "funding_tags": [
         "ITRC-27",
@@ -11,8 +11,48 @@
       ],
       "year": "2026",
       "is_progress": true,
-      "jcr": "SCIE-Q1 Top 5% | IF=9.4",
+      "jcr": "SCIE-Q1 Top 9% | IF=6.4",
       "jcr_source": "https://sites.google.com/view/seungminrho/home"
+    },
+    {
+      "title": "Towards Adaptive Adversarial Machine Unlearning through Multi-Directional Boundary Exploration",
+      "author": "Fizza Bukhari, Muazzam Maqsood, Ibrar Hussain, Asma Sattar, S Rho, MY Lee, Jehyeok Rew",
+      "journal": "Knowledge-Based Systems",
+      "status": "Submitted, Dec. 2026",
+      "funding_tags": [
+        "Convg_Security-27",
+        "Prof. MYLee"
+      ],
+      "year": "2026",
+      "is_progress": true,
+      "jcr": "SCIE-Q1 Top 16.4% | IF=8.0",
+      "jcr_source": "https://sites.google.com/view/seungminrho/home"
+    },
+    {
+      "title": "Progressive Dual-Teacher Knowledge Distillation with Domain-Aware Training for Efficient and Generalizable DeepFake Detection",
+      "author": "Syed Azmul Hasan, S Rho, Mi Young Lee, Mohammad Farhad Bulbul",
+      "journal": "IEEE Transactions on Information Forensics and Security",
+      "status": "Submitted, Aug. 2026",
+      "funding_tags": [
+        "ITRC-27",
+        "Prof. MYLee"
+      ],
+      "year": "2026",
+      "is_progress": true,
+      "jcr": "SCIE-Q1 Top 6.5% | IF=8.7",
+      "jcr_source": "https://sites.google.com/view/seungminrho/home"
+    },
+    {
+      "title": "An LLM-driven trajectory-conditioned adaptive holding-based reinforcement learning for risk-aware stock trading",
+      "author": "Asma Sattar, Yasmeen Ansari, Ibrar Hussain, Muazzam Maqsood, MY Lee, S Rho",
+      "journal": "Knowledge-Based Systems",
+      "status": "Submitted, Dec. 2026",
+      "funding_tags": [
+        "ITRC-27",
+        "Prof. MYLee"
+      ],
+      "year": "2026",
+      "is_progress": true
     },
     {
       "title": "Offline Multi-Teacher Knowledge Distillation from Frame, Temporal, and Audio Experts into a Compact Deepfake Detector",
@@ -30,7 +70,7 @@
       "title": "MFAT: A Multi-Scale Feature Fusion and Deformable Attention Transformer with Beam Search for Sequential Deepfake Detection",
       "author": "Asma Sattar, Yasmeen Ansari, Anam Mustaqeem, Muazzam Maqsood, D.C. Park, S Rho",
       "journal": "PeerJ",
-      "status": "Submitted, Oct. 2026",
+      "status": "Revision, Oct. 2026",
       "funding_tags": [
         "ITRC-26",
         "Prof. MYLee"
@@ -75,7 +115,7 @@
       "title": "BEDOL: Bounded energy dynamics with observation-conditioned latents for 24-step-ahead multisite solar power forecasting",
       "author": "J. Moon, S Rho",
       "journal": "AIMS Mathematics",
-      "status": "Under Review, Nov. 2026",
+      "status": "2nd Revision, Nov. 2026",
       "funding_tags": [
         "Prof. JHMoon"
       ],
@@ -112,7 +152,7 @@
       "title": "TRUST-SDT: A Transparent and Reliable Framework for Selective Machine Unlearning via Soft Decision Tree Distillation",
       "author": "SM Kim, BC Lee, SW Park, M. Maqsood, MY Lee, S Rho",
       "journal": "CMC",
-      "status": "Submitted, Dec. 2026",
+      "status": "Under Review, Dec. 2026",
       "funding_tags": [
         "ITRC-27",
         "Prof. MYLee"
@@ -124,7 +164,7 @@
       "title": "TRUST: Toward TRUstworthy Selective unlearning through Two-stage optimization",
       "author": "BC Lee, SM Kim, SW Park, M. Maqsood, MY Lee, S Rho",
       "journal": "Applied Soft Computing Journal",
-      "status": "Submitted, Oct. 2026",
+      "status": "Submitted - With Editor, Oct. 2026",
       "funding_tags": [
         "Convg_Security-27",
         "Prof. MYLee"
@@ -147,7 +187,7 @@
       "title": "SHAP-Guided Leaf-Value Adjustment for Efficient Unlearning in LightGBM",
       "author": "S.W. Park, S. Kim, B. Lee, M. Maqsood, MY Lee, S Rho",
       "journal": "CMC",
-      "status": "Under Review, Nov. 2026",
+      "status": "Under Review - 3rd, Nov. 2026",
       "funding_tags": [
         "NRF-SM-25",
         "Prof. MYLee"
