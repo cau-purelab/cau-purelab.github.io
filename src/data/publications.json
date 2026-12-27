@@ -348,7 +348,7 @@
         "Convg_Security-26",
         "Rise-25"
       ],
-      "citations": 3
+      "citations": 4
     },
     {
       "title": "Neuro-Symbolic Graph Learning for Causal Inference and Continual Learning in Mental-Health Risk Assessment",
@@ -358,21 +358,21 @@
         "Prof. MYLee",
         "NRF-SM-25"
       ],
-      "citations": 4
+      "citations": 5
     },
     {
       "title": "Urban planning and building smart cities based on the internet of things using big data analytics",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:zLWjf1WUPmwC",
       "bibtex": "@article{rathore2016urban,\n  title={Urban planning and building smart cities based on the internet of things using big data analytics},\n  author={Rathore, M Mazhar and Ahmad, Awais and Paul, Anand and Rho, Seungmin},\n  journal={Computer networks},\n  volume={101},\n  pages={63--80},\n  year={2016},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 1331
+      "citations": 1340
     },
     {
       "title": "Convolutional neural networks based fire detection in surveillance videos",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:IUKN3-7HHlwC",
       "bibtex": "@article{muhammad2018convolutional,\n  title={Convolutional neural networks based fire detection in surveillance videos},\n  author={Muhammad, Khan and Ahmad, Jamil and Mehmood, Irfan and Rho, Seungmin and Baik, Sung Wook},\n  journal={Ieee Access},\n  volume={6},\n  pages={18174--18183},\n  year={2018},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 746
+      "citations": 747
     },
     {
       "title": "Deep learning based multi-channel intelligent attack detection for data security",
@@ -386,35 +386,35 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:vDZJ-YLwNdEC",
       "bibtex": "@article{le2019improving,\n  title={Improving electric energy consumption prediction using CNN and Bi-LSTM},\n  author={Le, Tuong and Vo, Minh Thanh and Vo, Bay and Hwang, Eenjun and Rho, Seungmin and Baik, Sung Wook},\n  journal={Applied Sciences},\n  volume={9},\n  number={20},\n  pages={4237},\n  year={2019},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 356
+      "citations": 357
     },
     {
       "title": "Medical image denoising using convolutional neural network: a residual learning approach",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:YohjEiUPhakC",
       "bibtex": "@article{jifara2019medical,\n  title={Medical image denoising using convolutional neural network: a residual learning approach},\n  author={Jifara, Worku and Jiang, Feng and Rho, Seungmin and Cheng, Maowei and Liu, Shaohui},\n  journal={The Journal of Supercomputing},\n  volume={75},\n  number={2},\n  pages={704--718},\n  year={2019},\n  publisher={Springer}\n}",
       "funding_tags": [],
-      "citations": 304
+      "citations": 306
     },
     {
       "title": "Traffic engineering in software-defined networking: Measurement and management",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:URolC5Kub84C",
       "bibtex": "@article{shu2016traffic,\n  title={Traffic engineering in software-defined networking: Measurement and management},\n  author={Shu, Zhaogang and Wan, Jiafu and Lin, Jiaxiang and Wang, Shiyong and Li, Di and Rho, Seungmin and Yang, Changcai},\n  journal={IEEE access},\n  volume={4},\n  pages={3246--3256},\n  year={2016},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 285
+      "citations": 287
     },
     {
       "title": "Short-term prediction of residential power energy consumption via CNN and multi-layer bi-directional LSTM networks",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:AHdEip9mkN0C",
       "bibtex": "@article{ullah2019short,\n  title={Short-term prediction of residential power energy consumption via CNN and multi-layer bi-directional LSTM networks},\n  author={Ullah, Fath U Min and Ullah, Amin and Haq, Ijaz Ul and Rho, Seungmin and Baik, Sung Wook},\n  journal={IEEE Access},\n  volume={8},\n  pages={123369--123380},\n  year={2019},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 292
+      "citations": 293
     },
     {
       "title": "Towards efficient electricity forecasting in residential and commercial buildings: A novel hybrid CNN with a LSTM-AE based framework",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:jL-93Qbq4QoC",
       "bibtex": "@article{khan2020towards,\n  title={Towards efficient electricity forecasting in residential and commercial buildings: A novel hybrid CNN with a LSTM-AE based framework},\n  author={Khan, Zulfiqar Ahmad and Hussain, Tanveer and Ullah, Amin and Rho, Seungmin and Lee, Miyoung and Baik, Sung Wook},\n  journal={Sensors},\n  volume={20},\n  number={5},\n  pages={1399},\n  year={2020},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 284
+      "citations": 286
     },
     {
       "title": "Music emotion classification and context-based music recommendation",
@@ -442,7 +442,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:buQ7SEKw-1sC",
       "bibtex": "@article{moon2020combination,\n  title={Combination of short-term load forecasting models based on a stacking ensemble approach},\n  author={Moon, Jihoon and Jung, Seungwon and Rew, Jehyeok and Rho, Seungmin and Hwang, Eenjun},\n  journal={Energy and Buildings},\n  volume={216},\n  pages={109921},\n  year={2020},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 202
+      "citations": 201
     },
     {
       "title": "Fog Computing‐Based IoT for Health Monitoring System",
@@ -456,7 +456,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:mNrWkgRL2YcC",
       "bibtex": "@article{aadil2018energy,\n  title={Energy aware cluster-based routing in flying ad-hoc networks},\n  author={Aadil, Farhan and Raza, Ali and Khan, Muhammad Fahad and Maqsood, Muazzam and Mehmood, Irfan and Rho, Seungmin},\n  journal={Sensors},\n  volume={18},\n  number={5},\n  pages={1413},\n  year={2018},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 188
+      "citations": 187
     },
     {
       "title": "Long-term wind power forecasting using tree-based learning algorithms",
@@ -487,7 +487,7 @@
         "ITRC-21",
         "KIAT-21"
       ],
-      "citations": 170,
+      "citations": 171,
       "jcr": "SCIE-Top 7.1%",
       "jcr_source": "https://sites.google.com/view/seungminrho/home"
     },
@@ -496,7 +496,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:-FonjvnnhkoC",
       "bibtex": "@article{elmisery2017fog,\n  title={A fog based middleware for automated compliance with OECD privacy principles in internet of healthcare things},\n  author={Elmisery, Ahmed M and Rho, Seungmin and Botvich, Dmitri},\n  journal={IEEE access},\n  volume={4},\n  pages={8418--8441},\n  year={2017},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 159
+      "citations": 160
     },
     {
       "title": "Cover the violence: A novel Deep-Learning-Based approach towards violence-detection in movies",
@@ -538,7 +538,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:6bLC7aUMtPcC",
       "bibtex": "@article{khan2021db,\n  title={DB-Net: A novel dilated CNN based multi-step forecasting model for power consumption in integrated local energy systems},\n  author={Khan, Noman and Haq, Ijaz Ul and Khan, Samee Ullah and Rho, Seungmin and Lee, Mi Young and Baik, Sung Wook},\n  journal={International Journal of Electrical Power \\& Energy Systems},\n  volume={133},\n  pages={107023},\n  year={2021},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 134,
+      "citations": 135,
       "jcr": "SCIE-Top 16%",
       "jcr_source": "https://sites.google.com/view/seungminrho/home"
     },
@@ -568,7 +568,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:ubry08Y2EpUC",
       "bibtex": "@article{le2020multiple,\n  title={Multiple electric energy consumption forecasting using a cluster-based strategy for transfer learning in smart building},\n  author={Le, Tuong and Vo, Minh Thanh and Kieu, Tung and Hwang, Eenjun and Rho, Seungmin and Baik, Sung Wook},\n  journal={Sensors},\n  volume={20},\n  number={9},\n  pages={2668},\n  year={2020},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 106
+      "citations": 107
     },
     {
       "title": "An improved anonymous authentication scheme for distributed mobile cloud computing services",
@@ -589,7 +589,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:uDGL6kOW6j0C",
       "bibtex": "@article{ahsan2020optimized,\n  title={Optimized node clustering in VANETs by using meta-heuristic algorithms},\n  author={Ahsan, Waleed and Khan, Muhammad Fahad and Aadil, Farhan and Maqsood, Muazzam and Ashraf, Staish and Nam, Yunyoung and Rho, Seungmin},\n  journal={Electronics},\n  volume={9},\n  number={3},\n  pages={394},\n  year={2020},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 96
+      "citations": 97
     },
     {
       "title": "UAV based wilt detection system via convolutional neural networks",
@@ -662,7 +662,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:WC23djZS0W4C",
       "bibtex": "@article{gul2021mid,\n  title={Mid-term electricity load prediction using CNN and Bi-LSTM: MJ Gul et al.},\n  author={Gul, M Junaid and Urfa, Gul Malik and Paul, Anand and Moon, Jihoon and Rho, Seungmin and Hwang, Eenjun},\n  journal={The Journal of Supercomputing},\n  volume={77},\n  number={10},\n  pages={10942--10958},\n  year={2021},\n  publisher={Springer}\n}",
       "funding_tags": [],
-      "citations": 92
+      "citations": 93
     },
     {
       "title": "A method of landfill leachate management using internet of things for sustainable smart city development",
@@ -715,7 +715,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:ziOE8S1-AIUC",
       "bibtex": "@article{moon2022toward,\n  title={Toward explainable electrical load forecasting of buildings: A comparative study of tree-based ensemble methods with Shapley values},\n  author={Moon, Jihoon and Rho, Seungmin and Baik, Sung Wook},\n  journal={Sustainable Energy Technologies and Assessments},\n  volume={54},\n  pages={102888},\n  year={2022},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 100
+      "citations": 101
     },
     {
       "title": "An efficient gait recognition method for known and unknown covariate conditions",
@@ -729,7 +729,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:MpfHP-DdYjUC",
       "bibtex": "@article{hussain2021smart,\n  title={Smart and intelligent energy monitoring systems: A comprehensive literature survey and future research guidelines},\n  author={Hussain, Tanveer and Min Ullah, Fath U and Muhammad, Khan and Rho, Seungmin and Ullah, Amin and Hwang, Eenjun and Moon, Jihoon and Baik, Sung Wook},\n  journal={International Journal of Energy Research},\n  volume={45},\n  number={3},\n  pages={3590--3614},\n  year={2021},\n  publisher={Wiley Online Library}\n}",
       "funding_tags": [],
-      "citations": 80,
+      "citations": 81,
       "jcr": "SCIE-Top 1%",
       "jcr_source": "https://sites.google.com/view/seungminrho/home"
     },
@@ -806,7 +806,7 @@
         "CAU-22",
         "ITRC-22"
       ],
-      "citations": 81
+      "citations": 83
     },
     {
       "title": "An intelligent event-sentiment-based daily foreign exchange rate forecasting system",
@@ -834,7 +834,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:uVUOdF_882EC",
       "bibtex": "@article{rana2022intrusion,\n  title={Intrusion detection systems in cloud computing paradigm: analysis and overview},\n  author={Rana, Pooja and Batra, Isha and Malik, Arun and Imoize, Agbotiname Lucky and Kim, Yongsung and Pani, Subhendu Kumar and Goyal, Nitin and Kumar, Arun and Rho, Seungmin},\n  journal={Complexity},\n  volume={2022},\n  number={1},\n  pages={3999039},\n  year={2022},\n  publisher={Wiley Online Library}\n}",
       "funding_tags": [],
-      "citations": 69
+      "citations": 72
     },
     {
       "title": "Integrating salient colors with rotational invariant texture features for image representation in retrieval systems",
@@ -890,7 +890,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:pAkWuXOU-OoC",
       "bibtex": "@article{ullah2022cyber,\n  title={Cyber-threat detection system using a hybrid approach of transfer learning and multi-model image representation},\n  author={Ullah, Farhan and Ullah, Shamsher and Naeem, Muhammad Rashid and Mostarda, Leonardo and Rho, Seungmin and Cheng, Xiaochun},\n  journal={Sensors},\n  volume={22},\n  number={15},\n  pages={5883},\n  year={2022},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 54
+      "citations": 55
     },
     {
       "title": "A hybrid deep learning‐based network for photovoltaic power forecasting",
@@ -932,21 +932,21 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:FiDNX6EVdGUC",
       "bibtex": "@article{ullah2022deep,\n  title={Deep Learning-Assisted Short-Term Power Load Forecasting Using Deep Convolutional LSTM and Stacked GRU},\n  author={Ullah, Fath U Min and Ullah, Amin and Khan, Noman and Lee, Mi Young and Rho, Seungmin and Baik, Sung Wook},\n  journal={Complexity},\n  volume={2022},\n  number={1},\n  pages={2993184},\n  year={2022},\n  publisher={Wiley Online Library}\n}",
       "funding_tags": [],
-      "citations": 57
+      "citations": 58
     },
     {
       "title": "A fuzzy inference-based music emotion recognition system",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:IjCSPb-OGe4C",
       "bibtex": "@inproceedings{jun2008fuzzy,\n  title={A fuzzy inference-based music emotion recognition system},\n  author={Jun, Sanghoon and Rho, Seungmin and Han, Byeong-jun and Hwang, Eenjun},\n  booktitle={5th International Conference on Visual Information Engineering (VIE 2008)},\n  pages={673--677},\n  year={2008},\n  organization={IET}\n}",
       "funding_tags": [],
-      "citations": 48
+      "citations": 49
     },
     {
       "title": "Cloud-assisted mobile crowd sensing for traffic congestion control",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:_axFR9aDTf0C",
       "bibtex": "@article{yan2017cloud,\n  title={Cloud-assisted mobile crowd sensing for traffic congestion control},\n  author={Yan, Hehua and Hua, Qingsong and Zhang, Daqiang and Wan, Jiafu and Rho, Seungmin and Song, Houbing},\n  journal={Mobile Networks and Applications},\n  volume={22},\n  number={6},\n  pages={1212--1218},\n  year={2017},\n  publisher={Springer}\n}",
       "funding_tags": [],
-      "citations": 41
+      "citations": 42
     },
     {
       "title": "Mobility aware energy efficient congestion control in mobile wireless sensor network",
@@ -981,7 +981,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:CaZNVDsoPx4C",
       "bibtex": "@article{kim2020augmented,\n  title={Augmented EMTCNN: A fast and accurate facial landmark detection network},\n  author={Kim, Hyeon-Woo and Kim, Hyung-Joon and Rho, Seungmin and Hwang, Eenjun},\n  journal={Applied Sciences},\n  volume={10},\n  number={7},\n  pages={2253},\n  year={2020},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 38
+      "citations": 39
     },
     {
       "title": "QoE-enabled big video streaming for large-scale heterogeneous clients and networks in smart cities",
@@ -995,7 +995,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:KNjnJ3z-R6IC",
       "bibtex": "@article{yasir2024machine,\n  title={Machine learning--assisted efficient demand forecasting using endogenous and exogenous indicators for the textile industry},\n  author={Yasir, Muhammad and Ansari, Yasmeen and Latif, Khalid and Maqsood, Haider and Habib, Adnan and Moon, Jihoon and Rho, Seungmin},\n  journal={International Journal of Logistics Research and Applications},\n  volume={27},\n  number={12},\n  pages={2867--2886},\n  year={2024},\n  publisher={Taylor \\& Francis}\n}",
       "funding_tags": [],
-      "citations": 47,
+      "citations": 48,
       "jcr": "SSCI-Top 33%",
       "jcr_source": "https://sites.google.com/view/seungminrho/home"
     },
@@ -1125,7 +1125,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:F1b5ZUV5XREC",
       "bibtex": "@article{lund2019effect,\n  title={Effect of viscous dissipation in heat transfer of MHD flow of micropolar fluid partial slip conditions: dual solutions and stability analysis},\n  author={Lund, Liaquat Ali and Omar, Zurni and Khan, Ilyas and Kadry, Seifedine and Rho, Seungmin and Mari, Irshad Ali and Nisar, Kottakkaran Sooppy},\n  journal={Energies},\n  volume={12},\n  number={24},\n  pages={4617},\n  year={2019},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 36
+      "citations": 37
     },
     {
       "title": "Hadoop based real-time intrusion detection for high-speed networks",
@@ -1188,7 +1188,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:YlPif8NxrbYC",
       "bibtex": "@article{moon2024advancing,\n  title={Advancing ensemble learning techniques for residential building electricity consumption forecasting: Insight from explainable artificial intelligence},\n  author={Moon, Jihoon and Maqsood, Muazzam and So, Dayeong and Baik, Sung Wook and Rho, Seungmin and Nam, Yunyoung},\n  journal={PloS one},\n  volume={19},\n  number={11},\n  pages={e0307654},\n  year={2024},\n  publisher={Public Library of Science San Francisco, CA USA}\n}",
       "funding_tags": [],
-      "citations": 70,
+      "citations": 72,
       "jcr": "SCIE-Q1 Top 22.8%",
       "jcr_source": "https://sites.google.com/view/seungminrho/home"
     },
@@ -1280,7 +1280,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:70eg2SAEIzsC",
       "bibtex": "@inproceedings{kim2012location,\n  title={Location-based large-scale landmark image recognition scheme for mobile devices},\n  author={Kim, Daehoon and Hwang, Eenjun and Rho, Seungmin},\n  booktitle={2012 Third FTRA International Conference on Mobile, Ubiquitous, and Intelligent Computing},\n  pages={47--52},\n  year={2012},\n  organization={IEEE}\n}",
       "funding_tags": [],
-      "citations": 25
+      "citations": 26
     },
     {
       "title": "An autonomous decision-making framework for gait recognition systems against adversarial attack using reinforcement learning",
@@ -1330,7 +1330,7 @@
         "ITRC-22",
         "KIAT-21"
       ],
-      "citations": 32
+      "citations": 31
     },
     {
       "title": "Verification of de-identification techniques for personal information using tree-based methods with Shapley values",
@@ -1376,7 +1376,7 @@
       "funding_tags": [
         "Convg_Security-25"
       ],
-      "citations": 48
+      "citations": 49
     },
     {
       "title": "Blockchain expansion to secure assets with fog node on special duty",
@@ -1434,7 +1434,7 @@
       "funding_tags": [
         "Convg_Security-25"
       ],
-      "citations": 36,
+      "citations": 37,
       "jcr": "SCIE-Q1 Top 4.7%",
       "jcr_source": "https://sites.google.com/view/seungminrho/home"
     },
@@ -1480,7 +1480,7 @@
       "funding_tags": [
         "SW_Copyright-24"
       ],
-      "citations": 37
+      "citations": 38
     },
     {
       "title": "Tuberculosis detection in chest radiographs using spotted hyena algorithm optimized deep and handcrafted features",
@@ -1623,7 +1623,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:hSRAE-fF4OAC",
       "bibtex": "@article{zhang2024federated,\n  title={A federated learning framework for brain tumor segmentation without sharing patient data},\n  author={Zhang, Wei and Jin, Wei and Rho, Seungmin and Jiang, Feng and Yang, Chi-fu},\n  journal={International Journal of Imaging Systems and Technology},\n  volume={34},\n  number={4},\n  pages={e23147},\n  year={2024},\n  publisher={Wiley Online Library}\n}",
       "funding_tags": [],
-      "citations": 29
+      "citations": 31
     },
     {
       "title": "Conquering insufficient/imbalanced data learning for the Internet of Medical Things",
@@ -1751,7 +1751,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:HJSXoJQnj-YC",
       "bibtex": "@article{zhu2023interpretable,\n  title={An interpretable multivariate time-series anomaly detection method in cyber--physical systems based on adaptive mask},\n  author={Zhu, Haiqi and Yi, Chunzhi and Rho, Seungmin and Liu, Shaohui and Jiang, Feng},\n  journal={IEEE Internet of Things Journal},\n  volume={11},\n  number={2},\n  pages={2728--2740},\n  year={2023},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 22,
+      "citations": 23,
       "jcr": "SCIE-Top 4.4%",
       "jcr_source": "https://sites.google.com/view/seungminrho/home"
     },
@@ -1865,7 +1865,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:CYCckWUYoCcC",
       "bibtex": "@article{ishaq2024machine,\n  title={Machine learning based missing data imputation in categorical datasets},\n  author={Ishaq, Muhammad and Zahir, Sana and Iftikhar, Laila and Bulbul, Mohammad Farhad and Rho, Seungmin and Lee, Mi Young},\n  journal={IEEE Access},\n  volume={12},\n  pages={88332--88344},\n  year={2024},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 31
+      "citations": 30
     },
     {
       "title": "Language and vision based person re-identification for surveillance systems using deep learning with LIP layers",
@@ -2891,7 +2891,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:xtoqd-5pKcoC",
       "bibtex": "@inproceedings{han2007onset,\n  title={An onset detection scheme for vocal queries based on dynamic expansible MLP},\n  author={Han, Byeong-Jun and Rho, Seung-Min and Hwang, Een-Jun},\n  booktitle={Proceedings of the Korean Information Science Society Conference},\n  pages={422--426},\n  year={2007},\n  organization={Korean Institute of Information Scientists and Engineers}\n}",
       "funding_tags": [],
-      "citations": 1
+      "citations": 2
     },
     {
       "title": "Investigating vulnerabilities of gait recognition model using latent-based perturbations",
@@ -2920,7 +2920,7 @@
         "ITRC-25",
         "NRF-22"
       ],
-      "citations": 12
+      "citations": 14
     },
     {
       "title": "Smart health monitoring and management system",
@@ -3336,7 +3336,7 @@
         "Prof. MYLee",
         "NRF-SM-25"
       ],
-      "citations": 4
+      "citations": 5
     },
     {
       "title": "A texture-guided adversarial defense framework against deepfake generation",
@@ -3357,7 +3357,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:D_sINldO8mEC",
       "bibtex": "@article{sajjad2020novel,\n  title={A novel CNN-GRU-based hybrid approach for short-term residential load forecasting},\n  author={Sajjad, Muhammad and Khan, Zulfiqar Ahmad and Ullah, Amin and Hussain, Tanveer and Ullah, Waseem and Lee, Mi Young and Baik, Sung Wook},\n  journal={Ieee Access},\n  volume={8},\n  pages={143759--143768},\n  year={2020},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 678
+      "citations": 683
     },
     {
       "title": "AI-based smart prediction of clinical disease using random forest classifier and Naive Bayes",
@@ -3371,21 +3371,21 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:fQNAKQ3IYiAC",
       "bibtex": "@article{khan2020towards,\n  title={Towards efficient electricity forecasting in residential and commercial buildings: A novel hybrid CNN with a LSTM-AE based framework},\n  author={Khan, Zulfiqar Ahmad and Hussain, Tanveer and Ullah, Amin and Rho, Seungmin and Lee, Miyoung and Baik, Sung Wook},\n  journal={Sensors},\n  volume={20},\n  number={5},\n  pages={1399},\n  year={2020},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 284
+      "citations": 286
     },
     {
       "title": "Deep features-based speech emotion recognition for smart affective services",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:KxtntwgDAa4C",
       "bibtex": "@article{badshah2019deep,\n  title={Deep features-based speech emotion recognition for smart affective services},\n  author={Badshah, Abdul Malik and Rahim, Nasir and Ullah, Noor and Ahmad, Jamil and Muhammad, Khan and Lee, Mi Young and Kwon, Soonil and Baik, Sung Wook},\n  journal={Multimedia Tools and Applications},\n  volume={78},\n  number={5},\n  pages={5571--5589},\n  year={2019},\n  publisher={Springer}\n}",
       "funding_tags": [],
-      "citations": 231
+      "citations": 233
     },
     {
       "title": "Towards intelligent building energy management: AI-based framework for power consumption and generation forecasting",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:ML0RJ9NH7IQC",
       "bibtex": "@article{khan2023towards,\n  title={Towards intelligent building energy management: AI-based framework for power consumption and generation forecasting},\n  author={Khan, Samee Ullah and Khan, Noman and Ullah, Fath U Min and Kim, Min Je and Lee, Mi Young and Baik, Sung Wook},\n  journal={Energy and buildings},\n  volume={279},\n  pages={112705},\n  year={2023},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 245
+      "citations": 248
     },
     {
       "title": "Cover the violence: A novel Deep-Learning-Based approach towards violence-detection in movies",
@@ -3399,14 +3399,14 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:p__nRnzSRKYC",
       "bibtex": "@article{ullah2023transcnn,\n  title={TransCNN: Hybrid CNN and transformer mechanism for surveillance anomaly detection},\n  author={Ullah, Waseem and Hussain, Tanveer and Ullah, Fath U Min and Lee, Mi Young and Baik, Sung Wook},\n  journal={Engineering Applications of Artificial Intelligence},\n  volume={123},\n  pages={106173},\n  year={2023},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 166
+      "citations": 168
     },
     {
       "title": "DB-Net: A novel dilated CNN based multi-step forecasting model for power consumption in integrated local energy systems",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:dQ2og3OwTAUC",
       "bibtex": "@article{khan2021db,\n  title={DB-Net: A novel dilated CNN based multi-step forecasting model for power consumption in integrated local energy systems},\n  author={Khan, Noman and Haq, Ijaz Ul and Khan, Samee Ullah and Rho, Seungmin and Lee, Mi Young and Baik, Sung Wook},\n  journal={International Journal of Electrical Power \\& Energy Systems},\n  volume={133},\n  pages={107023},\n  year={2021},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 134,
+      "citations": 135,
       "jcr": "SCIE-Top 16%",
       "jcr_source": "https://sites.google.com/view/seungminrho/home"
     },
@@ -3429,7 +3429,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:uWQEDVKXjbEC",
       "bibtex": "@article{le2018oversampling,\n  title={Oversampling techniques for bankruptcy prediction: Novel features from a transaction dataset},\n  author={Le, Tuong and Lee, Mi Young and Park, Jun Ryeol and Baik, Sung Wook},\n  journal={Symmetry},\n  volume={10},\n  number={4},\n  pages={79},\n  year={2018},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 108
+      "citations": 109
     },
     {
       "title": "Automated wheat diseases classification framework using advanced machine learning technique",
@@ -3464,7 +3464,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:sSrBHYA8nusC",
       "bibtex": "@article{hussain2019intelligent,\n  title={Intelligent baby behavior monitoring using embedded vision in IoT for smart healthcare centers},\n  author={Hussain, Tanveer and Muhammad, Khan and Khan, Salman and Ullah, Amin and Lee, Mi Young and Baik, Sung Wook},\n  journal={Journal of Artificial Intelligence and Systems},\n  volume={1},\n  number={1},\n  pages={110--124},\n  year={2019}\n}",
       "funding_tags": [],
-      "citations": 94
+      "citations": 95
     },
     {
       "title": "School of the future: A comprehensive study on the effectiveness of augmented reality as a tool for primary school children’s education",
@@ -3485,7 +3485,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:5qfkUJPXOUwC",
       "bibtex": "@article{usman2024efficient,\n  title={Efficient deepfake detection via layer-frozen assisted dual attention network for consumer imaging devices},\n  author={Usman, Muhammad Talha and Khan, Habib and Singh, Sushil Kumar and Lee, Mi Young and Koo, JaKeoung},\n  journal={IEEE Transactions on Consumer Electronics},\n  volume={71},\n  number={1},\n  pages={281--291},\n  year={2024},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 103
+      "citations": 104
     },
     {
       "title": "Sequential learning-based energy consumption prediction model for residential and commercial sectors",
@@ -3569,14 +3569,14 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=bxWgGnoAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=bxWgGnoAAAAJ:ruyezt5ZtCIC",
       "bibtex": "@article{Khan2024NanoBiosensor,\n  title={A deep dive into AI integration and advanced nanobiosensor technologies for enhanced bacterial infection monitoring},\n  author={Khan, H and Jan, Z and Ullah, I and Alwabli, A and Alharbi, F and Habib, S and Islam, M and Shin, BJ and Lee, Mi Young},\n  journal={Nanotechnology Reviews},\n  year={2024}\n}",
       "funding_tags": [],
-      "citations": 76
+      "citations": 77
     },
     {
       "title": "Towards real-world violence recognition via efficient deep features and sequential patterns analysis",
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=bxWgGnoAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=bxWgGnoAAAAJ:Dip1O2bNi0gC",
       "bibtex": "@article{Mumtaz2024Violence,\n  title={Towards real-world violence recognition via efficient deep features and sequential patterns analysis},\n  author={Mumtaz, N and Ejaz, N and Rida, I and Khan, MA and Lee, Mi Young},\n  journal={Mobile Networks and Applications},\n  year={2024}\n}",
       "funding_tags": [],
-      "citations": 10
+      "citations": 11
     },
     {
       "title": "Predictive modeling for ubiquitin proteins through advanced machine learning technique",
@@ -3597,7 +3597,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=bxWgGnoAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=bxWgGnoAAAAJ:HbR8gkJAVGIC",
       "bibtex": "@article{ishaq2024machine,\n  title={Machine learning based missing data imputation in categorical datasets},\n  author={Ishaq, Muhammad and Zahir, Sana and Iftikhar, Laila and Bulbul, Mohammad Farhad and Rho, Seungmin and Lee, Mi Young},\n  journal={IEEE Access},\n  volume={12},\n  pages={88332--88344},\n  year={2024},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 31
+      "citations": 30
     },
     {
       "title": "BiGTA-Net: A hybrid deep learning-based electrical energy forecasting model for building energy management systems",
@@ -3618,7 +3618,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=bxWgGnoAAAAJ&pagesize=100&sortby=pubdate&citation_for_view=bxWgGnoAAAAJ:L7CI7m0gUJcC",
       "bibtex": "@article{Khan2023IoTMicrogrid,\n  title={AI-assisted hybrid approach for energy management in IoT-based smart microgrid},\n  author={Khan, N and Khan, SU and Ullah, FUM and Lee, Mi Young and Baik, SW},\n  journal={IEEE Internet of Things Journal},\n  year={2023}\n}",
       "funding_tags": [],
-      "citations": 42
+      "citations": 43
     }
   ]
 }
