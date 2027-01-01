@@ -1,6 +1,6 @@
 # 투고 플래너 갱신 절차
 
-구성: `data/base.json`(2026-11-05 원본) + `data/overrides.json`(공식 페이지로 정정한 마감·개최일) + `data/checks.json`(공식 대조 이력) + `build.cjs`(합치기) + `template.html`(화면) → `public/conf-planner/index.html`(배포 경로, 링크 공유 전용).
+구성: `data/base.json`(2026-11-05 원본) + `data/overrides.json`(공식 페이지로 정정한 마감·개최일) + `data/added-editions.json`(원본에 없는 회차 — 2028 예상 등, checks·notifications 항목도 함께 필요) + `data/checks.json`(공식 대조 이력) + `build.cjs`(합치기) + `template.html`(화면) → `public/conf-planner/index.html`(배포 경로, 링크 공유 전용).
 
 ## 일정 값을 고칠 때
 1. 공식 페이지를 직접 읽고 원문을 확인한다. 검색 요약이나 에이전트 보고만으로 바꾸지 않는다(PODS 개최일이 그렇게 틀렸다).
@@ -29,6 +29,7 @@
 `.github/workflows/conf-planner-check.yml`이 `check-changes.cjs`를 돌려 ①기록한 마감·결과 발표 날짜가 사라졌는지(결과 발표일은 마감이 지나도 발표일까지 계속 본다) ②공식 페이지에 새 날짜가 나타났는지(`data/page-baseline.json` 대비)를 찾고, 있으면 `conf-planner` 라벨 이슈로 알린다.
 - 자동 반영·배포는 없다. 알림을 받으면 공식 페이지를 직접 읽고 `overrides.json`을 고친 뒤 `node build.cjs` 결과와 함께 커밋한다.
 - 수동: `node check-changes.cjs --no-update`(기준선 갱신 안 함, 보고서는 `check-report.md`, 커밋하지 않음).
+- 200으로 답했지만 기준선에 있던 날짜가 하나도 없는 페이지는 차단·빈 화면으로 보고 읽기 실패로 처리한다(기준선 유지). 판정은 `test-check.cjs`가 검사한다(`npm test`).
 - 한계: 날짜를 JS로 그리는 페이지는 못 읽고, 소식 날짜가 늘면 오탐이 난다. 연장 공지가 옛 날짜를 남기면 ①은 놓치고 ②가 잡는다. 예상 회차는 기록한 주소만 읽으므로 CFP가 하위 페이지나 새 연도 사이트에 올라오면 못 잡는다(2026-12-06 재점검에서 ESORICS 2027 CFP·SIGMOD 2028 사이트를 이렇게 놓친 것을 찾았다) — 예상 마감이 석 달 안으로 들어오면 공식 사이트를 직접 찾아본다.
 
 ## 상태 표기

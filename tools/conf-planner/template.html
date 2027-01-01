@@ -323,7 +323,7 @@ const fmtR=(a,b)=>{if(!a)return'';if(!b||a===b)return fmtD(a);const[y1,m1,d1]=a.
 const WD=['일','월','화','수','목','금','토'];const wday=d=>WD[new Date(utc(d)).getUTCDay()];
 // 마감 시각을 한국 시간으로. AoE·UTC-12는 정의상 그날 23:59, 그 밖의 시간대는 공식 페이지에 적힌 시각(time)이
 // 있을 때만 바꾼다 — 시각을 모르면 지어내지 않고 빈 문자열을 돌려준다. 서머타임은 Intl이 반영한다.
-const ZONE={AoE:'Etc/GMT+12','UTC-12':'Etc/GMT+12',UTC:'UTC',PT:'America/Los_Angeles'};
+const ZONE={AoE:'Etc/GMT+12','UTC-12':'Etc/GMT+12',UTC:'UTC',PT:'America/Los_Angeles',Vienna:'Europe/Vienna'};
 const deadlineTime=(tz,time)=>time||(ZONE[tz]==='Etc/GMT+12'?'23:59':null);
 function deadlineAt(date,tz,time){const z=ZONE[tz],tm=deadlineTime(tz,time);if(!date||!z||!tm)return null;
   const[y,m,d]=date.split('-').map(Number),[hh,mi]=tm.split(':').map(Number),guess=Date.UTC(y,m-1,d,hh,mi);

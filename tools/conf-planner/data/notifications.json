@@ -8,10 +8,10 @@
  },
  {
   "eid": "ecmlpkdd-2027",
-  "cycle": "Cycle 3 (예상)",
-  "state": "unpub",
-  "ref": "https://ecmlpkdd.org/2027/",
-  "checked": "2026-12-06"
+  "cycle": "Research Track",
+  "date": "2027-05-26",
+  "ref": "https://ecmlpkdd.org/2027/submissions-research-track/",
+  "checked": "2027-01-01"
  },
  {
   "eid": "rss-2027",
@@ -96,17 +96,10 @@
  },
  {
   "eid": "emnlp-2027",
-  "cycle": "Cycle 1",
+  "cycle": "ARR Apr 2027",
   "state": "unpub",
-  "ref": "https://www.aclweb.org/portal/content/joint-call-workshops-proposals-2027",
-  "checked": "2026-11-26"
- },
- {
-  "eid": "emnlp-2027",
-  "cycle": "Cycle 2",
-  "state": "unpub",
-  "ref": "https://www.aclweb.org/portal/content/joint-call-workshops-proposals-2027",
-  "checked": "2026-11-26"
+  "ref": "https://2027.emnlp.org/",
+  "checked": "2027-01-01"
  },
  {
   "eid": "sensys-2028",
@@ -200,10 +193,10 @@
  {
   "eid": "issre-2027",
   "cycle": "Research",
-  "date": "2027-07-09",
+  "date": "2027-06-15",
   "ref": "https://conf.researchr.org/track/issre-2027/issre-2027-papers",
-  "checked": "2026-11-26",
-  "tz": "AoE"
+  "checked": "2027-01-01",
+  "note": "수정 기간 뒤 최종 통보 2027-07-09"
  },
  {
   "eid": "isca-2027",
@@ -270,9 +263,9 @@
  {
   "eid": "iccv-2027",
   "cycle": "Main",
-  "state": "unpub",
-  "ref": "https://iccv.thecvf.com/Conferences/2027/Dates",
-  "checked": "2026-11-26"
+  "date": "2027-06-09",
+  "ref": "https://iccv.thecvf.com/Conferences/2027/CallForPapers",
+  "checked": "2027-01-01"
  },
  {
   "eid": "iccad-2027",
@@ -388,18 +381,9 @@
  {
   "eid": "ches-2027",
   "cycle": "TCHES 2027/3",
-  "date": "2027-03-15",
+  "date": "2027-05-15",
   "ref": "https://ches.iacr.org/2027/papersubmission.php",
-  "checked": "2026-11-26",
-  "tz": "AoE"
- },
- {
-  "eid": "ches-2027",
-  "cycle": "TCHES 2027/4",
-  "date": "2027-06-15",
-  "ref": "https://ches.iacr.org/2027/papersubmission.php",
-  "checked": "2026-11-26",
-  "tz": "AoE"
+  "checked": "2027-01-01"
  },
  {
   "eid": "dimva-2027",
@@ -420,7 +404,9 @@
  {
   "eid": "safecomp-2027",
   "cycle": "Main",
-  "state": "unread"
+  "date": "2027-05-16",
+  "ref": "https://easychair.org/cfp/safecomp2027",
+  "checked": "2027-01-01"
  },
  {
   "eid": "edbt-2028",
@@ -440,10 +426,9 @@
  {
   "eid": "pakdd-2027",
   "cycle": "Main",
-  "date": "2027-02-26",
+  "date": "2027-03-12",
   "ref": "https://pakdd2027.org/pages/dates",
-  "checked": "2026-11-26",
-  "tz": "AoE"
+  "checked": "2027-01-01"
  },
  {
   "eid": "pods-2027",
@@ -511,9 +496,10 @@
  {
   "eid": "vis-2027",
   "cycle": "Main",
-  "state": "unpub",
-  "ref": "https://ieeevis.org/year/2026/welcome",
-  "checked": "2026-11-26"
+  "date": "2027-06-06",
+  "ref": "https://ieeevis.org/year/2027/info/call-participation/call-for-participation",
+  "checked": "2027-01-01",
+  "note": "수정 후 최종 통보 2027-07-15"
  },
  {
   "eid": "micro-2027",
@@ -636,23 +622,23 @@
  {
   "eid": "acisp-2027",
   "cycle": "Round 1",
-  "state": "unpub",
-  "ref": "https://acisp.org/cfp.html",
-  "checked": "2026-11-26"
+  "date": "2027-01-15",
+  "ref": "https://acisp.org/data/dates.csv",
+  "checked": "2027-01-01"
  },
  {
   "eid": "acisp-2027",
   "cycle": "Round 2",
-  "state": "unpub",
-  "ref": "https://acisp.org/cfp.html",
-  "checked": "2026-11-26"
+  "date": "2027-04-16",
+  "ref": "https://acisp.org/data/dates.csv",
+  "checked": "2027-01-01"
  },
  {
   "eid": "recsys-2027",
   "cycle": "Main",
-  "state": "unpub",
-  "ref": "https://recsys.acm.org/recsys27/",
-  "checked": "2026-11-26"
+  "date": "2027-06-24",
+  "ref": "https://recsys.acm.org/recsys27/call/",
+  "checked": "2027-01-01"
  },
  {
   "eid": "bigdata-2027",
@@ -664,10 +650,10 @@
  {
   "eid": "codaspy-2027",
   "cycle": "Main",
-  "date": "2027-01-25",
+  "date": "2027-02-01",
   "ref": "https://www.codaspy.org/2027/cfp.html",
-  "checked": "2026-11-26",
-  "tz": "AoE"
+  "checked": "2027-01-01",
+  "note": "반박 기간 1/25~29"
  },
  {
   "eid": "asiaccs-2027",
@@ -679,15 +665,17 @@
  },
  {
   "eid": "ccs-2027",
-  "cycle": "Cycle 1 (예상)",
-  "state": "unpub",
-  "checked": "2026-11-26"
+  "cycle": "Cycle 1",
+  "date": "2027-04-14",
+  "ref": "https://www.sigsac.org/ccs/CCS2027/cfp.html",
+  "checked": "2027-01-01"
  },
  {
   "eid": "ccs-2027",
-  "cycle": "Cycle 2 (예상)",
-  "state": "unpub",
-  "checked": "2026-11-26"
+  "cycle": "Cycle 2",
+  "date": "2027-07-14",
+  "ref": "https://www.sigsac.org/ccs/CCS2027/cfp.html",
+  "checked": "2027-01-01"
  },
  {
   "eid": "cav-2027",
@@ -707,8 +695,9 @@
  {
   "eid": "soups-2027",
   "cycle": "Main",
-  "state": "unpub",
-  "checked": "2026-11-26"
+  "date": "2027-05-11",
+  "ref": "https://www.usenix.org/conference/soups2027/call-for-papers",
+  "checked": "2027-01-01"
  },
  {
   "eid": "mobicom-2027",
@@ -881,7 +870,9 @@
  {
   "eid": "ijcb-2027",
   "cycle": "Full paper",
-  "state": "unread"
+  "date": "2027-07-12",
+  "ref": "https://ijcb2027.ieee-biometrics.org/important-dates",
+  "checked": "2027-01-01"
  },
  {
   "eid": "pets-2027",
@@ -948,9 +939,9 @@
  {
   "eid": "uai-2027",
   "cycle": "Main",
-  "state": "unpub",
-  "ref": "https://www.auai.org/",
-  "checked": "2026-11-26"
+  "date": "2027-06-01",
+  "ref": "https://www.auai.org/uai2027/important_dates",
+  "checked": "2027-01-01"
  },
  {
   "eid": "colm-2027",
@@ -989,16 +980,18 @@
  {
   "eid": "pods-2028",
   "cycle": "Cycle 1",
-  "state": "unpub",
-  "ref": "https://databasetheory.org/node/155",
-  "checked": "2026-11-26"
+  "date": "2027-08-11",
+  "ref": "https://2028.sigmod.org/calls/pods-research/",
+  "checked": "2027-01-01",
+  "note": "수정 논문 최종 통보 2027-09-01"
  },
  {
   "eid": "pods-2028",
   "cycle": "Cycle 2",
-  "state": "unpub",
-  "ref": "https://databasetheory.org/node/155",
-  "checked": "2026-11-26"
+  "date": "2028-02-09",
+  "ref": "https://2028.sigmod.org/calls/pods-research/",
+  "checked": "2027-01-01",
+  "note": "수정 논문 최종 통보 2028-03-01"
  },
  {
   "eid": "aaai-2028",
@@ -1066,9 +1059,9 @@
  {
   "eid": "ares-2027",
   "cycle": "Main",
-  "state": "unpub",
-  "ref": "https://www.ares-conference.eu/",
-  "checked": "2026-11-26"
+  "date": "2027-05-13",
+  "ref": "https://www.ares-conference.eu/open-calls",
+  "checked": "2027-01-01"
  },
  {
   "eid": "ecir-2028",
@@ -1117,9 +1110,10 @@
  {
   "eid": "crypto-2027",
   "cycle": "Main",
-  "state": "unpub",
-  "ref": "https://crypto.iacr.org/2027/",
-  "checked": "2026-11-26"
+  "date": "2027-05-07",
+  "ref": "https://crypto.iacr.org/2027/callforpapers.php",
+  "checked": "2027-01-01",
+  "note": "1차 통보 2027-03-28"
  },
  {
   "eid": "icfp-2027",
@@ -1305,7 +1299,9 @@
  {
   "eid": "icwsm-2027",
   "cycle": "Round 3",
-  "state": "unread"
+  "date": "2027-03-15",
+  "ref": "https://www.icwsm.org/2027/submit/",
+  "checked": "2027-01-01"
  },
  {
   "eid": "icip-2027",
@@ -1386,9 +1382,9 @@
  {
   "eid": "rtss-2027",
   "cycle": "Main",
-  "state": "unpub",
-  "ref": "https://2026.rtss.org/",
-  "checked": "2026-11-26"
+  "date": "2027-07-30",
+  "ref": "https://2027.rtss.org/",
+  "checked": "2027-01-01"
  },
  {
   "eid": "infocom-2028",
@@ -1516,9 +1512,9 @@
  {
   "eid": "acl-2027",
   "cycle": "ARR Jan 2027",
-  "state": "unpub",
+  "date": "2027-05-07",
   "ref": "https://2027.aclweb.org/calls/main/",
-  "checked": "2026-11-26"
+  "checked": "2027-01-01"
  },
  {
   "eid": "ifipsec-2027",
@@ -1539,9 +1535,9 @@
  {
   "eid": "kdd-2027",
   "cycle": "Cycle 2",
-  "state": "unpub",
+  "date": "2027-05-03",
   "ref": "https://kdd2027.kdd.org/research-track-call-for-papers/",
-  "checked": "2026-11-26"
+  "checked": "2027-01-01"
  },
  {
   "eid": "asplos-2028",
@@ -1602,10 +1598,9 @@
  {
   "eid": "icse-2028",
   "cycle": "Single cycle",
-  "date": "2027-10-21",
+  "date": "2027-10-22",
   "ref": "https://conf.researchr.org/track/icse-2028/icse-2028-papers",
-  "checked": "2026-11-26",
-  "tz": "AoE"
+  "checked": "2027-01-01"
  },
  {
   "eid": "fc-2028",
@@ -1758,9 +1753,10 @@
  {
   "eid": "dac-2027",
   "cycle": "Research Track",
+  "date": "2027-03-08",
   "ref": "https://dac.com/2027/program/research-manuscript-submissions",
-  "checked": "2026-12-06",
-  "state": "unpub"
+  "checked": "2027-01-01",
+  "note": "채택 논문 번호는 2/22에 먼저 공개"
  },
  {
   "eid": "mmsys-2027",
@@ -1772,9 +1768,106 @@
  {
   "eid": "dasfaa-2027",
   "cycle": "Research",
-  "date": "2027-01-25",
+  "date": "2027-02-04",
   "ref": "https://dasfaa2027.github.io/CallforResearchTrack/list.htm",
-  "checked": "2026-11-29",
-  "tz": "AoE"
+  "checked": "2027-01-01",
+  "note": "1/25에서 미뤄짐"
+ },
+ {
+  "eid": "colt-2028",
+  "cycle": "Main",
+  "state": "unpub",
+  "ref": "https://learningtheory.org/",
+  "checked": "2027-01-01"
+ },
+ {
+  "eid": "crypto-2028",
+  "cycle": "Main",
+  "state": "unpub",
+  "ref": "https://iacr.org/meetings/crypto/",
+  "checked": "2027-01-01"
+ },
+ {
+  "eid": "hpdc-2028",
+  "cycle": "Main",
+  "state": "unpub",
+  "ref": "https://hpdc.sci.utah.edu/2027/",
+  "checked": "2027-01-01"
+ },
+ {
+  "eid": "icfp-2028",
+  "cycle": "Main",
+  "state": "unpub",
+  "ref": "https://www.icfpconference.org/",
+  "checked": "2027-01-01"
+ },
+ {
+  "eid": "icmr-2028",
+  "cycle": "Main",
+  "state": "unpub",
+  "ref": "https://sites.google.com/view/www-acmicmr-org",
+  "checked": "2027-01-01"
+ },
+ {
+  "eid": "interspeech-2028",
+  "cycle": "Main",
+  "state": "unpub",
+  "ref": "https://isca-speech.org/Upcoming-Interspeech",
+  "checked": "2027-01-01"
+ },
+ {
+  "eid": "podc-2028",
+  "cycle": "Main",
+  "state": "unpub",
+  "ref": "https://www.podc.org/",
+  "checked": "2027-01-01"
+ },
+ {
+  "eid": "sigcomm-2028",
+  "cycle": "Main",
+  "state": "unpub",
+  "ref": "https://www.sigcomm.org/events/sigcomm-conference",
+  "checked": "2027-01-01"
+ },
+ {
+  "eid": "soups-2028",
+  "cycle": "Main",
+  "state": "unpub",
+  "ref": "https://www.usenix.org/conference/soups2028",
+  "checked": "2027-01-01"
+ },
+ {
+  "eid": "uai-2028",
+  "cycle": "Main",
+  "state": "unpub",
+  "ref": "https://www.auai.org/",
+  "checked": "2027-01-01"
+ },
+ {
+  "eid": "colm-2028",
+  "cycle": "Main",
+  "state": "unpub",
+  "ref": "https://colm.cc/",
+  "checked": "2027-01-01"
+ },
+ {
+  "eid": "eccv-2028",
+  "cycle": "Main",
+  "state": "unpub",
+  "ref": "https://eccv.ecva.net/Conferences/FutureMeetings",
+  "checked": "2027-01-01"
+ },
+ {
+  "eid": "vis-2028",
+  "cycle": "Main",
+  "state": "unpub",
+  "ref": "https://ieeevis.org/year/2027/welcome/",
+  "checked": "2027-01-01"
+ },
+ {
+  "eid": "iros-2028",
+  "cycle": "Main",
+  "state": "unread",
+  "checked": "2027-01-01"
  }
 ]

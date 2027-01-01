@@ -1,6 +1,9 @@
 // data/*.json + template.html -> public/<slug>/index.html (숨김 페이지, 링크 공유 전용)
 const fs=require('fs'),path=require('path');
 const D=JSON.parse(fs.readFileSync(path.join(__dirname,'data','base.json'),'utf8'));
+// 원본에 없는 회차(2028 예상 등). 형식은 base.json의 rows·editions와 같고, checks·notifications에도 항목이 있어야 한다
+{const A=JSON.parse(fs.readFileSync(path.join(__dirname,'data','added-editions.json'),'utf8'));
+ for(const[id,e]of Object.entries(A.editions)){if(D.editions[id])throw new Error('이미 있는 회차 '+id);D.editions[id]=e}D.rows.push(...A.rows);}
 const CHECKED='2026-11-23',CHECKED2='2026-11-24';
 const E=D.editions,row=(eid,cy)=>D.rows.filter(r=>r.eid===eid&&(!cy||r.cycle===cy));
 const conf=eid=>D.confs.find(c=>c.eid===eid);
@@ -29,7 +32,6 @@ for(const id of ['interspeech-2027','iros-2027','ijcnn-2027','safecomp-2027','ec
 {const e=E['colm-2027'];Object.assign(e,{start:null,end:null,expConf:'2027-10 (예상, 공식 미게시)',city:null,country:null,url:null,cfp:null,src:[],srcType:'estimate',conf:'Low',status:'early',verified:CHECKED,notes:'공식 사이트(colm.cc)에 2027 회차 정보 없음. 기존 3/31 마감과 개최일은 공식 근거가 없어 예상으로 되돌림.'});e.cycles=[{name:'Main',abstract_deadline:null,paper_deadline:null,expected_month:'2027-03',expected_text:'2027-03 말 (예상, 공식 미게시)'}];
  const r=row('colm-2027')[0];Object.assign(r,{exact:false,dl:null,abs:null,tz:null,dlText:'2027-03 말 (예상, 공식 미게시)',confidence:'Low',src:'estimate',status:'early'});
  const c=conf('colm-2027');if(c)Object.assign(c,{exact:false,start:null,end:null,text:'2027-10 (예상)',city:null,country:null,status:'early',confidence:'Low'});}
-{const e=E['acisp-2027'];Object.assign(e,{start:null,end:null,expConf:'미정 (공식: to be announced)'});const c=conf('acisp-2027');if(c)Object.assign(c,{exact:false,start:null,end:null,text:'미정'});}
 E['iros-2027'].notes=(E['iros-2027'].notes||'')+' [11/23] 개최일은 출처마다 다름(9/26~10/1 vs 9/27~10/1), 공식 IROS 2027 사이트를 찾지 못해 미확인. 마감은 IEEE RAS 캘린더(3/1) 기준, 시간대 미확인.';
 // 미게시 회차에 이전 회차 링크가 남은 경우 제거
 for(const [id,e] of Object.entries(E)){const ey=+id.slice(-4);const old=u=>u&&(u.match(/(?<!\d)(?:20)?\d\d(?!\d)/g)||[]).some(y=>(y.length===2?2000+ +y:+y)<ey&&(y.length===4||+y>=20));
@@ -75,7 +77,6 @@ D.rows=D.rows.filter(r=>!(r.eid==='icse-2028'&&r.cycle==='Cycle 1'));E['icse-202
 // --- 개최일/장소 정정 (공식 페이지 직접 확인)
 E['iccv-2027'].notes=(E['iccv-2027'].notes||'')+' [11/24] 공식 헤더·Dates 페이지는 10/3~7, 같은 사이트 Venue 문구는 10/2~8(대관 기간).';
 {const e=E['icwsm-2027'];e.city='Edinburgh';e.country='Scotland';const c=conf('icwsm-2027');if(c){c.city='Edinburgh';c.country='Scotland'}}
-{const e=E['acisp-2027'];e.city='Melbourne';e.country='Australia';const c=conf('acisp-2027');if(c){c.city='Melbourne';c.country='Australia'}e.notes=(e.notes||'')+' [11/24] 공식 사이트: 개최지 Melbourne, 개최일 "To be announced". Gemini 보고는 config.csv에 2027-07-07~10이 있다고 했으나 직접 확인하지 못해 미정으로 둠.';}
 E['rtss-2026'].url='https://2026.rtss.org/';
 // 공식 주소를 다시 넣은 회차에서 '이전 회차 링크라 제거함. 공식 페이지 게시 전.' 안내는 틀린 말이 된다(ESORICS·SIGMOD 2028 등 16곳)
 for(const e of Object.values(E))if(e.staleLinkRemoved&&(e.url||e.cfp))delete e.staleLinkRemoved;
