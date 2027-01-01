@@ -57,6 +57,10 @@ function dateTokens(text) {
   return out;
 }
 
+// 200으로 답했지만 지난번에 있던 날짜가 하나도 안 보이면 차단·빈 화면이다 — 읽기 실패로 다룬다.
+// 2026-12-28 실행이 이런 응답 59곳을 정상으로 보고 기준선을 비웠다. 지난 해 날짜는 dateTokens가 버리므로 비교에서 뺀다.
+const wentBlank = (tokens, prevTokens = []) => !tokens.size && prevTokens.some(t => t.length === 5 || +t.slice(0, 4) >= thisYear);
+
 async function get(url) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), TIMEOUT_MS);
   try {
@@ -84,10 +88,16 @@ const cache = new Map();
 const page = u => cache.has(u) ? cache.get(u) : (cache.set(u, get(u)), cache.get(u));
 const label = r => `${r.acr} ${r.ed} ${r.cycle}`;
 
-(async () => {
+async function main() {
+  const first = !fs.existsSync(BASELINE);
+  const base = first ? { pages: {} } : JSON.parse(fs.readFileSync(BASELINE, 'utf8'));
   // 모든 URL을 한 번씩만 읽는다
   const urls = [...urlRows.keys()], queue = [...urls];
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => { while (queue.length) await page(queue.shift()); }));
+  for (const u of urls) {
+    const p = await page(u);
+    if (p.ok && wentBlank(dateTokens(p.text), base.pages[u]?.tokens)) cache.set(u, { ok: false, why: '응답은 200인데 날짜가 하나도 없음' });
+  }
 
   // 1) 기록한 날짜가 페이지에서 사라졌는가
   const missing = [], rule = [];
@@ -106,8 +116,6 @@ const label = r => `${r.acr} ${r.ed} ${r.cycle}`;
   }
 
   // 2) 새 날짜가 나타났는가 (기준선 대비)
-  const first = !fs.existsSync(BASELINE);
-  const base = first ? { pages: {} } : JSON.parse(fs.readFileSync(BASELINE, 'utf8'));
   const next = { version: 1, updated: today, pages: { ...base.pages } };
   const appeared = [], restructured = [], failed = [];
   for (const u of urls) {
@@ -144,4 +152,7 @@ const label = r => `${r.acr} ${r.ed} ${r.cycle}`;
   fs.writeFileSync(OUT, L.join('\n'));
   console.log(`페이지 ${urls.length}곳 점검. 기록 날짜 확인 불가 ${missing.length}, 새 날짜 ${first ? '(첫 실행)' : appeared.length}, 큰 변경 ${restructured.length}, 읽기 실패 ${failed.length} -> ${OUT}`);
   console.log(`FINDINGS=${findings}`);
-})();
+}
+
+module.exports = { wentBlank, dateTokens };
+if (require.main === module) main();
