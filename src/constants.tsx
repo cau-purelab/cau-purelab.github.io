@@ -20,7 +20,7 @@ export const LAB_ESTABLISHED_YEAR = 2024;
 // index.html의 og:site_name과 같은 값이어야 한다.
 export const LAB_BRAND_NAME = "PURE Lab";
 // publications.json 갱신 시(scripts/sync_scholar.cjs --apply / scripts/update_scholar_metrics.cjs 실행 후) 함께 수정할 것
-export const PUBLICATIONS_UPDATED_AT = "2026-12-23";
+export const PUBLICATIONS_UPDATED_AT = "2027-01-01";
 
 // Google Scholar 프로필 ID — scripts/lib.cjs의 PROFILES와 항상 같은 값을 유지할 것.
 // (지표·배지의 출처를 화면에서 바로 열어볼 수 있도록 프런트엔드에도 공유한다)
@@ -43,7 +43,7 @@ export const METRICS_DISCLAIMER =
 
 // 펀딩 태그 → 사람이 읽는 설명. 태그 말미의 '-NN'은 연도(20NN)를 뜻한다.
 // 여기에 없는 태그는 소비 측에서 태그 문자열을 그대로 보여준다(FUNDING_LEGEND[tag] ?? tag).
-// ITRC-25/26 · Convg_Security-25/26 · SW_Copyright-24 · KIAT-21은 노승민 교수 개인 홈페이지 Projects 페이지
+// ITRC-25~27 · Convg_Security-25~27 · SW_Copyright-24 · KIAT-21은 노승민 교수 개인 홈페이지 Projects 페이지
 // (https://seungminrho.vercel.app/projects, 2026-11-06 확인)의 과제명으로 풀었다 — 같은 과제가 src/data/projects.ts에도 있다.
 // TODO(lab): 나머지(NRF-*, IITP-21, ITRC-21~23, CAU-22)는 기관/사업 약어를 풀어 쓴 수준이고, 'Rise-25'는 출처에도
 //            "pending verification"이라 일부러 비워 두었다.
@@ -58,8 +58,10 @@ export const FUNDING_LEGEND: Record<string, string> = {
   "ITRC-23": "Information Technology Research Center (ITRC) program — 2023",
   "ITRC-25": "ITRC — The Development of Advanced Data Security Technology and Human Resources (MSIT) — 2025",
   "ITRC-26": "ITRC — The Development of Advanced Data Security Technology and Human Resources (MSIT) — 2026",
+  "ITRC-27": "ITRC — The Development of Advanced Data Security Technology and Human Resources (MSIT) — 2027",
   "Convg_Security-25": "Convergence Security Graduate School, Chung-Ang University (IITP / MSIT) — 2025",
   "Convg_Security-26": "Convergence Security Graduate School, Chung-Ang University (IITP / MSIT) — 2026",
+  "Convg_Security-27": "Convergence Security Graduate School, Chung-Ang University (IITP / MSIT) — 2027",
   "SW_Copyright-24": "Blockchain-based Distribution and Management Platform for SW Copyright Protection (KOCCA / MCST) — 2024",
   "KIAT-21": "KIAT — Data Augmentation Technology Using Heterogeneous and External Data Integration — 2021",
   "CAU-22": "Chung-Ang University — 2022",
@@ -204,10 +206,10 @@ export const PUBLICATIONS: Publication[] =[
     year: 2026,
     title: "SHAP-Guided Leaf-Value Adjustment for Efficient Unlearning in LightGBM",
     authors:["Sungwoo Park", "Sangmin Kim", "Byeongcheon Lee", "Muazzam Maqsood", "Mi Young Lee", "Seungmin Rho"],
-    venue: "Future Generation Computer Systems",
+    venue: "CMC-Computers, Materials & Continua",
     tags: ["Machine Unlearning", "LightGBM"],
-    status: "Submitted",
-    bibtex: "@article{Park2026SHAP,\n title={SHAP-Guided Leaf-Value Adjustment for Efficient Unlearning in LightGBM},\n author={Park, Sungwoo and Kim, Sangmin and Lee, Byeongcheon and Maqsood, Muazzam and Lee, Mi Young and Rho, Seungmin},\n journal={Future Generation Computer Systems},\n year={2026}\n}"
+    status: "Under Review",
+    bibtex: "@article{Park2026SHAP,\n title={SHAP-Guided Leaf-Value Adjustment for Efficient Unlearning in LightGBM},\n author={Park, Sungwoo and Kim, Sangmin and Lee, Byeongcheon and Maqsood, Muazzam and Lee, Mi Young and Rho, Seungmin},\n journal={Computers, Materials & Continua},\n year={2026}\n}"
   },
   {
     id: 'p2',

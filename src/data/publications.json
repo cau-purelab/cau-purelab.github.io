@@ -90,12 +90,12 @@
       "is_progress": true
     },
     {
-      "title": "A reinforcement learning assisted framework with clustering-guided episodic market memory for stock portfolio management",
-      "author": "Asma Sattar, Yasmeen Ansari, Anam Mustaqeem, Muazzam Maqsood, MY Lee, S Rho",
-      "journal": "IEEE Access",
-      "status": "Submitted, Nov. 2026",
+      "title": "A risk-adaptive deep reinforcement learning framework with cluster-guided episodic market memory for stock portfolio management",
+      "author": "Asma Sattar, Yasmeen Ansari, Anam Mustaqeem, Muazzam Maqsood, D.C. Park, S Rho",
+      "journal": "Scientific Reports",
+      "status": "Submitted, Dec. 2026",
       "funding_tags": [
-        "Convg_Security-26"
+        "Convg_Security-27"
       ],
       "year": "2026",
       "is_progress": true
@@ -103,8 +103,8 @@
     {
       "title": "HA-STGNN-Mamba: Forecast-horizon-adaptive state space modeling for graph- based multi-asset price forecasting",
       "author": "Asma Sattar, Yasmeen Ansari, Anam Mustaqeem, M. Bukhari, MY Lee, S Rho",
-      "journal": "CMC",
-      "status": "Submitted, Nov. 2026",
+      "journal": "Venue to be decided",
+      "status": "Preparation, Dec. 2026",
       "funding_tags": [
         "Convg_Security-26"
       ],
@@ -127,8 +127,8 @@
     {
       "title": "A Novel Hybrid Multi-Scale Temporal Relations-based Graph Neural Networks for Stock Price Forecasting Using Commodity Indices and Events",
       "author": "A. Sattar, Y. Ansari, A. Mustaqeem, M. Bukhari, M.Y. Lee, S Rho",
-      "journal": "Machines",
-      "status": "Submitted, Dec. 2026",
+      "journal": "Venue to be decided",
+      "status": "Preparation, Dec. 2026",
       "funding_tags": [
         "Convg_Security-26",
         "Prof. MYLee"
@@ -139,8 +139,8 @@
     {
       "title": "An improved deepfake detection exploiting temporal and contextual inconsistencies with segmentation-guided feature fusion",
       "author": "W. Ibrahim, M. Bukhari, A. Mustaqeem, A. Sattar, M. Maqsood, MY Lee, S Rho",
-      "journal": "Machines",
-      "status": "Submitted, Dec. 2026",
+      "journal": "Venue to be decided",
+      "status": "Preparation, Dec. 2026",
       "funding_tags": [
         "ITRC-26",
         "Prof. MYLee"
@@ -175,8 +175,8 @@
     {
       "title": "Domain Knowledge-Aware Photovoltaic Power Forecasting via LLM-Driven Semantic Feature Extraction and Graph Neural Networks",
       "author": "SW Park, MY Lee, S Rho, Hyeonwoo Kim",
-      "journal": "Systems",
-      "status": "Submitted, Dec. 2026",
+      "journal": "Venue to be decided",
+      "status": "Preparation, Dec. 2026",
       "funding_tags": [
         "Prof. HWKim"
       ],
@@ -210,13 +210,35 @@
       "citations": 0
     },
     {
-      "title": "SEAL: Decoupling Representation Erasure and Utility Recovery for Machine Unlearning",
-      "author": "Hyungjun Park, Sangmin Kim, Byeongcheon Lee, Hyunok Kim, Sungwoo Park, M.Y. Lee, S Rho",
-      "journal": "ICDM-26 Workshop TrustFL-SIS @ Shenyang, China",
+      "title": "Beyond “Your Data Has Been Deleted”: Measuring and Communicating the Privacy Limits of LLM Unlearning",
+      "author": "Hyunok Kim, SuYeon Lee, Sangmin Kim, Sungwoo Park, M.Y. Lee, S Rho",
+      "journal": "HCI-27 @ Berlin, Germany",
+      "status": "Accepted",
+      "funding_tags": [
+        "Convg_Security-27",
+        "Prof. MYLee"
+      ],
+      "year": "2027",
+      "is_progress": true
+    },
+    {
+      "title": "What Makes an Alternative Action Useful? Comparing Future-State and Task-Outcome Prediction in Robot Manipulation",
+      "author": "Hyungjoon Kim, Wonbin Son, Gyumun Choi, Seojunil, Han Seung Yong, Arlindo Luciano Tulumba Roberto, Jun Young Lee, M.Y. Lee, S Rho",
+      "journal": "RSS-27 @ Athens, Greece",
       "status": "Submitted",
       "funding_tags": [
-        "Convg_Security-26",
-        "Prof. MYLee"
+        "Prof. HJKim"
+      ],
+      "year": "2026",
+      "is_progress": true
+    },
+    {
+      "title": "How Restart Configuration Affects Rewind Comparisons in Vision-Language-Action Policies",
+      "author": "Hyungjoon Kim, Wonbin Son, Gyumun Choi, Seojunil, Han Seung Yong, Arlindo Luciano Tulumba Roberto, Jun Young Lee, M.Y. Lee, S Rho",
+      "journal": "RSS-27 @ Athens, Greece",
+      "status": "Submitted",
+      "funding_tags": [
+        "Prof. HJKim"
       ],
       "year": "2026",
       "is_progress": true
@@ -224,10 +246,10 @@
     {
       "title": "ODACE: Robust Output-Grounded Denoising-Anchored Contrastive Concept Erasure in Diffusion Models",
       "author": "Byeongcheon Lee, Sangmin Kim, Sungwoo Park, Daehoon Kim, M.Y. Lee, S Rho",
-      "journal": "AAAI-27 @ Montreal, Canada",
-      "status": "Submitted",
+      "journal": "IJCAI-27 @ Kyoto, Japan",
+      "status": "Preparation",
       "funding_tags": [
-        "ITRC-26",
+        "ITRC-27",
         "Prof. MYLee"
       ],
       "year": "2026",
@@ -237,24 +259,61 @@
       "title": "LAPSE: Label-set Adaptive Prompting via Selective Erasure for Unified Unlearning in Large Language Models",
       "author": "Sangmin Kim, Byeongcheon Lee, Sungwoo Park, Daehoon Kim, M.Y. Lee, S Rho",
       "journal": "EACL-27 @ Athens, Greece",
-      "status": "Submitted",
+      "status": "Accepted",
       "funding_tags": [
         "Convg_Security-26",
         "Prof. MYLee"
       ],
-      "year": "2026",
+      "year": "2027",
       "is_progress": true
     },
     {
       "title": "When Do Frozen VLMs Respond to Image-Free Object-Token Edits? An Answer-Key-Free Protocol and What It Reveals",
       "author": "Wonbin Son, Gyumun Choi, Seojunil, S Rho, M.Y. Lee, Hyungjoon Kim",
-      "journal": "WACV-27 @ Orlando, FL, USA",
+      "journal": "CVPR-27 @ Seattle, WA, USA",
       "status": "Submitted",
       "funding_tags": [
         "Prof. HJKim"
       ],
       "year": "2026",
       "is_progress": true
+    },
+    {
+      "title": "Medical Deepfake Detection with Multiscale Spatial Transformers and Cross-Attention",
+      "url": "https://doi.org/10.32604/cmc.2026.088461",
+      "bibtex": "@article{Bukhari2027Medical,\n  title={Medical Deepfake Detection with Multiscale Spatial Transformers and Cross-Attention},\n  author={Bukhari, Fizza and Sarwar, Amna and Gillani, Saira and Sattar, Asma and Bukhari, Maryam and Kim, Hyungjoon and Rho, Seungmin},\n  journal={Computers, Materials & Continua},\n  volume={90},\n  number={1},\n  pages={29},\n  year={2027},\n  doi={10.32604/cmc.2026.088461}\n}",
+      "funding_tags": [
+        "ITRC-26",
+        "Prof. HJKim"
+      ],
+      "citations": 0
+    },
+    {
+      "title": "Fine-Grained Breed Recognition Using Dual-Path Vision Transformers",
+      "url": "https://doi.org/10.32604/cmes.2027.091195",
+      "bibtex": "@article{Hera2027Fine,\n  title={Fine-Grained Breed Recognition Using Dual-Path Vision Transformers},\n  author={Hera, Mowmita Parvin and Ali, Hazrat and Rho, Seungmin and Lee, Mi Young and Kim, Hyungjoon and Bulbul, Mohammad Farhad},\n  journal={Computer Modeling in Engineering & Sciences},\n  year={2027},\n  doi={10.32604/cmes.2027.091195}\n}",
+      "funding_tags": [
+        "Prof. MYLee",
+        "Prof. HJKim"
+      ],
+      "citations": 0
+    },
+    {
+      "title": "Legal Status of Machine Unlearning as a Remedy for Copyright Infringement by Generative AI",
+      "url": "https://doi.org/10.9728/dcs.2026.27.10.3089",
+      "bibtex": "@article{Shin2026Legal,\n  title={Legal Status of Machine Unlearning as a Remedy for Copyright Infringement by Generative AI},\n  author={Shin, Min-Ji and Rho, Seungmin and Lee, Mi Young},\n  journal={Journal of Digital Contents Society},\n  volume={27},\n  number={10},\n  pages={3089-3103},\n  year={2026},\n  doi={10.9728/dcs.2026.27.10.3089}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "SEAL: Decoupling Representation Erasure and Utility Recovery for Machine Unlearning",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:t-hv7AR41mYC",
+      "bibtex": "@inproceedings{Park2026SEAL,\n  title={SEAL: Decoupling Representation Erasure and Utility Recovery for Machine Unlearning},\n  author={Park, Hyungjun and Kim, Sangmin and Lee, Byeongcheon and Kim, Hyunok and Park, Sungwoo and Lee, Mi Young and Rho, Seungmin},\n  booktitle={Proceedings of the Asian Conference on Computer Vision (ACCV) Workshops},\n  pages={255-268},\n  year={2026}\n}",
+      "funding_tags": [
+        "Convg_Security-26",
+        "Prof. MYLee"
+      ],
+      "citations": 0
     },
     {
       "title": "A Novel Glow Adversarial Attack for Proactive Deepfake Defense",
@@ -284,18 +343,6 @@
         "Prof. HJKim"
       ],
       "citations": 0
-    },
-    {
-      "title": "Medical Deepfake Detection with Multiscale Spatial Transformers and Cross-Attention",
-      "author": "Fizza Bukhari, Maryam Bukhari, Amna Sarwar, M. Maqsood, Mehr Yahya Durrani, Hyungjoon Kim, S Rho",
-      "journal": "CMC-Computers, Materials & Continua",
-      "status": "Accepted, Sept. 2026",
-      "funding_tags": [
-        "ITRC-26",
-        "Prof. HJKim"
-      ],
-      "year": "2026",
-      "is_progress": true
     },
     {
       "title": "Regime-aware static and dynamic graph structure learning for stock price forecasting",
@@ -365,14 +412,14 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:zLWjf1WUPmwC",
       "bibtex": "@article{rathore2016urban,\n  title={Urban planning and building smart cities based on the internet of things using big data analytics},\n  author={Rathore, M Mazhar and Ahmad, Awais and Paul, Anand and Rho, Seungmin},\n  journal={Computer networks},\n  volume={101},\n  pages={63--80},\n  year={2016},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 1340
+      "citations": 1345
     },
     {
       "title": "Convolutional neural networks based fire detection in surveillance videos",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:IUKN3-7HHlwC",
       "bibtex": "@article{muhammad2018convolutional,\n  title={Convolutional neural networks based fire detection in surveillance videos},\n  author={Muhammad, Khan and Ahmad, Jamil and Mehmood, Irfan and Rho, Seungmin and Baik, Sung Wook},\n  journal={Ieee Access},\n  volume={6},\n  pages={18174--18183},\n  year={2018},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 747
+      "citations": 748
     },
     {
       "title": "Deep learning based multi-channel intelligent attack detection for data security",
@@ -400,14 +447,14 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:URolC5Kub84C",
       "bibtex": "@article{shu2016traffic,\n  title={Traffic engineering in software-defined networking: Measurement and management},\n  author={Shu, Zhaogang and Wan, Jiafu and Lin, Jiaxiang and Wang, Shiyong and Li, Di and Rho, Seungmin and Yang, Changcai},\n  journal={IEEE access},\n  volume={4},\n  pages={3246--3256},\n  year={2016},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 287
+      "citations": 286
     },
     {
       "title": "Short-term prediction of residential power energy consumption via CNN and multi-layer bi-directional LSTM networks",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:AHdEip9mkN0C",
       "bibtex": "@article{ullah2019short,\n  title={Short-term prediction of residential power energy consumption via CNN and multi-layer bi-directional LSTM networks},\n  author={Ullah, Fath U Min and Ullah, Amin and Haq, Ijaz Ul and Rho, Seungmin and Baik, Sung Wook},\n  journal={IEEE Access},\n  volume={8},\n  pages={123369--123380},\n  year={2019},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 293
+      "citations": 295
     },
     {
       "title": "Towards efficient electricity forecasting in residential and commercial buildings: A novel hybrid CNN with a LSTM-AE based framework",
@@ -435,7 +482,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:BzfGm06jWhQC",
       "bibtex": "@article{nawaz2021deep,\n  title={A deep feature-based real-time system for Alzheimer disease stage detection},\n  author={Nawaz, Hina and Maqsood, Muazzam and Afzal, Sitara and Aadil, Farhan and Mehmood, Irfan and Rho, Seungmin},\n  journal={Multimedia Tools and Applications},\n  volume={80},\n  number={28},\n  pages={35789--35807},\n  year={2021},\n  publisher={Springer}\n}",
       "funding_tags": [],
-      "citations": 209
+      "citations": 210
     },
     {
       "title": "Combination of short-term load forecasting models based on a stacking ensemble approach",
@@ -470,7 +517,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:gKiMpY-AVTkC",
       "bibtex": "@article{moon2019comparative,\n  title={A comparative analysis of artificial neural network architectures for building energy consumption forecasting},\n  author={Moon, Jihoon and Park, Sungwoo and Rho, Seungmin and Hwang, Eenjun},\n  journal={International Journal of Distributed Sensor Networks},\n  volume={15},\n  number={9},\n  pages={1550147719877616},\n  year={2019},\n  publisher={SAGE Publications Sage UK: London, England}\n}",
       "funding_tags": [],
-      "citations": 167
+      "citations": 166
     },
     {
       "title": "Cooperative cognitive intelligence for internet of vehicles",
@@ -554,7 +601,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:pyW8ca7W8N0C",
       "bibtex": "@article{tu2015improved,\n  title={An improved authentication protocol for session initiation protocol using smart card},\n  author={Tu, Hang and Kumar, Neeraj and Chilamkurti, Naveen and Rho, Seungmin},\n  journal={Peer-to-Peer Networking and Applications},\n  volume={8},\n  number={5},\n  pages={903--910},\n  year={2015},\n  publisher={Springer}\n}",
       "funding_tags": [],
-      "citations": 102
+      "citations": 101
     },
     {
       "title": "Cooperative intelligence of vehicles for intelligent transportation systems (ITS)",
@@ -603,7 +650,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:0CzhzZyukY4C",
       "bibtex": "@article{ullah2020deep,\n  title={Deep learning assisted buildings energy consumption profiling using smart meter data},\n  author={Ullah, Amin and Haydarov, Kilichbek and Ul Haq, Ijaz and Muhammad, Khan and Rho, Seungmin and Lee, Miyoung and Baik, Sung Wook},\n  journal={Sensors},\n  volume={20},\n  number={3},\n  pages={873},\n  year={2020},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 100
+      "citations": 101
     },
     {
       "title": "Image steganography for authenticity of visual contents in social networks",
@@ -641,7 +688,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:Ug5p-4gJ2f0C",
       "bibtex": "@article{jan2018review,\n  title={A review on automated diagnosis of malaria parasite in microscopic blood smears images},\n  author={Jan, Zahoor and Khan, Arshad and Sajjad, Muhammad and Muhammad, Khan and Rho, Seungmin and Mehmood, Irfan},\n  journal={Multimedia Tools and Applications},\n  volume={77},\n  number={8},\n  pages={9801--9826},\n  year={2018},\n  publisher={Springer}\n}",
       "funding_tags": [],
-      "citations": 90
+      "citations": 91
     },
     {
       "title": "Mobile-cloud assisted framework for selective encryption of medical images with steganography for resource-constrained devices",
@@ -662,7 +709,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:WC23djZS0W4C",
       "bibtex": "@article{gul2021mid,\n  title={Mid-term electricity load prediction using CNN and Bi-LSTM: MJ Gul et al.},\n  author={Gul, M Junaid and Urfa, Gul Malik and Paul, Anand and Moon, Jihoon and Rho, Seungmin and Hwang, Eenjun},\n  journal={The Journal of Supercomputing},\n  volume={77},\n  number={10},\n  pages={10942--10958},\n  year={2021},\n  publisher={Springer}\n}",
       "funding_tags": [],
-      "citations": 93
+      "citations": 94
     },
     {
       "title": "A method of landfill leachate management using internet of things for sustainable smart city development",
@@ -738,14 +785,14 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:4hFrxpcac9AC",
       "bibtex": "@article{chen2018hyperspectral,\n  title={Hyperspectral classification based on spectral--spatial convolutional neural networks},\n  author={Chen, Congcong and Jiang, Feng and Yang, Chifu and Rho, Seungmin and Shen, Weizheng and Liu, Shaohui and Liu, Zhiguo},\n  journal={Engineering Applications of Artificial Intelligence},\n  volume={68},\n  pages={165--171},\n  year={2018},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 67
+      "citations": 66
     },
     {
       "title": "Social media signal detection using tweets volume, hashtag, and sentiment analysis",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:fFSKOagxvKUC",
       "bibtex": "@article{nazir2019social,\n  title={Social media signal detection using tweets volume, hashtag, and sentiment analysis},\n  author={Nazir, Faria and Ghazanfar, Mustansar Ali and Maqsood, Muazzam and Aadil, Farhan and Rho, Seungmin and Mehmood, Irfan},\n  journal={Multimedia Tools and Applications},\n  volume={78},\n  number={3},\n  pages={3553--3586},\n  year={2019},\n  publisher={Springer}\n}",
       "funding_tags": [],
-      "citations": 71
+      "citations": 70
     },
     {
       "title": "Robust building energy consumption forecasting using an online learning approach with R ranger",
@@ -876,7 +923,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:N5tVd3kTz84C",
       "bibtex": "@article{ahmad2017saliency,\n  title={Saliency-weighted graphs for efficient visual content description and their applications in real-time image retrieval systems},\n  author={Ahmad, Jamil and Sajjad, Muhammad and Mehmood, Irfan and Rho, Seungmin and Baik, Sung Wook},\n  journal={Journal of Real-Time Image Processing},\n  volume={13},\n  number={3},\n  pages={431--447},\n  year={2017},\n  publisher={Springer}\n}",
       "funding_tags": [],
-      "citations": 49
+      "citations": 48
     },
     {
       "title": "Improving positioning accuracy for VANET in real city environments",
@@ -904,7 +951,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:2tRrZ1ZAMYUC",
       "bibtex": "@article{park2020two,\n  title={A two-stage industrial load forecasting scheme for day-ahead combined cooling, heating and power scheduling},\n  author={Park, Sungwoo and Moon, Jihoon and Jung, Seungwon and Rho, Seungmin and Baik, Sung Wook and Hwang, Eenjun},\n  journal={Energies},\n  volume={13},\n  number={2},\n  pages={443},\n  year={2020},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 49
+      "citations": 48
     },
     {
       "title": "Modeling of large-scale social network services based on mechanisms of information diffusion: Sina Weibo as a case study",
@@ -925,7 +972,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:u-x6o8ySG0sC",
       "bibtex": "@article{rho2008musemble,\n  title={MUSEMBLE: a novel music retrieval system with automatic voice query transcription and reformulation},\n  author={Rho, Seungmin and Han, Byeong-jun and Hwang, Eenjun and Kim, Minkoo},\n  journal={Journal of Systems and Software},\n  volume={81},\n  number={7},\n  pages={1065--1080},\n  year={2008},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 46
+      "citations": 45
     },
     {
       "title": "Deep Learning‐Assisted Short‐Term Power Load Forecasting Using Deep Convolutional LSTM and Stacked GRU",
@@ -939,7 +986,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:IjCSPb-OGe4C",
       "bibtex": "@inproceedings{jun2008fuzzy,\n  title={A fuzzy inference-based music emotion recognition system},\n  author={Jun, Sanghoon and Rho, Seungmin and Han, Byeong-jun and Hwang, Eenjun},\n  booktitle={5th International Conference on Visual Information Engineering (VIE 2008)},\n  pages={673--677},\n  year={2008},\n  organization={IET}\n}",
       "funding_tags": [],
-      "citations": 49
+      "citations": 48
     },
     {
       "title": "Cloud-assisted mobile crowd sensing for traffic congestion control",
@@ -967,14 +1014,14 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:0izLItjtcgwC",
       "bibtex": "@article{wang2017variable,\n  title={Variable selection and optimization in rapid detection of soybean straw biomass based on CARS},\n  author={Wang, Yan and Jiang, Feng and Gupta, Brij B and Rho, Seungmin and Liu, Qingfen and Hou, Handan and Jing, Dongjun and Shen, Weizheng},\n  journal={IEEE Access},\n  volume={6},\n  pages={5290--5299},\n  year={2017},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 43
+      "citations": 44
     },
     {
       "title": "Probabilistic model for M2M in IoT networking and communication",
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:VOx2b1Wkg3QC",
       "bibtex": "@article{paul2016probabilistic,\n  title={Probabilistic model for M2M in IoT networking and communication},\n  author={Paul, Anand and Rho, Seungmin},\n  journal={Telecommunication Systems},\n  volume={62},\n  number={1},\n  pages={59--66},\n  year={2016},\n  publisher={Springer}\n}",
       "funding_tags": [],
-      "citations": 41
+      "citations": 39
     },
     {
       "title": "Augmented EMTCNN: A fast and accurate facial landmark detection network",
@@ -995,7 +1042,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:KNjnJ3z-R6IC",
       "bibtex": "@article{yasir2024machine,\n  title={Machine learning--assisted efficient demand forecasting using endogenous and exogenous indicators for the textile industry},\n  author={Yasir, Muhammad and Ansari, Yasmeen and Latif, Khalid and Maqsood, Haider and Habib, Adnan and Moon, Jihoon and Rho, Seungmin},\n  journal={International Journal of Logistics Research and Applications},\n  volume={27},\n  number={12},\n  pages={2867--2886},\n  year={2024},\n  publisher={Taylor \\& Francis}\n}",
       "funding_tags": [],
-      "citations": 48,
+      "citations": 49,
       "jcr": "SSCI-Top 33%",
       "jcr_source": "https://sites.google.com/view/seungminrho/home"
     },
@@ -1006,7 +1053,7 @@
       "funding_tags": [
         "ITRC-22"
       ],
-      "citations": 43
+      "citations": 44
     },
     {
       "title": "EEG channel selection using multiobjective cuckoo search for person identification as protection system in healthcare applications",
@@ -1116,7 +1163,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:j7_hQOaDUrUC",
       "bibtex": "@article{gopikumar2021novel,\n  title={Novel framework of GIS based automated monitoring process on environmental biodegradability and risk analysis using Internet of Things},\n  author={Gopikumar, S and Banu, J Rajesh and Robinson, Y Harold and Shanmuganathan, Vimal and Kadry, Seifedine and Rho, Seungmin},\n  journal={Environmental Research},\n  volume={194},\n  pages={110621},\n  year={2021},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 32,
+      "citations": 33,
       "jcr": "SCIE-Top 7%",
       "jcr_source": "https://sites.google.com/view/seungminrho/home"
     },
@@ -1188,7 +1235,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:YlPif8NxrbYC",
       "bibtex": "@article{moon2024advancing,\n  title={Advancing ensemble learning techniques for residential building electricity consumption forecasting: Insight from explainable artificial intelligence},\n  author={Moon, Jihoon and Maqsood, Muazzam and So, Dayeong and Baik, Sung Wook and Rho, Seungmin and Nam, Yunyoung},\n  journal={PloS one},\n  volume={19},\n  number={11},\n  pages={e0307654},\n  year={2024},\n  publisher={Public Library of Science San Francisco, CA USA}\n}",
       "funding_tags": [],
-      "citations": 72,
+      "citations": 73,
       "jcr": "SCIE-Q1 Top 22.8%",
       "jcr_source": "https://sites.google.com/view/seungminrho/home"
     },
@@ -1434,7 +1481,7 @@
       "funding_tags": [
         "Convg_Security-25"
       ],
-      "citations": 37,
+      "citations": 38,
       "jcr": "SCIE-Q1 Top 4.7%",
       "jcr_source": "https://sites.google.com/view/seungminrho/home"
     },
@@ -1553,7 +1600,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:8AbLer7MMksC",
       "bibtex": "@article{amjad2015impact,\n  title={Impact of dynamic path loss models in an urban obstacle aware ad hoc network environment},\n  author={Amjad, Kashif and Ali, Muhammad and Jabbar, Sohail and Hussain, Majid and Rho, Seungmin and Kim, Mucheol},\n  journal={Journal of Sensors},\n  volume={2015},\n  number={1},\n  pages={286270},\n  year={2015},\n  publisher={Wiley Online Library}\n}",
       "funding_tags": [],
-      "citations": 18
+      "citations": 19
     },
     {
       "title": "Music structure analysis using self-similarity matrix and two-stage categorization",
@@ -1609,7 +1656,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:aqlVkmm33-oC",
       "bibtex": "@article{lee2014multimedia,\n  title={Multimedia contents adaptation by modality conversion with user preference in wireless network},\n  author={Lee, Soocheol and Rho, Seungmin and Park, Jong Hyuk},\n  journal={Journal of network and computer applications},\n  volume={37},\n  pages={25--32},\n  year={2014},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 16
+      "citations": 17
     },
     {
       "title": "Music retrieval and recommendation scheme based on varying mood sequences",
@@ -1975,7 +2022,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:yFnVuubrUp4C",
       "bibtex": "@article{rho2017artificial,\n  title={Artificial intelligence technology R\\&D trend by patent analysis},\n  author={Rho, Seungmin},\n  journal={Journal of Digital Contents Society},\n  volume={18},\n  number={2},\n  pages={423--428},\n  year={2017}\n}",
       "funding_tags": [],
-      "citations": 10
+      "citations": 9
     },
     {
       "title": "Ontology based user query interpretation for semantic multimedia contents retrieval",
@@ -2031,7 +2078,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:fEOibwPWpKIC",
       "bibtex": "@article{rho2014big,\n  title={Big data analysis platform technology R\\&D trend through patent analysis},\n  author={Rho, Seungmin},\n  journal={Journal of Digital Convergence},\n  volume={12},\n  number={9},\n  pages={169--175},\n  year={2014},\n  publisher={The Society of Digital Policy and Management}\n}",
       "funding_tags": [],
-      "citations": 8
+      "citations": 9
     },
     {
       "title": "User behavior analytics with machine learning for household electricity demand forecasting",
@@ -2204,7 +2251,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:5awf1xo2G04C",
       "bibtex": "@article{park2015study,\n  title={A study for personalized multimedia information services},\n  author={Park, Jisoo and Kim, Mucheol and Rho, Seungmin},\n  journal={Journal of Society for e-Business Studies},\n  volume={20},\n  number={3},\n  year={2015}\n}",
       "funding_tags": [],
-      "citations": 9
+      "citations": 8
     },
     {
       "title": "TiMers: time-based music recommendation system based on social network services analysis",
@@ -2253,7 +2300,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:qe6vwMD2xtsC",
       "bibtex": "@article{ali2024end,\n  title={An end-to-end gait recognition system for covariate conditions using custom kernel CNN},\n  author={Ali, Babar and Bukhari, Maryam and Maqsood, Muazzam and Moon, Jihoon and Hwang, Eenjun and Rho, Seungmin},\n  journal={Heliyon},\n  volume={10},\n  number={12},\n  year={2024},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 11
+      "citations": 12
     },
     {
       "title": "Basketball image trajectory analysis based on intelligent acquisition of mobile terminal",
@@ -2323,7 +2370,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:86PQX7AUzd4C",
       "bibtex": "@article{liu2017structured,\n  title={Structured entropy of primitive: Big data-based stereoscopic image quality assessment},\n  author={Liu, Zhiguo and Yang, Chifu and Rho, Seungmin and Liu, Shaohui and Jiang, Feng},\n  journal={IET Image Processing},\n  volume={11},\n  number={10},\n  pages={854--860},\n  year={2017},\n  publisher={Wiley Online Library}\n}",
       "funding_tags": [],
-      "citations": 6
+      "citations": 7
     },
     {
       "title": "Let the deaf understand: Mainstreaming the marginalized in context with personalized digital media services and social needs",
@@ -2351,7 +2398,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:uJ-U7cs_P_0C",
       "bibtex": "@article{rho2015iot,\n  title={An IoT patent trend analysis for technological convergence on hyper connected society},\n  author={Rho, Seungmin},\n  journal={Journal of the Korea Institute of Information and Communication Engineering},\n  volume={19},\n  number={11},\n  pages={2724--2730},\n  year={2015},\n  publisher={The Korea Institute of Information and Commucation Engineering}\n}",
       "funding_tags": [],
-      "citations": 8
+      "citations": 7
     },
     {
       "title": "Big data technology adoption in Chinese small and medium-sized enterprises",
@@ -2456,7 +2503,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:XiSMed-E-HIC",
       "bibtex": "@article{kim2012real,\n  title={Real-time multi-objects recognition and tracking scheme},\n  author={Kim, Dae-Hoon and Rho, Seung-Min and Hwang, Een-Jun},\n  journal={Journal of Advanced Navigation Technology},\n  volume={16},\n  number={2},\n  pages={386--393},\n  year={2012},\n  publisher={The Korean Navigation Institute}\n}",
       "funding_tags": [],
-      "citations": 6
+      "citations": 5
     },
     {
       "title": "Intelligent multimedia services using semantic web technologies in internet computing environments",
@@ -3319,6 +3366,550 @@
   ],
   "Mi Young Lee": [
     {
+      "title": "Fine-Grained Breed Recognition Using Dual-Path Vision Transformers",
+      "url": "https://doi.org/10.32604/cmes.2027.091195",
+      "bibtex": "@article{Hera2027Fine,\n  title={Fine-Grained Breed Recognition Using Dual-Path Vision Transformers},\n  author={Hera, Mowmita Parvin and Ali, Hazrat and Rho, Seungmin and Lee, Mi Young and Kim, Hyungjoon and Bulbul, Mohammad Farhad},\n  journal={Computer Modeling in Engineering & Sciences},\n  year={2027},\n  doi={10.32604/cmes.2027.091195}\n}",
+      "funding_tags": [
+        "Prof. MYLee",
+        "Prof. HJKim"
+      ],
+      "citations": 0
+    },
+    {
+      "title": "Strip-posture aggregation and factorized directional attention for lightweight fall posture detection under leakage-aware evaluation",
+      "url": "https://doi.org/10.1038/s41598-026-84426-x",
+      "bibtex": "@article{Othman2026Strip,\n  title={Strip-posture aggregation and factorized directional attention for lightweight fall posture detection under leakage-aware evaluation},\n  author={Othman, Kamal M. and AlQahtani, Faleh and Khan, Haseeb and Alalmaei, Shiyam and Lee, Mi Young},\n  journal={Scientific Reports},\n  year={2026},\n  doi={10.1038/s41598-026-84426-x}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "Legal Status of Machine Unlearning as a Remedy for Copyright Infringement by Generative AI",
+      "url": "https://doi.org/10.9728/dcs.2026.27.10.3089",
+      "bibtex": "@article{Shin2026Legal,\n  title={Legal Status of Machine Unlearning as a Remedy for Copyright Infringement by Generative AI},\n  author={Shin, Min-Ji and Rho, Seungmin and Lee, Mi Young},\n  journal={Journal of Digital Contents Society},\n  volume={27},\n  number={10},\n  pages={3089-3103},\n  year={2026},\n  doi={10.9728/dcs.2026.27.10.3089}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "Reliability gated cross-modal attention with shear reparameterized directional reasoning for RGB-thermal salient object detection",
+      "url": "https://doi.org/10.1038/s41598-026-72418-w",
+      "bibtex": "@article{Othman2026Reliability,\n  title={Reliability gated cross-modal attention with shear reparameterized directional reasoning for RGB-thermal salient object detection},\n  author={Othman, Kamal M. and Noorwali, Abdulfattah and Alohali, Manal Abdullah and Ullah, Inam and Lee, Mi Young},\n  journal={Scientific Reports},\n  volume={16},\n  number={1},\n  pages={43754},\n  year={2026},\n  doi={10.1038/s41598-026-72418-w}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "L-dance: LLM-guided motion intensity aware natural dance generation",
+      "url": "https://doi.org/10.1007/s00371-026-04706-5",
+      "bibtex": "@article{Shin2026dance,\n  title={L-dance: LLM-guided motion intensity aware natural dance generation},\n  author={Shin, Wonseop and Jung, Yonghoon and Lee, Mi Young and Seo, Sanghyun},\n  journal={The Visual Computer},\n  volume={42},\n  number={11},\n  pages={484},\n  year={2026},\n  doi={10.1007/s00371-026-04706-5}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "EGONet: edge guided omni-directional attention with multi-scale bilateral feature integration for surface defect detection",
+      "url": "https://doi.org/10.1038/s41598-026-54269-7",
+      "bibtex": "@article{Othman2026EGONet,\n  title={EGONet: edge guided omni-directional attention with multi-scale bilateral feature integration for surface defect detection},\n  author={Othman, Kamal M. and Alqahtani, Faleh and Alduailij, Mai and Ullah, Inam and Lee, Mi Young},\n  journal={Scientific Reports},\n  volume={16},\n  number={1},\n  pages={24747},\n  year={2026},\n  doi={10.1038/s41598-026-54269-7}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "SEAL: Decoupling Representation Erasure and Utility Recovery for Machine Unlearning",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:IaI1MmNe2tcC",
+      "bibtex": "@inproceedings{Park2026SEAL,\n  title={SEAL: Decoupling Representation Erasure and Utility Recovery for Machine Unlearning},\n  author={Park, Hyungjun and Kim, Sangmin and Lee, Byeongcheon and Kim, Hyunok and Park, Sungwoo and Lee, Mi Young and Rho, Seungmin},\n  booktitle={Proceedings of the Asian Conference on Computer Vision (ACCV) Workshops},\n  pages={255-268},\n  year={2026}\n}",
+      "funding_tags": [
+        "Convg_Security-26",
+        "Prof. MYLee"
+      ],
+      "citations": 0
+    },
+    {
+      "title": "A Novel Glow Adversarial Attack for Proactive Deepfake Defense",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&user=k5aAQxUAAAAJ&citation_for_view=k5aAQxUAAAAJ:hvmnpdAuIbkC",
+      "bibtex": "@article{bukhari2026novel,\n  title={A Novel Glow Adversarial Attack for Proactive Deepfake Defense},\n  author={Maryam Bukhari and Muazzam Maqsood and Mi Young Lee and Seungmin Rho},\n  journal={IEEE Access},\n  publisher={IEEE},\n  year={2026}\n}",
+      "funding_tags": [
+        "Convg_Security-26",
+        "Prof. MYLee"
+      ],
+      "citations": 0
+    },
+    {
+      "title": "Noise Frequencies Let Pixel-Space Diffusion Priors Detect Native-Resolution Images",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&user=k5aAQxUAAAAJ&citation_for_view=k5aAQxUAAAAJ:mel-f30kHHgC",
+      "bibtex": "@inproceedings{kim2026noise,\n  title={Noise Frequencies Let Pixel-Space Diffusion Priors Detect Native-Resolution Images},\n  author={Bumsoo Kim and Hyun-Jun Jin and Mi Young Lee and Seungmin Rho and Sanghyun Seo},\n  booktitle={The Second Workshop on Low-Level Vision Frontiers with Generative AI, Preference Optimization, Agentic Systems and World Models @ ECCV},\n  year={2026}\n}",
+      "funding_tags": [
+        "Prof. MYLee",
+        "Prof. SH Seo"
+      ],
+      "citations": 0
+    },
+    {
+      "title": "RAID: Robust and Interpretable Daily Peak Load Forecasting via Multiple Deep Neural Networks and Shapley Values",
+      "url": "https://doi.org/10.3390/su15086951",
+      "bibtex": "@article{Jang2023RAID,\n  title={RAID: Robust and Interpretable Daily Peak Load Forecasting via Multiple Deep Neural Networks and Shapley Values},\n  author={Jang, Joohyun and Jeong, Woonyoung and Kim, Sangmin and Lee, Byeongcheon and Lee, Miyoung and Moon, Jihoon},\n  journal={Sustainability},\n  volume={15},\n  number={8},\n  pages={6951},\n  year={2023},\n  doi={10.3390/su15086951}\n}",
+      "funding_tags": [],
+      "citations": 22
+    },
+    {
+      "title": "Robust Counting in Overcrowded Scenes Using Batch-Free Normalized Deep ConvNet",
+      "url": "https://doi.org/10.32604/csse.2023.037706",
+      "bibtex": "@article{Zahir2023Robust,\n  title={Robust Counting in Overcrowded Scenes Using Batch-Free Normalized Deep ConvNet},\n  author={Zahir, Sana and Khan, Rafi Ullah and Ullah, Mohib and Ishaq, Muhammad and Dilshad, Naqqash and Ullah, Amin and Lee, Mi Young},\n  journal={Computer Systems Science and Engineering},\n  volume={46},\n  number={3},\n  pages={2741-2754},\n  year={2023},\n  doi={10.32604/csse.2023.037706}\n}",
+      "funding_tags": [],
+      "citations": 4
+    },
+    {
+      "title": "Deep Multi-Scale Features Fusion for Effective Violence Detection and Control Charts Visualization",
+      "url": "https://doi.org/10.3390/s22239383",
+      "bibtex": "@article{Mumtaz2022Deep,\n  title={Deep Multi-Scale Features Fusion for Effective Violence Detection and Control Charts Visualization},\n  author={Mumtaz, Nadia and Ejaz, Naveed and Aladhadh, Suliman and Habib, Shabana and Lee, Mi Young},\n  journal={Sensors},\n  volume={22},\n  number={23},\n  pages={9383},\n  year={2022},\n  doi={10.3390/s22239383}\n}",
+      "funding_tags": [],
+      "citations": 28
+    },
+    {
+      "title": "A Multi-Stream Sequence Learning Framework for Human Interaction Recognition",
+      "url": "https://doi.org/10.1109/thms.2021.3138708",
+      "bibtex": "@article{Haroon2022Multi,\n  title={A Multi-Stream Sequence Learning Framework for Human Interaction Recognition},\n  author={Haroon, Umair and Ullah, Amin and Hussain, Tanveer and Ullah, Waseem and Sajjad, Muhammad and Muhammad, Khan and Lee, Mi Young and Baik, Sung Wook},\n  journal={IEEE Transactions on Human-Machine Systems},\n  volume={52},\n  number={3},\n  pages={435-444},\n  year={2022},\n  doi={10.1109/thms.2021.3138708}\n}",
+      "funding_tags": [],
+      "citations": 26
+    },
+    {
+      "title": "Image-to-Image Translation Network for Aerial Imagery Defogging",
+      "url": "https://doi.org/10.23019/kingpc.18.1.202202.005",
+      "bibtex": "@article{Khan2022Image,\n  title={Image-to-Image Translation Network for Aerial Imagery Defogging},\n  author={Khan, Abbas and Khan, Samee Ullah and Haq, Ijaz Ul and Lee, Mi Young and Baik, Sung Wook},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={18},\n  number={1},\n  pages={47-56},\n  year={2022},\n  doi={10.23019/kingpc.18.1.202202.005}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "A novel 3D-convolution neural network for human interaction recognition in videos",
+      "url": "https://doi.org/10.23019/kingpc.18.1.202202.002",
+      "bibtex": "@article{Haroon2022novel,\n  title={A novel 3D-convolution neural network for human interaction recognition in videos},\n  author={Haroon, Umair and Ullah, Waseem and Lee, Mi Young and Baik, Sung Wook},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={18},\n  number={1},\n  pages={19-28},\n  year={2022},\n  doi={10.23019/kingpc.18.1.202202.002}\n}",
+      "funding_tags": [],
+      "citations": 1
+    },
+    {
+      "title": "Dual Modality-based Animals Species Recognition using Deep learning Techniques",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:BUYA1_V_uYcC",
+      "bibtex": "@inproceedings{Kim2022Dual,\n  title={Dual Modality-based Animals Species Recognition using Deep learning Techniques},\n  author={Kim, Min Je and Hussain, Tanveer and Ullah, Waseem and Yar, Hikmat and Lee, Mi Young and Sajjad, Muhammad and Baik, Sung Wook},\n  booktitle={The 8th International Conference on Next Generation Computing (ICNGC 2022)},\n  pages={153-156},\n  year={2022}\n}",
+      "funding_tags": [],
+      "citations": 1
+    },
+    {
+      "title": "Towards Autonomous Grid: Solar, Wind, and Weather Data for Renewable Energy Production",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:AvfA0Oy_GE0C",
+      "bibtex": "@inproceedings{Yoon2022Towards,\n  title={Towards Autonomous Grid: Solar, Wind, and Weather Data for Renewable Energy Production},\n  author={Yoon, Sang Il and Khan, Noman and Khan, Samee Ullah and Ullah, Fath U Min and Lee, Su Min and Lee, Mi Young and Baik, Sung Wook},\n  booktitle={The 8th International Conference on Next Generation Computing (ICNGC 2022)},\n  pages={109-111},\n  year={2022}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "PV-ANet: Attention-based network for short-term photovoltaic power forecasting",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:URolC5Kub84C",
+      "bibtex": "@inproceedings{Munsif2022ANet,\n  title={PV-ANet: Attention-based network for short-term photovoltaic power forecasting},\n  author={Munsif, Muhammad and Khan, Habib and Khan, Zulfiqar Ahmad and Hussain, Altaf and Ullah, Fath U Min and Lee, Mi Young and Baik, Sung Wook},\n  booktitle={The 8th International Conference on Next Generation Computing (ICNGC 2022)},\n  pages={133-135},\n  year={2022}\n}",
+      "funding_tags": [],
+      "citations": 9
+    },
+    {
+      "title": "Deep Learning‐Assisted Short‐Term Power Load Forecasting Using Deep Convolutional LSTM and Stacked GRU",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:FiDNX6EVdGUC",
+      "bibtex": "@article{ullah2022deep,\n  title={Deep Learning-Assisted Short-Term Power Load Forecasting Using Deep Convolutional LSTM and Stacked GRU},\n  author={Ullah, Fath U Min and Ullah, Amin and Khan, Noman and Lee, Mi Young and Rho, Seungmin and Baik, Sung Wook},\n  journal={Complexity},\n  volume={2022},\n  number={1},\n  pages={2993184},\n  year={2022},\n  publisher={Wiley Online Library}\n}",
+      "funding_tags": [],
+      "citations": 58
+    },
+    {
+      "title": "Anomaly based camera prioritization in large scale surveillance networks",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:Ade32sEp0pkC",
+      "bibtex": "@article{hussain2022anomaly,\n  title={Anomaly based camera prioritization in large scale surveillance networks},\n  author={Hussain, Altaf and Khan, Muhammad and Ullah, Hayat and Ullah, Amin and Imran, Ali Shariq and Lee, Mi Young and Rho, Seungmin and Sajjad, Muhammad},\n  journal={Computers, Materials, \\& Continua},\n  volume={70},\n  number={2},\n  pages={2171},\n  year={2022},\n  publisher={Tech Science Press}\n}",
+      "funding_tags": [],
+      "citations": 19
+    },
+    {
+      "title": "CL-Net: ConvLSTM-Based Hybrid Architecture for Batteries’ State of Health and Power Consumption Forecasting",
+      "url": "https://doi.org/10.3390/math9243326",
+      "bibtex": "@article{Khan2021ConvLSTM,\n  title={CL-Net: ConvLSTM-Based Hybrid Architecture for Batteries’ State of Health and Power Consumption Forecasting},\n  author={Khan, Noman and Haq, Ijaz Ul and Ullah, Fath U Min and Khan, Samee Ullah and Lee, Mi Young},\n  journal={Mathematics},\n  volume={9},\n  number={24},\n  pages={3326},\n  year={2021},\n  doi={10.3390/math9243326}\n}",
+      "funding_tags": [],
+      "citations": 53
+    },
+    {
+      "title": "Atrous Convolutions and Residual GRU Based Architecture for Matching Power Demand with Supply",
+      "url": "https://doi.org/10.3390/s21217191",
+      "bibtex": "@article{Khan2021Atrous,\n  title={Atrous Convolutions and Residual GRU Based Architecture for Matching Power Demand with Supply},\n  author={Khan, Samee Ullah and Haq, Ijaz Ul and Khan, Zulfiqar Ahmad and Khan, Noman and Lee, Mi Young and Baik, Sung Wook},\n  journal={Sensors},\n  volume={21},\n  number={21},\n  pages={7191},\n  year={2021},\n  doi={10.3390/s21217191}\n}",
+      "funding_tags": [],
+      "citations": 32
+    },
+    {
+      "title": "AB-Net: A Novel Deep Learning Assisted Framework for Renewable Energy Generation Forecasting",
+      "url": "https://doi.org/10.3390/math9192456",
+      "bibtex": "@article{Khan2021Novel,\n  title={AB-Net: A Novel Deep Learning Assisted Framework for Renewable Energy Generation Forecasting},\n  author={Khan, Noman and Ullah, Fath U Min and Haq, Ijaz Ul and Khan, Samee Ullah and Lee, Mi Young and Baik, Sung Wook},\n  journal={Mathematics},\n  volume={9},\n  number={19},\n  pages={2456},\n  year={2021},\n  doi={10.3390/math9192456}\n}",
+      "funding_tags": [],
+      "citations": 67
+    },
+    {
+      "title": "Exploring 3D Human Action Recognition Using STACOG on Multi-View Depth Motion Maps Sequences",
+      "url": "https://doi.org/10.3390/s21113642",
+      "bibtex": "@article{Bulbul2021Exploring,\n  title={Exploring 3D Human Action Recognition Using STACOG on Multi-View Depth Motion Maps Sequences},\n  author={Bulbul, Mohammad Farhad and Tabussum, Sadiya and Ali, Hazrat and Zheng, Wenli and Lee, Mi Young and Ullah, Amin},\n  journal={Sensors},\n  volume={21},\n  number={11},\n  pages={3642},\n  year={2021},\n  doi={10.3390/s21113642}\n}",
+      "funding_tags": [],
+      "citations": 16
+    },
+    {
+      "title": "OSDDY: embedded system-based object surveillance detection system with small drone using deep YOLO",
+      "url": "https://doi.org/10.1186/s13640-021-00559-1",
+      "bibtex": "@article{Madasamy2021OSDDY,\n  title={OSDDY: embedded system-based object surveillance detection system with small drone using deep YOLO},\n  author={Madasamy, Kaliappan and Shanmuganathan, Vimal and Kandasamy, Vijayalakshmi and Lee, Mi Young and Thangadurai, Manikandan},\n  journal={EURASIP Journal on Image and Video Processing},\n  volume={2021},\n  number={1},\n  pages={19},\n  year={2021},\n  doi={10.1186/s13640-021-00559-1}\n}",
+      "funding_tags": [],
+      "citations": 63
+    },
+    {
+      "title": "Diving Deep into Short-Term Electricity Load Forecasting: Comparative Analysis and a Novel Framework",
+      "url": "https://doi.org/10.3390/math9060611",
+      "bibtex": "@article{Ullah2021Diving,\n  title={Diving Deep into Short-Term Electricity Load Forecasting: Comparative Analysis and a Novel Framework},\n  author={Ullah, Fath U Min and Khan, Noman and Hussain, Tanveer and Lee, Mi Young and Baik, Sung Wook},\n  journal={Mathematics},\n  volume={9},\n  number={6},\n  pages={611},\n  year={2021},\n  doi={10.3390/math9060611}\n}",
+      "funding_tags": [],
+      "citations": 63
+    },
+    {
+      "title": "A Connectivity-Based Clustering Scheme for Intelligent Vehicles",
+      "url": "https://doi.org/10.3390/app11052413",
+      "bibtex": "@article{Khan2021Connectivity,\n  title={A Connectivity-Based Clustering Scheme for Intelligent Vehicles},\n  author={Khan, Zahid and Koubaa, Anis and Fang, Sangsha and Lee, Mi Young and Muhammad, Khan},\n  journal={Applied Sciences},\n  volume={11},\n  number={5},\n  pages={2413},\n  year={2021},\n  doi={10.3390/app11052413}\n}",
+      "funding_tags": [],
+      "citations": 44
+    },
+    {
+      "title": "Fire detection via effective vision transformers",
+      "url": "https://doi.org/10.23019/kingpc.17.5.202110.002",
+      "bibtex": "@article{Yar2021Fire,\n  title={Fire detection via effective vision transformers},\n  author={Yar, Hikmat and Hussain, Tanveer and Khan, Zulfiqar Ahmad and Lee, Mi Young and Baik, Sung Wook},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={17},\n  number={5},\n  pages={21-30},\n  year={2021},\n  doi={10.23019/kingpc.17.5.202110.002}\n}",
+      "funding_tags": [],
+      "citations": 19
+    },
+    {
+      "title": "Violent Activity Detection Using Deep Convolutional Neural Networks in Video Surveillance",
+      "url": "https://doi.org/10.23019/kingpc.17.4.202108.005",
+      "bibtex": "@article{Hussain2021Violent,\n  title={Violent Activity Detection Using Deep Convolutional Neural Networks in Video Surveillance},\n  author={Hussain, Altaf and Ullah, Fath U Min and Haq, Ijaz Ul and Lee, Mi Young and Baik, Sung Wook},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={17},\n  number={4},\n  pages={49-58},\n  year={2021},\n  doi={10.23019/kingpc.17.4.202108.005}\n}",
+      "funding_tags": [],
+      "citations": 1
+    },
+    {
+      "title": "A study on Movie Scene Understanding for Indexing and Summarization",
+      "url": "https://doi.org/10.23019/kingpc.17.3.202106.005",
+      "bibtex": "@article{Kim2021study,\n  title={A study on Movie Scene Understanding for Indexing and Summarization},\n  author={Kim, Min Je and Haq, Ijaz Ul and Lee, Su Min and Park, Sang Min and Baik, Sung Wook and Lee, Mi Young},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={17},\n  number={3},\n  pages={48-57},\n  year={2021},\n  doi={10.23019/kingpc.17.3.202106.005}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "A Study on Person Re-identification in Multi-view Surveillance Videos",
+      "url": "https://doi.org/10.23019/kingpc.17.1.202102.002",
+      "bibtex": "@article{Kim2021Study,\n  title={A Study on Person Re-identification in Multi-view Surveillance Videos},\n  author={Kim, Min Je and Lee, Su Min and Haq, Ijaz Ul and Ullah, Fath U Min and Lee, Mi Young and Baik, Sung Wook},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={17},\n  number={1},\n  pages={16-24},\n  year={2021},\n  doi={10.23019/kingpc.17.1.202102.002}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "음성 인식과 텍스트 확장 알고리즘을 이용한 인물 성향 분석에 관한 연구 -영화 내 주연 배우의 성향 중심으로-",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:Y5dfb0dijaUC",
+      "bibtex": "@article{Lee2021Paper89,\n  title={음성 인식과 텍스트 확장 알고리즘을 이용한 인물 성향 분석에 관한 연구 -영화 내 주연 배우의 성향 중심으로-},\n  author={박주찬 and 김민제 and 이혜원 and 박상민 and 이미영},\n  journal={영상문화콘텐츠연구},\n  volume={22},\n  pages={43-68},\n  year={2021}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "A Novel Homogenous and Heterogenous Data Fusion and Visualization System",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:foquWX3nUaYC",
+      "bibtex": "@inproceedings{Kim2021Novel,\n  title={A Novel Homogenous and Heterogenous Data Fusion and Visualization System},\n  author={Kim, Min Je and Kwon, Chan Min and Lee, Su Min and Haroon, Umair and Khan, Abbas and Lee, Mi Young and Baik, Sung Wook},\n  booktitle={The 7th International Conference on Next Generation Computing (ICNGC 2021)},\n  pages={258-260},\n  year={2021}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "Disasters Scenes Classification Based on Unmanned Aerial Vehicles Using Lightweight CNN",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:PoWvk5oyLR8C",
+      "bibtex": "@inproceedings{Hussain2021Disasters,\n  title={Disasters Scenes Classification Based on Unmanned Aerial Vehicles Using Lightweight CNN},\n  author={Hussain, Altaf and Khan, Samee Ullah and Ullah, Fath U Min and Khan, Zulfiqar Ahmad and Lee, Mi Young and Baik, Sung Wook},\n  booktitle={The 7th International Conference on Next Generation Computing (ICNGC 2021)},\n  pages={193-196},\n  year={2021}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "Facemask Detection in Real-World Environment with a Diversified Facemask Dataset",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:SpbeaW3--B0C",
+      "bibtex": "@inproceedings{Khan2021Facemask,\n  title={Facemask Detection in Real-World Environment with a Diversified Facemask Dataset},\n  author={Khan, Abbas and Kim, Min Je and Ullah, Waseem and Yar, Hikmat and Hussain, Altaf and Lee, Mi Young and Baik, Sung Wook},\n  booktitle={The 7th International Conference on Next Generation Computing (ICNGC 2021)},\n  pages={261-263},\n  year={2021}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "A lightweight deep learning model for early fire detection using UAV imagery",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:i2xiXl-TujoC",
+      "bibtex": "@inproceedings{Yar2021lightweight,\n  title={A lightweight deep learning model for early fire detection using UAV imagery},\n  author={Yar, Hikmat and Khan, Samee Ullah and Khan, Noman and Kim, Min Je and Lee, Mi Young and Baik, Sung Wook},\n  booktitle={The 7th International Conference on Next Generation Computing (ICNGC 2021)},\n  pages={182-185},\n  year={2021}\n}",
+      "funding_tags": [],
+      "citations": 1
+    },
+    {
+      "title": "Deep Learning framework for intelligent surveillance video analytics",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:S16KYo8Pm5AC",
+      "bibtex": "@inproceedings{Lee2021Deep,\n  title={Deep Learning framework for intelligent surveillance video analytics},\n  author={Lee, Su Min and Kim, Min Je and Khan, Samee Ullah and Khan, Zulfiqar Ahmad and Khan, Noman and Lee, Mi Young and Baik, Sung Wook},\n  booktitle={The 7th International Conference on Next Generation Computing (ICNGC 2021)},\n  pages={255-257},\n  year={2021}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "Detecting Natural Disasters with Unmanned Aerial Vehicles",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:e_rmSamDkqQC",
+      "bibtex": "@inproceedings{Khan2021Detecting,\n  title={Detecting Natural Disasters with Unmanned Aerial Vehicles},\n  author={Khan, Noman and Khan, Samee Ullah and Lee, Mi Young and Baik, Sung Wook},\n  booktitle={The 7th International Conference on Next Generation Computing (ICNGC 2021)},\n  pages={264-267},\n  year={2021}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "Efficient Battery’s State of Charge Estimation in Energy Storage Systems",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:-FonjvnnhkoC",
+      "bibtex": "@inproceedings{Munsif2021Efficient,\n  title={Efficient Battery’s State of Charge Estimation in Energy Storage Systems},\n  author={Munsif, Muhammad and Khan, Noman and Hussain, Tanveer and Sajjad, Muhammad and Lee, Mi Young},\n  booktitle={The 7th International Conference on Next Generation Computing (ICNGC 2021)},\n  pages={152-154},\n  year={2021}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "Recognition of pollution layer location in 11 kV polymer insulators used in smart power grid using dual-input VGG Convolutional Neural Network",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:FiytvqdAVhgC",
+      "bibtex": "@article{vigneshwaran2021recognition,\n  title={Recognition of pollution layer location in 11 kV polymer insulators used in smart power grid using dual-input VGG Convolutional Neural Network},\n  author={Vigneshwaran, Basharan and Maheswari, RV and Kalaivani, L and Shanmuganathan, Vimal and Rho, Seungmin and Kadry, Seifedine and Lee, Mi Young},\n  journal={Energy Reports},\n  volume={7},\n  pages={7878--7889},\n  year={2021},\n  publisher={Elsevier}\n}",
+      "funding_tags": [],
+      "citations": 37
+    },
+    {
+      "title": "Towards Efficient Building Designing: Heating and Cooling Load Prediction via Multi-Output Model",
+      "url": "https://doi.org/10.3390/s20226419",
+      "bibtex": "@article{Sajjad2020Towards,\n  title={Towards Efficient Building Designing: Heating and Cooling Load Prediction via Multi-Output Model},\n  author={Sajjad, Muhammad and Khan, Samee Ullah and Khan, Noman and Haq, Ijaz Ul and Ullah, Amin and Lee, Mi Young and Baik, Sung Wook},\n  journal={Sensors},\n  volume={20},\n  number={22},\n  pages={6419},\n  year={2020},\n  doi={10.3390/s20226419}\n}",
+      "funding_tags": [],
+      "citations": 85
+    },
+    {
+      "title": "Prioritization and Alert Fusion in Distributed IoT Sensors Using Kademlia Based Distributed Hash Tables",
+      "url": "https://doi.org/10.1109/access.2020.3017009",
+      "bibtex": "@article{Nasir2020Prioritization,\n  title={Prioritization and Alert Fusion in Distributed IoT Sensors Using Kademlia Based Distributed Hash Tables},\n  author={Nasir, Mansoor and Muhammad, Khan and Bellavista, Paolo and Lee, Mi Young and Sajjad, Muhammad},\n  journal={IEEE Access},\n  volume={8},\n  pages={175194-175204},\n  year={2020},\n  doi={10.1109/access.2020.3017009}\n}",
+      "funding_tags": [],
+      "citations": 20
+    },
+    {
+      "title": "One-Shot Learning for Surveillance Anomaly Recognition using Siamese 3D CNN",
+      "url": "https://doi.org/10.1109/ijcnn48605.2020.9207595",
+      "bibtex": "@inproceedings{Ullah2020Shot,\n  title={One-Shot Learning for Surveillance Anomaly Recognition using Siamese 3D CNN},\n  author={Ullah, Amin and Muhammad, Khan and Haydarov, Killichbek and Haq, Ijaz Ul and Lee, Miyoung and Baik, Sung Wook},\n  booktitle={2020 International Joint Conference on Neural Networks (IJCNN)},\n  pages={1-8},\n  year={2020},\n  doi={10.1109/ijcnn48605.2020.9207595}\n}",
+      "funding_tags": [],
+      "citations": 63
+    },
+    {
+      "title": "Deep LSTM-Based Sequence Learning Approaches for Action and Activity Recognition",
+      "url": "https://doi.org/10.1201/9781351003827-5",
+      "bibtex": "@incollection{Ullah2020Deep,\n  title={Deep LSTM-Based Sequence Learning Approaches for Action and Activity Recognition},\n  author={Ullah, Amin and Muhammad, Khan and Hussain, Tanveer and Lee, Miyoung and Baik, Sung Wook},\n  booktitle={Deep Learning in Computer Vision},\n  pages={127-150},\n  year={2020},\n  doi={10.1201/9781351003827-5}\n}",
+      "funding_tags": [],
+      "citations": 31
+    },
+    {
+      "title": "Efficient Sport Videos Classification via Convolutional Neural Network",
+      "url": "https://doi.org/10.23019/kingpc.16.6.202012.001",
+      "bibtex": "@article{Khan2020Efficient,\n  title={Efficient Sport Videos Classification via Convolutional Neural Network},\n  author={Khan, Noman and Haq, Ijaz Ul and Ullah, Fath U Min and Lee, Mi Young and Baik, Sung Wook},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={16},\n  number={6},\n  pages={7-16},\n  year={2020},\n  doi={10.23019/kingpc.16.6.202012.001}\n}",
+      "funding_tags": [],
+      "citations": 4
+    },
+    {
+      "title": "영상 보정을 이용한 인물 인식 고도화에 대한 연구",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:BrmTIyaxlBUC",
+      "bibtex": "@article{Lee2020Paper101,\n  title={영상 보정을 이용한 인물 인식 고도화에 대한 연구},\n  author={이혜원 and 김민제 and 박주찬 and 손귀영 and 이미영},\n  journal={영상문화콘텐츠연구},\n  volume={20},\n  pages={225-245},\n  year={2020}\n}",
+      "funding_tags": [],
+      "citations": 1
+    },
+    {
+      "title": "Object Tracking using Similarity Measurement Algorithm in Multi-View Surveillance Videos",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:_B80troHkn4C",
+      "bibtex": "@inproceedings{Kim2020Object,\n  title={Object Tracking using Similarity Measurement Algorithm in Multi-View Surveillance Videos},\n  author={Kim, Min Je and Park, Ju Chan and Khan, Samee Ullah and Khan, Noman and Lee, Mi Young and Baik, Sung Wook},\n  booktitle={The 6th International Conference on Next Generation Computing (ICNGC 2020)},\n  pages={184-186},\n  year={2020}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "An adaptive filtering technique for segmentation of tuberculosis in microscopic images",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:MhiOAD_qIWkC",
+      "bibtex": "@inproceedings{khan2020adaptive,\n  title={An adaptive filtering technique for segmentation of tuberculosis in microscopic images},\n  author={Khan, Zulfiqar Ahmad and Ullah, Waseem and Ullah, Amin and Rho, Seungmin and Lee, Mi Young and Baik, Sung Wook},\n  booktitle={Proceedings of the 4th International Conference on Natural Language Processing and Information Retrieval},\n  pages={184--187},\n  year={2020}\n}",
+      "funding_tags": [],
+      "citations": 13
+    },
+    {
+      "title": "Movie scene segmentation using object detection and set theory",
+      "url": "https://doi.org/10.1177/1550147719845277",
+      "bibtex": "@article{Haq2019Movie,\n  title={Movie scene segmentation using object detection and set theory},\n  author={Haq, Ijaz Ul and Muhammad, Khan and Hussain, Tanveer and Kwon, Soonil and Sodanil, Maleerat and Baik, Sung Wook and Lee, Mi Young},\n  journal={International Journal of Distributed Sensor Networks},\n  volume={15},\n  number={6},\n  pages={155014771984527},\n  year={2019},\n  doi={10.1177/1550147719845277}\n}",
+      "funding_tags": [],
+      "citations": 37
+    },
+    {
+      "title": "SPPC: a new tree structure for mining erasable patterns in data streams",
+      "url": "https://doi.org/10.1007/s10489-018-1280-5",
+      "bibtex": "@article{Le2019SPPC,\n  title={SPPC: a new tree structure for mining erasable patterns in data streams},\n  author={Le, Tuong and Vo, Bay and Fournier-Viger, Philippe and Lee, Mi Young and Baik, Sung Wook},\n  journal={Applied Intelligence},\n  volume={49},\n  number={2},\n  pages={478-495},\n  year={2019},\n  doi={10.1007/s10489-018-1280-5}\n}",
+      "funding_tags": [],
+      "citations": 31
+    },
+    {
+      "title": "Personalized Movie Summarization Using Deep CNN‐Assisted Facial Expression Recognition",
+      "url": "https://doi.org/10.1155/2019/3581419",
+      "bibtex": "@article{Haq2019Personalized,\n  title={Personalized Movie Summarization Using Deep CNN‐Assisted Facial Expression Recognition},\n  author={Haq, Ijaz Ul and Ullah, Amin and Muhammad, Khan and Lee, Mi Young and Baik, Sung Wook},\n  journal={Complexity},\n  volume={2019},\n  number={1},\n  pages={3581419},\n  year={2019},\n  doi={10.1155/2019/3581419}\n}",
+      "funding_tags": [],
+      "citations": 47
+    },
+    {
+      "title": "Crowd behavior detection using convolutional neural network",
+      "url": "https://doi.org/10.23019/kingpc.15.6.201912.001",
+      "bibtex": "@article{Ullah2019Crowd,\n  title={Crowd behavior detection using convolutional neural network},\n  author={Ullah, Waseem and Ullah, Fath U Min and Baik, Sung Wook and Lee, Mi Young},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={15},\n  number={6},\n  pages={7-14},\n  year={2019},\n  doi={10.23019/kingpc.15.6.201912.001}\n}",
+      "funding_tags": [],
+      "citations": 1
+    },
+    {
+      "title": "인간과 인공지능 로봇 캐릭터의 비교 연구-너도 인간이니? 기반으로-",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:tS2w5q8j5-wC",
+      "bibtex": "@article{Lee2019Paper113,\n  title={인간과 인공지능 로봇 캐릭터의 비교 연구-너도 인간이니? 기반으로-},\n  author={이미영},\n  journal={영상문화콘텐츠연구},\n  volume={17},\n  pages={261-278},\n  year={2019}\n}",
+      "funding_tags": [],
+      "citations": 2
+    },
+    {
+      "title": "License plate recognition for parking management system using UAV vision",
+      "url": "https://doi.org/10.14257/astl.2018.150.17",
+      "bibtex": "@inproceedings{Park2018License,\n  title={License plate recognition for parking management system using UAV vision},\n  author={Park, Jun Ryeol and Rahim, Nasir and Lee, Seung Ju and Ullah, Amin and Lee, Mi Young and Baik, Sung Wook},\n  booktitle={Advanced Science and Technology Letters},\n  pages={66-70},\n  year={2018},\n  doi={10.14257/astl.2018.150.17}\n}",
+      "funding_tags": [],
+      "citations": 9
+    },
+    {
+      "title": "Structural similarity based efficient keyframes extraction from multi-view videos",
+      "url": "https://doi.org/10.23019/kingpc.14.6.201812.001",
+      "bibtex": "@article{Hussain2018Structural,\n  title={Structural similarity based efficient keyframes extraction from multi-view videos},\n  author={Hussain, Tanveer and Khan, Salman and Muhammad, Khan and Lee, Mi Young and Baik, Sung Wook},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={14},\n  number={6},\n  pages={7-14},\n  year={2018},\n  doi={10.23019/kingpc.14.6.201812.001}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "Violence Recognition using Deep CNN for Smart Surveillance Applications",
+      "url": "https://doi.org/10.23019/kingpc.14.5.201810.005",
+      "bibtex": "@article{Ullah2018Violence,\n  title={Violence Recognition using Deep CNN for Smart Surveillance Applications},\n  author={Ullah, Fath U Min and Ullah, Amin and Muhammad, Khan and Lee, Mi Young and Baik, Sung Wook},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={14},\n  number={5},\n  pages={53-59},\n  year={2018},\n  doi={10.23019/kingpc.14.5.201810.005}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "Robust Processing of Visual Contents for Text Recognition in Surveillance Applications",
+      "url": "https://doi.org/10.23019/kingpc.14.1.201802.006",
+      "bibtex": "@article{Rahim2018Robust,\n  title={Robust Processing of Visual Contents for Text Recognition in Surveillance Applications},\n  author={Rahim, Nasir and Ahmad, Jamil and Muhammad, Khan and Lee, Mi Young and Baik, Sung Wook},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={14},\n  number={1},\n  pages={65-77},\n  year={2018},\n  doi={10.23019/kingpc.14.1.201802.006}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "영화예고편의 효율적 분석을 위한 주요 등장인물 인식에 관한 연구",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:Tiz5es2fbqcC",
+      "bibtex": "@article{Lee2018Paper125,\n  title={영화예고편의 효율적 분석을 위한 주요 등장인물 인식에 관한 연구},\n  author={박준렬 and 이미영},\n  journal={한국차세대컴퓨팅학회 논문지},\n  volume={14},\n  number={4},\n  pages={83-89},\n  year={2018}\n}",
+      "funding_tags": [],
+      "citations": 1
+    },
+    {
+      "title": "Actor-based Movie Summarization using Face Clustering",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:l7t_Zn2s7bgC",
+      "bibtex": "@inproceedings{Haq2018Actor,\n  title={Actor-based Movie Summarization using Face Clustering},\n  author={Haq, Ijaz Ul and Ullah, Amin and Baik, Sung Wook and Lee, Mi Young},\n  booktitle={The 4th International Conference on Next Generation Computing (ICNGC 2018)},\n  pages={76-78},\n  year={2018}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "Determining speaker attributes from stress-affected speech in emergency situations with hybrid SVM-DNN architecture",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=k5aAQxUAAAAJ:g3aElNc5_aQC",
+      "bibtex": "@article{ahmad2018determining,\n  title={Determining speaker attributes from stress-affected speech in emergency situations with hybrid SVM-DNN architecture},\n  author={Ahmad, Jamil and Sajjad, Muhammad and Rho, Seungmin and Kwon, Soon-il and Lee, Mi Young and Baik, Sung Wook},\n  journal={Multimedia Tools and Applications},\n  volume={77},\n  number={4},\n  pages={4883--4907},\n  year={2018},\n  publisher={Springer}\n}",
+      "funding_tags": [],
+      "citations": 15
+    },
+    {
+      "title": "Endoscopic Image Classification and Retrieval using Clustered Convolutional Features",
+      "url": "https://doi.org/10.1007/s10916-017-0836-y",
+      "bibtex": "@article{Ahmad2017Endoscopic,\n  title={Endoscopic Image Classification and Retrieval using Clustered Convolutional Features},\n  author={Ahmad, Jamil and Muhammad, Khan and Lee, Mi Young and Baik, Sung Wook},\n  journal={Journal of Medical Systems},\n  volume={41},\n  number={12},\n  pages={196},\n  year={2017},\n  doi={10.1007/s10916-017-0836-y}\n}",
+      "funding_tags": [],
+      "citations": 62
+    },
+    {
+      "title": "Action recognition in movie scenes using deep features of keyframes",
+      "url": "https://doi.org/10.23019/kingpc.13.3.201706.001",
+      "bibtex": "@article{Ullah2017Action,\n  title={Action recognition in movie scenes using deep features of keyframes},\n  author={Ullah, Amin and Ahmad, Jamil and Muhammad, Khan and Mehmood, Irfan and Lee, Mi Young and Baik, Sung Wook},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={13},\n  number={3},\n  pages={7-14},\n  year={2017},\n  doi={10.23019/kingpc.13.3.201706.001}\n}",
+      "funding_tags": [],
+      "citations": 7
+    },
+    {
+      "title": "Analyzing Pedestrian Parts using Deep Features for Person Re-Identification",
+      "url": "https://doi.org/10.23019/kingpc.13.2.201704.008",
+      "bibtex": "@article{Ullah2017Analyzing,\n  title={Analyzing Pedestrian Parts using Deep Features for Person Re-Identification},\n  author={Ullah, Amin and Rahim, Nasir and Ahmad, Jamil and Baik, Sung Wook and Lee, Mi Young},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={13},\n  number={2},\n  pages={82-92},\n  year={2017},\n  doi={10.23019/kingpc.13.2.201704.008}\n}",
+      "funding_tags": [],
+      "citations": 1
+    },
+    {
+      "title": "영화예고편에 나타난 화면구도 및 다양한 시각적 특성 연구",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:dshw04ExmUIC",
+      "bibtex": "@article{Lee2017Paper140,\n  title={영화예고편에 나타난 화면구도 및 다양한 시각적 특성 연구},\n  author={이미영},\n  journal={한국차세대컴퓨팅학회 논문지},\n  volume={13},\n  number={4},\n  pages={52-58},\n  year={2017}\n}",
+      "funding_tags": [],
+      "citations": 1
+    },
+    {
+      "title": "캐릭터 성격에 따른 비언어적 커뮤니케이션 요소 표현 및 VST 실현요소 분석",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:g5m5HwL7SMYC",
+      "bibtex": "@article{Lee2017Paper143,\n  title={캐릭터 성격에 따른 비언어적 커뮤니케이션 요소 표현 및 VST 실현요소 분석},\n  author={이미영 and 자밀아마드 and 백성욱},\n  journal={한국차세대컴퓨팅학회 논문지},\n  volume={13},\n  number={2},\n  pages={71-81},\n  year={2017}\n}",
+      "funding_tags": [],
+      "citations": 2
+    },
+    {
+      "title": "A survey on precision agriculture: technologies and challenges",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:5ugPr518TE4C",
+      "bibtex": "@inproceedings{Ullah2017survey,\n  title={A survey on precision agriculture: technologies and challenges},\n  author={Ullah, Amin and Ahmad, Jamil and Muhammad, Khan and Lee, Mi Young and Kang, Byungseok and Soo, Oh Beom and Baik, Sung Wook},\n  booktitle={The 3rd International Conference on Next Generation Computing (ICNGC 2017)},\n  pages={396-397},\n  year={2017}\n}",
+      "funding_tags": [],
+      "citations": 32
+    },
+    {
+      "title": "A Study of Data Dissemination in CCTV Surveillance Systems",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:pyW8ca7W8N0C",
+      "bibtex": "@inproceedings{Haq2017Study,\n  title={A Study of Data Dissemination in CCTV Surveillance Systems},\n  author={Haq, Ijaz Ul and Muhammad, Khan and Sajjad, Muhammad and Lee, Mi Young and Han, Dongil and Baik, Sung Wook},\n  booktitle={The 2nd International Conference on Next Generation Computing},\n  pages={157-158},\n  year={2017}\n}",
+      "funding_tags": [],
+      "citations": 1
+    },
+    {
+      "title": "Divide-and-conquer based ensemble to spot emotions in speech using MFCC and random forest",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:D03iK_w7-QYC",
+      "bibtex": "@inproceedings{Badshah2016Divide,\n  title={Divide-and-conquer based ensemble to spot emotions in speech using MFCC and random forest},\n  author={Badshah, Abdul Malik and Ahmad, Jamil and Lee, Mi Young and Baik, Sung Wook},\n  booktitle={The 2nd International Integrated Conference & Concert on Convergence (IICCC 2016)},\n  year={2016}\n}",
+      "funding_tags": [],
+      "citations": 23
+    },
+    {
+      "title": "Social Authoring Method (SAM): Open Platform for Service of Convergence Contents",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:UxriW0iASnsC",
+      "bibtex": "@inproceedings{Fiaz2016Social,\n  title={Social Authoring Method (SAM): Open Platform for Service of Convergence Contents},\n  author={Fiaz, Mustansar and Badshah, Abdul Malik and Lee, Mi Young and Baik, Sung Wook and Kang, Mi Ae and Yang, Su Youn and Kim, Yun Kyung and Han, Ho Cheol and Kim, Gye-Young},\n  booktitle={The 1st International Conference on Next Generation Computing (ICNGC 2016)},\n  pages={85-87},\n  year={2016}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "Flowchart Based Storyboard System for Authoring Visual Contents in Mixed Reality Space",
+      "url": "https://doi.org/10.12720/ijeee.3.3.240-244",
+      "bibtex": "@article{Baik2015Flowchart,\n  title={Flowchart Based Storyboard System for Authoring Visual Contents in Mixed Reality Space},\n  author={Baik, S. W. and Azhar, M. and Fahad and Sajjad, M. and Mehmood, I. and Gu, B. W. and Park, W. J. and Kim, W. and Lee, M. Y. and Han, J. S. and Jang, Y.},\n  journal={International Journal of Electronics and Electrical Engineering},\n  volume={3},\n  number={3},\n  year={2015},\n  doi={10.12720/ijeee.3.3.240-244}\n}",
+      "funding_tags": [],
+      "citations": 3
+    },
+    {
+      "title": "Ontology-based secure retrieval of semantically significant visual contents",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:a0OBvERweLwC",
+      "bibtex": "@article{Muhammad2015Ontology,\n  title={Ontology-based secure retrieval of semantically significant visual contents},\n  author={Muhammad, Khan and Mehmood, Irfan and Lee, Mi Young and Ji, Su Mi and Baik, Sung Wook},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={11},\n  number={3},\n  pages={87-96},\n  year={2015}\n}",
+      "funding_tags": [],
+      "citations": 14
+    },
+    {
+      "title": "외식업체의 원가관리를 위한 OLAP 시각화 기술 활용에 관한 연구",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:SeFeTyx0c_EC",
+      "bibtex": "@article{Lee2015OLAP155,\n  title={외식업체의 원가관리를 위한 OLAP 시각화 기술 활용에 관한 연구},\n  author={정아람 and 백성욱 and 이미영 and 류기상},\n  journal={한국차세대컴퓨팅학회 논문지},\n  volume={11},\n  number={5},\n  pages={7-16},\n  year={2015}\n}",
+      "funding_tags": [],
+      "citations": 0
+    },
+    {
+      "title": "가상카메라를 이용한 사진 촬영 정보 측정 방법에 대한 연구",
+      "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:ZHo1McVdvXMC",
+      "bibtex": "@article{Lee2014Paper163,\n  title={가상카메라를 이용한 사진 촬영 정보 측정 방법에 대한 연구},\n  author={한준수 and 백성욱 and 이미영},\n  journal={한국차세대컴퓨팅학회 논문지},\n  pages={75-83},\n  year={2014}\n}",
+      "funding_tags": [],
+      "citations": 2
+    },
+    {
+      "title": "Synchronized and efficient communication system based on Agent-Mediator framework for adaptive mixed reality space",
+      "url": "https://doi.org/10.1109/ictss.2013.6588085",
+      "bibtex": "@inproceedings{Sajjad2013Synchronized,\n  title={Synchronized and efficient communication system based on Agent-Mediator framework for adaptive mixed reality space},\n  author={Sajjad, Muhammad and Lee, Jeong Joong and Gu, Bon Woo and Mehmood, Irfan and Fahad and Lee, Mi Young and Jang, Yun and Baik, Sung Wook},\n  booktitle={International Conference on ICT for Smart Society},\n  pages={1-4},\n  year={2013},\n  doi={10.1109/ictss.2013.6588085}\n}",
+      "funding_tags": [],
+      "citations": 3
+    },
+    {
+      "title": "Design of Contents Authoring System for Children with Intellectual disability",
+      "url": "https://doi.org/10.23019/kingpc.8.6.201212.003",
+      "bibtex": "@article{Hong2012Design,\n  title={Design of Contents Authoring System for Children with Intellectual disability},\n  author={Hong, Su Jin and Lee, Mi Young and Lim, Cheol Su and Baik, Sung Wook},\n  journal={The Journal of Korean Institute of Next Generation Computing},\n  volume={8},\n  number={6},\n  pages={27-36},\n  year={2012},\n  doi={10.23019/kingpc.8.6.201212.003}\n}",
+      "funding_tags": [],
+      "citations": 1
+    },
+    {
+      "title": "Making Packets from Animation Gestures -Based on the Effort Element of LMA-",
+      "url": "https://doi.org/10.5392/jkca.2011.11.3.179",
+      "bibtex": "@article{Lee2011Making,\n  title={Making Packets from Animation Gestures -Based on the Effort Element of LMA-},\n  author={Lee, Mi-Young and Hong, Soo-Hyeon and Kim, Jae-Ho},\n  journal={The Journal of the Korea Contents Association},\n  volume={11},\n  number={3},\n  pages={179-189},\n  year={2011},\n  doi={10.5392/jkca.2011.11.3.179}\n}",
+      "funding_tags": [],
+      "citations": 7
+    },
+    {
       "title": "Adversarial AI Through Frequency-Domain Imperceptible Attack on Person Re-Identification",
       "url": "https://doi.org/10.32604/cmc.2026.078413",
       "bibtex": "@article{Sattar2026Adversarial,\n  title={Adversarial AI through Frequency-Domain Imperceptible Attack on Person Re-Identification},\n  author={Sattar, Asma and Bukhari, Maryam and Khan, M. Saud and Mustaqeem, Anam and Lee, Mi Young and Rho, Seungmin},\n  journal={Computers, Materials & Continua},\n  year={2026},\n  doi={10.32604/cmc.2026.078413}\n}",
@@ -3357,7 +3948,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:D_sINldO8mEC",
       "bibtex": "@article{sajjad2020novel,\n  title={A novel CNN-GRU-based hybrid approach for short-term residential load forecasting},\n  author={Sajjad, Muhammad and Khan, Zulfiqar Ahmad and Ullah, Amin and Hussain, Tanveer and Ullah, Waseem and Lee, Mi Young and Baik, Sung Wook},\n  journal={Ieee Access},\n  volume={8},\n  pages={143759--143768},\n  year={2020},\n  publisher={IEEE}\n}",
       "funding_tags": [],
-      "citations": 683
+      "citations": 682
     },
     {
       "title": "AI-based smart prediction of clinical disease using random forest classifier and Naive Bayes",
@@ -3378,7 +3969,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:KxtntwgDAa4C",
       "bibtex": "@article{badshah2019deep,\n  title={Deep features-based speech emotion recognition for smart affective services},\n  author={Badshah, Abdul Malik and Rahim, Nasir and Ullah, Noor and Ahmad, Jamil and Muhammad, Khan and Lee, Mi Young and Kwon, Soonil and Baik, Sung Wook},\n  journal={Multimedia Tools and Applications},\n  volume={78},\n  number={5},\n  pages={5571--5589},\n  year={2019},\n  publisher={Springer}\n}",
       "funding_tags": [],
-      "citations": 233
+      "citations": 234
     },
     {
       "title": "Towards intelligent building energy management: AI-based framework for power consumption and generation forecasting",
@@ -3436,7 +4027,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:uc_IGeMz5qoC",
       "bibtex": "@article{khan2022automated,\n  title={Automated wheat diseases classification framework using advanced machine learning technique},\n  author={Khan, Habib and Haq, Ijaz Ul and Munsif, Muhammad and Mustaqeem and Khan, Shafi Ullah and Lee, Mi Young},\n  journal={Agriculture},\n  volume={12},\n  number={8},\n  pages={1226},\n  year={2022},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 125
+      "citations": 126
     },
     {
       "title": "A cluster-based boosting algorithm for bankruptcy prediction in a highly imbalanced dataset",
@@ -3457,7 +4048,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:LPZeul_q3PIC",
       "bibtex": "@article{ullah2020deep,\n  title={Deep learning assisted buildings energy consumption profiling using smart meter data},\n  author={Ullah, Amin and Haydarov, Kilichbek and Ul Haq, Ijaz and Muhammad, Khan and Rho, Seungmin and Lee, Miyoung and Baik, Sung Wook},\n  journal={Sensors},\n  volume={20},\n  number={3},\n  pages={873},\n  year={2020},\n  publisher={MDPI}\n}",
       "funding_tags": [],
-      "citations": 100
+      "citations": 101
     },
     {
       "title": "Intelligent baby behavior monitoring using embedded vision in IoT for smart healthcare centers",
@@ -3478,7 +4069,7 @@
       "url": "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=bxWgGnoAAAAJ:zLWjf1WUPmwC",
       "bibtex": "@article{khan2022randomly,\n  title={Randomly initialized CNN with densely connected stacked autoencoder for efficient fire detection},\n  author={Khan, Zulfiqar Ahmad and Hussain, Tanveer and Ullah, Fath U Min and Gupta, Suneet Kumar and Lee, Mi Young and Baik, Sung Wook},\n  journal={Engineering Applications of Artificial Intelligence},\n  volume={116},\n  pages={105403},\n  year={2022},\n  publisher={Elsevier}\n}",
       "funding_tags": [],
-      "citations": 98
+      "citations": 96
     },
     {
       "title": "Efficient deepfake detection via layer-frozen assisted dual attention network for consumer imaging devices",

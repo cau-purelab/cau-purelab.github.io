@@ -17,7 +17,7 @@ export const FUNDED_PROJECTS: FundedProject[] = [
     program: 'ITRC',
     funders: [MSIT],
     partners: 'Chung-Ang University (Host) · Hanyang University · Sangmyung University · Daejin University · Halla University',
-    fundingTags: ['ITRC-25', 'ITRC-26'],
+    fundingTags: ['ITRC-25', 'ITRC-26', 'ITRC-27'],
   },
   {
     id: 'convergence-security-graduate-school',
@@ -28,7 +28,7 @@ export const FUNDED_PROJECTS: FundedProject[] = [
     program: 'IITP',
     funders: [MSIT],
     partners: 'Host: Chung-Ang University, Department of Industrial Security',
-    fundingTags: ['Convg_Security-25', 'Convg_Security-26'],
+    fundingTags: ['Convg_Security-25', 'Convg_Security-26', 'Convg_Security-27'],
   },
   {
     id: 'industrial-tech-protection',
