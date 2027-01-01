@@ -66,8 +66,11 @@ const APPLY = process.argv.includes('--apply');
 // Step A. Google Sites — in Press/Review 섹션 파싱
 // ──────────────────────────────────────────────
 const JCR_BRACKET = /(?:S?SCIE|SSCI)[^\]]*\d+(?:\.\d+)?%/i;
-const STATUS_LINE = /^(.+?)\s*\(([^()]*20\d{2})\)$/; // "Journal Name (Submitted, June 2026)"
-const STATUS_WORDS = /submit|revision|review|press|proofing|accept/i;
+const STATUS_LINE = /^(.*?)\s*\(([^()]*20\d{2})\)$/; // "Journal Name (Submitted, June 2026)", 투고처를 정하기 전이면 "(Preparation, Dec. 2026)"
+const STATUS_WORDS = /submit|revision|review|press|proofing|accept|preparation/i;
+// 투고 전 논문. 이미 실린 항목의 상태는 따라가되(안 그러면 'Submitted'로 남는다) 새로 싣지는 않는다.
+const PREPARATION = /preparation/i;
+const UNDECIDED_VENUE = 'Venue to be decided'; // 진행 중 항목은 journal이 비면 validate가 배포를 막는다
 // Google Sites의 실제 섹션 헤딩 — 예: "[Journal] Publications (in Google Scholar)"
 const SECTION_HEADING = /\[(?:Journal|Conference|Domestic)\]\s*Publications(?:\s*\([^)\n]*\))?/i;
 // 게재 완료 학술지 섹션 헤딩 — in-review 섹션 바로 다음에 온다.
@@ -75,9 +78,11 @@ const PUBLISHED_HEADING = /\[Journal\]\s*Publications\s*\(\s*in Google Scholar\s
 // 학회 섹션 헤딩. 이 구역은 오랫동안 '경계 표시'로만 쓰이고 내용은 아무도 읽지 않았다 —
 // 그 사이 투고 중 학회 논문 4편이 Sites에만 있고 사이트에는 없는 상태로 남아 있었다.
 const CONFERENCE_HEADING = /\[\s*Conference\s*\]\s*Publications/i;
-// 학회 항목의 3번째 줄: 'FedCSIS-25 @ Kraków, Poland (...)' 또는 'Submitted (AAAI-27 @ Montreal, Canada)'.
+// 학회 항목의 3번째 줄: 'FedCSIS-25 @ Kraków, Poland (...)' 또는 'Submitted (AAAI-27 @ Montreal, Canada)',
+// 'Accepted (EACL-27 @ Athens, Greece) [To appear]', 'Preparation (IJCAI-27 @ Kyoto, Japan)'.
 // 학술지 섹션과 달리 연도가 없는 경우가 많아 STATUS_LINE으로는 잡히지 않는다.
 const CONFERENCE_VENUE_LINE = /^submitted\s*\(|@/i;
+const CONFERENCE_STATUS = /^(submitted|accepted|(?:in )?preparation)\s*\((.*)\)\s*(?:\[[^\]]*\])?$/i;
 
 // 항목 구조 (3줄): "[JCR]? 제목 [펀딩태그]*" / "저자" / "학술지 (상태·권호, 월 연도)"
 // 마지막 줄을 앵커로 역방향 파싱한다. in-review 구역과 게재 구역이 같은 구조라 둘 다 이 함수로 읽는다.
@@ -104,11 +109,12 @@ function parseConferenceEntries(segment) {
     i += 3;
     const tags = [...rawTitle.matchAll(/\[([^\]]+)\]/g)].map(m => m[1].trim());
     const title = rawTitle.replace(/\[[^\]]*\]/g, '').trim();
-    const submitted = /^submitted\b/i.test(venueLine);
-    const venue = submitted
-      ? venueLine.replace(/^submitted\s*\(?/i, '').replace(/\)\s*$/, '').trim()
-      : venueLine;
-    entries.push({ title, author, venue, status: submitted ? 'Submitted' : null, tags });
+    const [, status, inner] = venueLine.match(CONFERENCE_STATUS) || [];
+    entries.push({
+      title, author, tags,
+      venue: status ? inner.trim() : venueLine,
+      status: status ? status[0].toUpperCase() + status.slice(1).toLowerCase() : null,
+    });
   }
   return { entries, skipped };
 }
@@ -121,17 +127,20 @@ function parseSiteEntries(section, { requireStatusWords }) {
     const statusMatch = lines[i].match(STATUS_LINE);
     if (!statusMatch) continue;
     if (requireStatusWords && !STATUS_WORDS.test(statusMatch[2])) continue;
+    // 투고처가 비어도 되는 것은 준비 중뿐이다. 학술지명만 줄바꿈된 항목을 받으면 저자 줄이 제목으로 실린다.
+    if (!statusMatch[1].trim() && !PREPARATION.test(statusMatch[2])) continue;
 
     const author = lines[i - 1];
     const titleLine = lines[i - 2];
     const brackets = [...titleLine.matchAll(/\[([^\]]+)\]/g)].map(m => m[1].trim());
-    const title = titleLine.replace(/\[[^\]]*\]/g, ' ').replace(/^\d+\.\s*/, '').replace(/\s+/g, ' ').trim();
+    const title = titleLine.replace(/\[[^\]]*\]/g, ' ').replace(/^\d+\.\s*/, '').replace(/\s+/g, ' ')
+      .replace(/\s*has been removed from our system\.?\s*$/i, '').trim(); // 학술지 메일 문구가 제목에 붙어 온 적이 있다(2027-01)
     if (title.length < 15) continue;
 
     entries.push({
       title,
       author,
-      journal: statusMatch[1].trim(),
+      journal: statusMatch[1].trim() || UNDECIDED_VENUE,
       status: statusMatch[2].trim(),
       year: (statusMatch[2].match(/20\d{2}/) || [null])[0],
       funding_tags: brackets.filter(b => !JCR_BRACKET.test(b)),
@@ -508,7 +517,11 @@ async function main() {
   unmatchedSites.filter(isPublished).forEach(s => report.warnings.push(
     `Sites 심사 중 구역에 있으나 아카이브에는 이미 게재됨 — 자동 추가 안 함 (Sites 상태 확인): "${s.title.slice(0, 60)}"`
   ));
-  unmatchedSites.filter(s => !isRenameSuspect(s) && !isPublished(s)).forEach(s => {
+  const isNew = s => !isRenameSuspect(s) && !isPublished(s);
+  unmatchedSites.filter(s => isNew(s) && PREPARATION.test(s.status)).forEach(s => report.warnings.push(
+    `Sites에 투고 준비 중으로 적힌 논문 — 투고되면 자동 추가: "${s.title.slice(0, 60)}"`
+  ));
+  unmatchedSites.filter(s => isNew(s) && !PREPARATION.test(s.status)).forEach(s => {
     report.additionsProgress.push(s.title);
     if (APPLY) {
       rhoPubs.unshift({
@@ -890,4 +903,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { parseConferenceEntries, detailSkipReason }; // scripts/test_sync.cjs가 쓴다
+module.exports = { parseConferenceEntries, parseSiteEntries, detailSkipReason }; // scripts/test_sync.cjs가 쓴다
